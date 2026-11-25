@@ -107,3 +107,21 @@ Les URLs longues type `godzyken.github.io/portefolio/demos/demo_btp1.html` ne so
 ### Status
 
 Accepted
+
+## ADR-005
+
+### Decision
+
+Alignement stratégique du portfolio et de ses projets sur le référentiel **Chef de Projet UX/UI Design** (WIS - Bachelor Chef de Projet Digital - UX Design Track / RNCP 36467).
+
+### Reason
+
+Démontrer l'expertise à la croisée du développement technique et de la conception centrée utilisateur (UX Research, wireframing, prototypage, storytelling émotionnel, gestion de projet agile, et optimisation continue des interfaces).
+
+### Date
+
+2026-03-24
+
+### Status
+
+Accepted

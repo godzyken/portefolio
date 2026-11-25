@@ -6,11 +6,11 @@ portefolio
 
 ## Purpose
 
-Portfolio conçu pour illustrer les compétences en Flutter et offrir un aperçu clair du parcours d'Emryck Doré.
+Portfolio conçu pour illustrer les compétences en développement et en UX/UI Design d'Emryck Doré. Il sert de vitrine interactive et immersive pour son parcours et ses réalisations, en cohérence directe avec son ambition professionnelle de devenir **Chef de Projet UX/UI Design** (cursus suivi à l'école **WIS** - Bachelor Chef de Projet Digital - UX Design Track / RNCP 36467).
 
 ## Target
 
-Recruteurs, clients potentiels, communauté Flutter.
+Recruteurs, directeurs artistiques, experts UX/UI, clients potentiels et communauté tech/design.
 
 ## Platforms
 
