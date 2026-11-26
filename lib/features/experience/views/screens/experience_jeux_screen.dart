@@ -29,6 +29,8 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
   /// Les cartes dans le "pot" (mode main de poker, ≤4 cartes).
   final List<Experience> _potCards = [];
 
+  bool _isFullscreen = true;
+
   // ─── Initialisation ────────────────────────────────────────────────────────
 
   @override
@@ -43,19 +45,17 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
   }
 
   void _initializeCardKeys() {
-    _cardKeys
-        .clear(); // Dans ce cas précis, on vide pour reconstruire proprement par index
+    _cardKeys.clear();
 
     for (int i = 0; i < widget.experiences.length; i++) {
       final exp = widget.experiences[i];
-      // On crée une clé basée sur l'index + l'entreprise pour être sûr à 100%
-      final uniqueId = "${exp.entreprise}_$i";
-      _cardKeys[exp.id.isEmpty ? uniqueId : exp.id] =
-          GlobalKey(debugLabel: 'card_$uniqueId');
+      final uniqueId = exp.id.isNotEmpty ? exp.id : "${exp.entreprise}_$i";
+      _cardKeys[uniqueId] = GlobalKey(debugLabel: 'card_$uniqueId');
     }
 
-    // Optionnel : Nettoyer les clés des expériences qui ne sont plus dans la liste
-    final currentIds = widget.experiences.map((e) => e.id).toSet();
+    final currentIds = widget.experiences
+        .map((e) => e.id.isNotEmpty ? e.id : "${e.entreprise}")
+        .toSet();
     _cardKeys.removeWhere((id, _) => !currentIds.contains(id));
   }
 
@@ -73,7 +73,10 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
     ]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
@@ -83,6 +86,27 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
       if (a[i].id != b[i].id) return false;
     }
     return true;
+  }
+
+  void _toggleFullscreen() {
+    setState(() {
+      _isFullscreen = !_isFullscreen;
+      if (_isFullscreen) {
+        SystemChrome.setPreferredOrientations([
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]);
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      } else {
+        SystemChrome.setPreferredOrientations([
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]);
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      }
+    });
   }
 
   // ─── Navigation vers le détail ─────────────────────────────────────────────
@@ -97,7 +121,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
 
   // ─── Gestion de l'état central (drop) ──────────────────────────────────────
 
-  /// Appelé quand une carte est droppée dans la zone centrale.
   void _onCardDroppedCenter(Experience exp) {
     if (!mounted) return;
     setState(() {
@@ -106,7 +129,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
     });
   }
 
-  /// Appelé quand les cartes arrivent dans le pot (via drag de jeton).
   void _onCardsArrivedInPot(List<Experience> cards) {
     if (!mounted) return;
     setState(() {
@@ -117,13 +139,14 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
     });
   }
 
-  /// Vide le pot et remet à zéro.
   void _onPotCleared() {
     if (!mounted) return;
     setState(() {
       _potCards.clear();
       _activeExperience = null;
     });
+    ref.read(activeTagsProvider.notifier).clearTags();
+    ref.read(cardFlightProvider.notifier).resetAllCards();
   }
 
   // ─── Animation de vol de carte (overlay) ───────────────────────────────────
@@ -134,7 +157,8 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
     BuildContext cardContext, {
     bool flyUp = true,
   }) {
-    final key = _cardKeys[exp.id];
+    final keyId = exp.id.isNotEmpty ? exp.id : "${exp.entreprise}";
+    final key = _cardKeys[keyId];
     if (key == null || key.currentContext == null) return;
 
     final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
@@ -170,8 +194,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
     overlay.insert(entry);
   }
 
-  // ─── Clone léger d'une carte (stateless) ───────────────────────────────────
-
   // ─── Pile de cartes (colonne gauche) ───────────────────────────────────────
 
   Widget _buildCardPile(ResponsiveInfo info) {
@@ -186,14 +208,12 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
         min(info.size.width * 0.11, maxCardWidth).clamp(50.0, 80.0);
     final cardHeight = cardWidth * 1.4;
 
-    // Espace entre les cartes dans la pile (chevauchement)
     final double overlapShift = cardHeight * 0.15;
 
     return SizedBox(
       width: info.size.width * 0.22,
       child: SingleChildScrollView(
         padding: EdgeInsets.only(top: info.size.height * 0.05, bottom: 20),
-        // On donne assez de place pour scroller si la pile est grande
         child: SizedBox(
           height: (pile.length * overlapShift) + cardHeight + 50,
           child: Stack(
@@ -201,10 +221,8 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
             children: List.generate(pile.length, (index) {
               final exp = pile[index];
               final angle = (index % 2 == 0 ? 1 : -1) * ((index % 5) + 2.0);
-
-              // ✅ CRUCIAL : Générer la même clé que dans _initializeCardKeys
               final keyId =
-                  exp.id.isEmpty ? "${exp.entreprise}_$index" : exp.id;
+                  exp.id.isNotEmpty ? exp.id : "${exp.entreprise}_$index";
 
               return Positioned(
                 top: index * overlapShift,
@@ -213,16 +231,26 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
                   angle: angle * pi / 180,
                   child: Draggable<Experience>(
                     data: exp,
+                    dragAnchorStrategy: pointerDragAnchorStrategy,
                     feedback: Material(
                       color: Colors.transparent,
-                      child: _CardClone(exp: exp),
+                      elevation: 8,
+                      child: SizedBox(
+                        width: cardWidth,
+                        height: cardHeight,
+                        child: _CardClone(exp: exp),
+                      ),
                     ),
                     childWhenDragging: Opacity(
                       opacity: 0.2,
-                      child: _CardClone(exp: exp),
+                      child: SizedBox(
+                        width: cardWidth,
+                        height: cardHeight,
+                        child: _CardClone(exp: exp),
+                      ),
                     ),
                     child: SizedBox(
-                      key: _cardKeys[keyId],
+                      key: ValueKey('card_$keyId'),
                       width: cardWidth,
                       height: cardHeight,
                       child: _CardClone(exp: exp),
@@ -272,10 +300,17 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
             height: height,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: const Color(0xFF1E1E2C),
               borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(blurRadius: 12, color: Colors.black26),
+              border: Border.all(
+                  color: Colors.yellowAccent.withValues(alpha: 0.6), width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.yellowAccent.withValues(alpha: 0.3),
+                  blurRadius: 20,
+                  spreadRadius: 2,
+                ),
+                const BoxShadow(blurRadius: 12, color: Colors.black45),
               ],
             ),
             child: PokerExperienceCard(
@@ -360,17 +395,14 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
           builder: (context, constraints) {
             return Column(
               children: [
-                // ── Ligne principale ────────────────────────────────────────────
                 Expanded(
                   flex: 58,
                   child: Row(
                     children: [
-                      // Colonne gauche : pile de cartes
                       Expanded(
                         flex: 25,
                         child: _buildCardPile(info),
                       ),
-                      // Colonne centrale : zone de drop
                       Expanded(
                         flex: 50,
                         child: Padding(
@@ -381,7 +413,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
                           child: Center(child: _buildCardTarget(info)),
                         ),
                       ),
-                      // Colonne droite : jetons
                       Expanded(
                         flex: 25,
                         child: Padding(
@@ -398,11 +429,8 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
                     ],
                   ),
                 ),
-
-                // ── Ligne inférieure : compétences + pot ────────────────────────
                 Expanded(
-                  flex:
-                      38, // Un peu moins de 40 pour garder une marge de sécurité
+                  flex: 38,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
@@ -424,7 +452,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
                     ],
                   ),
                 ),
-                // ✅ Petite marge de sécurité en bas (les fameux 2% restants)
                 const Spacer(flex: 4),
               ],
             );
@@ -433,8 +460,6 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
       ],
     );
   }
-
-  // ─── Build ─────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -469,12 +494,46 @@ class _ExperienceJeuxScreenState extends ConsumerState<ExperienceJeuxScreen> {
       );
     }
 
-    return Scaffold(body: _buildLayout(info));
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black.withValues(alpha: 0.7),
+        elevation: 0,
+        title: const Row(
+          children: [
+            Icon(Icons.casino, color: Colors.yellow, size: 22),
+            SizedBox(width: 8),
+            Text(
+              "Poker des Expériences",
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(_isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
+                color: Colors.white),
+            onPressed: _toggleFullscreen,
+            tooltip: "Plein écran",
+          ),
+          TextButton.icon(
+            onPressed: _onPotCleared,
+            icon: const Icon(Icons.refresh, color: Colors.yellow, size: 16),
+            label: const Text("Vider la table",
+                style: TextStyle(color: Colors.yellow, fontSize: 12)),
+          ),
+          const SizedBox(width: 12),
+        ],
+      ),
+      body: _buildLayout(info),
+    );
   }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Clone léger d'une carte (widget stateless, pas de loading)
+// Clone léger d'une carte
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _CardClone extends StatelessWidget {
@@ -539,7 +598,7 @@ class _CardClone extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Vue "main de poker" (plusieurs cartes dans le pot)
+// Vue "main de poker"
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _PokerHandView extends StatelessWidget {

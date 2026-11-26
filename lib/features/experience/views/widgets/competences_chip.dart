@@ -70,33 +70,47 @@ class _CompetenceChipState extends ConsumerState<CompetenceChip> {
         onExit: (_) => setState(() => _hovering = false),
         child: Draggable<String>(
           data: widget.competenceName,
+          dragAnchorStrategy: pointerDragAnchorStrategy,
           feedback: Material(
             color: Colors.transparent,
-            child: _buildChipContent(comp, isActive, dragging: true),
+            elevation: 8,
+            child: SizedBox(
+              width: widget.size,
+              height: widget.size,
+              child: _buildChipContent(comp, isActive, dragging: true),
+            ),
           ),
           childWhenDragging: Opacity(
             opacity: 0.4,
-            child: Transform.scale(
-              scale: 0.9,
-              child: _buildChipContent(comp, isActive),
+            child: SizedBox(
+              width: widget.size,
+              height: widget.size,
+              child: Transform.scale(
+                scale: 0.9,
+                child: _buildChipContent(comp, isActive),
+              ),
             ),
           ),
-          child: GestureDetector(
-            onTap: () {
-              final notifier = ref.read(activeTagsProvider.notifier);
-              if (isActive) {
-                notifier.setTags(activeTags
-                    .where((t) => t != widget.competenceName)
-                    .toList());
-              } else {
-                notifier.setTags([...activeTags, widget.competenceName]);
-              }
-            },
-            child: AnimatedScale(
-              alignment: Alignment.center,
-              scale: _hovering ? 1.05 : 1.0,
-              duration: const Duration(milliseconds: 200),
-              child: _buildChipContent(comp, isActive),
+          child: SizedBox(
+            width: widget.size,
+            height: widget.size,
+            child: GestureDetector(
+              onTap: () {
+                final notifier = ref.read(activeTagsProvider.notifier);
+                if (isActive) {
+                  notifier.setTags(activeTags
+                      .where((t) => t != widget.competenceName)
+                      .toList());
+                } else {
+                  notifier.setTags([...activeTags, widget.competenceName]);
+                }
+              },
+              child: AnimatedScale(
+                alignment: Alignment.center,
+                scale: _hovering ? 1.05 : 1.0,
+                duration: const Duration(milliseconds: 200),
+                child: _buildChipContent(comp, isActive),
+              ),
             ),
           ),
         ),

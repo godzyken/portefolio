@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:portefolio/core/ui/widgets/responsive_text.dart';
 
 import '../../../../core/affichage/screen_size_detector.dart';
+import '../../controllers/providers/card_flight_provider.dart';
 import '../../data/competences_data.dart';
 import 'competences_chip.dart';
 
@@ -22,20 +23,13 @@ class CompetenceNiveauPile extends ConsumerStatefulWidget {
 }
 
 class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
-  late List<Competence> _jetons;
   bool _isExpanded = false;
 
-  @override
-  void initState() {
-    super.initState();
-    // on prend les compétences disponibles, sinon on génère des placeholders
-    _initializeJetons();
-  }
-
-  void _initializeJetons() {
+  List<Competence> get _availableJetons {
+    final activeTags = ref.watch(activeTagsProvider);
     final competences = getCompetencesByNiveau(widget.niveau);
-    _jetons = competences.isNotEmpty
-        ? List.from(competences)
+    final baseJetons = competences.isNotEmpty
+        ? competences
         : List.generate(
             widget.nombreJetons,
             (i) => Competence(
@@ -47,6 +41,7 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
               description: 'Compétence générique de niveau ${widget.niveau}',
             ),
           );
+    return baseJetons.where((c) => !activeTags.contains(c.nom)).toList();
   }
 
   String get niveauLabel {
@@ -61,6 +56,7 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
   @override
   Widget build(BuildContext context) {
     final info = ref.watch(responsiveInfoProvider);
+    final jetons = _availableJetons;
 
     // Dimensions adaptatives
     final double width = switch (info.type) {
@@ -78,8 +74,8 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
 
     final double offsetStep = info.isMobile ? 6 : 8;
 
-    if (_jetons.isEmpty) {
-      return const ResponsiveBox(paddingSize: ResponsiveSpacing.xs);
+    if (jetons.isEmpty) {
+      return const SizedBox.shrink();
     }
 
     return GestureDetector(
@@ -94,7 +90,7 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
           clipBehavior: Clip.none,
           children: [
             // Pile réelle : chaque jeton est interactif
-            ..._jetons.asMap().entries.map((entry) {
+            ...jetons.asMap().entries.map((entry) {
               final index = entry.key;
               final competence = entry.value;
               return Positioned(
@@ -102,34 +98,43 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
                 left: 0,
                 key: ValueKey('pile_jeton_${competence.nom}_$index'),
                 child: Center(
-                  child: ResponsiveBox(
-                    paddingSize: ResponsiveSpacing.s,
-                    marginSize: ResponsiveSpacing.s,
-                    alignment: Alignment.center,
+                  child: SizedBox(
                     width: 80,
                     height: 80,
-                    child: Draggable<Competence>(
-                      data: competence,
+                    child: Draggable<String>(
+                      data: competence.nom,
+                      dragAnchorStrategy: pointerDragAnchorStrategy,
                       feedback: Material(
                         color: Colors.transparent,
-                        child: CompetenceChip(competenceName: competence.nom),
+                        elevation: 8,
+                        child: SizedBox(
+                          width: 80,
+                          height: 80,
+                          child: CompetenceChip(
+                              competenceName: competence.nom, size: 80),
+                        ),
                       ),
                       childWhenDragging: Opacity(
                         opacity: 0.3,
-                        child: CompetenceChip(competenceName: competence.nom),
+                        child: SizedBox(
+                          width: 80,
+                          height: 80,
+                          child: CompetenceChip(
+                              competenceName: competence.nom, size: 80),
+                        ),
                       ),
-                      onDragCompleted: () {
-                        setState(() {
-                          _jetons.removeAt(index);
-                        });
-                      },
                       child: GestureDetector(
                         onTap: () {
-                          setState(() {
-                            _jetons.removeAt(index);
-                          });
+                          ref
+                              .read(activeTagsProvider.notifier)
+                              .addTag(competence.nom);
                         },
-                        child: CompetenceChip(competenceName: competence.nom),
+                        child: SizedBox(
+                          width: 80,
+                          height: 80,
+                          child: CompetenceChip(
+                              competenceName: competence.nom, size: 80),
+                        ),
                       ),
                     ),
                   ),
@@ -175,7 +180,7 @@ class _CompetenceNiveauPileState extends ConsumerState<CompetenceNiveauPile> {
                   border: Border.all(color: Colors.white, width: 2),
                 ),
                 child: ResponsiveText.headlineSmall(
-                  '${_jetons.length}',
+                  '${jetons.length}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,

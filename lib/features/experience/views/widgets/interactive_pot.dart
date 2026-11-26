@@ -262,18 +262,32 @@ class _InteractivePotState extends ConsumerState<InteractivePot>
       children: [
         // Jetons empilés
         SizedBox(
-          width: potSize * 0.8,
-          height: potSize * 0.5,
+          width: potSize * 0.7,
+          height: potSize * 0.4,
           child: Stack(
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: activeTags.take(4).toList().asMap().entries.map((e) {
               return Positioned(
-                left: e.key * 6.0,
+                left: e.key * 8.0,
                 top: e.key * 4.0,
-                child: _buildTagChip(e.value, opacity: 0.9 - e.key * 0.15),
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: CompetenceChip(
+                      competenceName: e.value, size: 40, opacity: 0.95),
+                ),
               );
             }).toList(),
+          ),
+        ),
+        const SizedBox(height: 2),
+        ResponsiveText.bodySmall(
+          "${activeTags.length} JETON${activeTags.length > 1 ? 'S' : ''}",
+          style: const TextStyle(
+            color: Colors.yellowAccent,
+            fontSize: 9,
+            fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 4),
@@ -305,16 +319,16 @@ class _InteractivePotState extends ConsumerState<InteractivePot>
             }
           },
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: Colors.red.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(12),
+              color: Colors.red.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: const ResponsiveText.bodySmall(
               "Vider",
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 10,
+                fontSize: 9,
                 fontWeight: FontWeight.bold,
               ),
             ),
