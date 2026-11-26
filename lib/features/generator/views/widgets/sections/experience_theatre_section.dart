@@ -22,6 +22,42 @@ class ExperienceTheatreSection extends StatelessWidget {
     required this.info,
   });
 
+  void _showVideoDialog(BuildContext context, String videoId) {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.9),
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800, maxHeight: 500),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: YoutubeVideoPlayerIframe(
+                    youtubeVideoId: videoId,
+                    cardId: 'dialog_$videoId',
+                  ),
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: IconButton(
+                    icon:
+                        const Icon(Icons.close, color: Colors.white, size: 28),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final maturity = experience.analyzeMaturity();
@@ -81,9 +117,9 @@ class ExperienceTheatreSection extends StatelessWidget {
                             : null,
                       ),
 
-                      // VIDÉO YOUTUBE OU IMAGE D'EXPÉRIENCE SI DISPONIBLE
-                      if (experience.youtubeVideoId != null &&
-                          experience.youtubeVideoId!.isNotEmpty)
+                      // IMAGE / MÉDIA DE L'EXPÉRIENCE (TOUJOURS PRÉSENT SI DISPONIBLE)
+                      if (experience.image.isNotEmpty ||
+                          experience.logo.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 16),
                           child: AspectRatio(
@@ -99,32 +135,35 @@ class ExperienceTheatreSection extends StatelessWidget {
                               ),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(19),
-                                child: YoutubeVideoPlayerIframe(
-                                  youtubeVideoId: experience.youtubeVideoId!,
-                                  cardId: experience.id,
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    SmartImage(
+                                      path: experience.image.isNotEmpty
+                                          ? experience.image
+                                          : experience.logo,
+                                      fit: BoxFit.cover,
+                                    ),
+                                    if (experience.youtubeVideoId != null &&
+                                        experience.youtubeVideoId!.isNotEmpty)
+                                      Center(
+                                        child: Material(
+                                          color: Colors.black54,
+                                          shape: const CircleBorder(),
+                                          child: IconButton(
+                                            iconSize: 56,
+                                            color: Colors.redAccent,
+                                            icon: const Icon(
+                                                Icons.play_circle_filled),
+                                            onPressed: () => _showVideoDialog(
+                                              context,
+                                              experience.youtubeVideoId!,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                              ),
-                            ),
-                          ),
-                        ).animate().fadeIn(delay: 300.ms)
-                      else if (experience.image.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 16),
-                          child: Container(
-                            height: 180,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.white10),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black45, blurRadius: 10)
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(19),
-                              child: SmartImage(
-                                path: experience.image,
-                                fit: BoxFit.cover,
                               ),
                             ),
                           ),
@@ -573,7 +612,7 @@ class _MissionsCard extends StatelessWidget {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

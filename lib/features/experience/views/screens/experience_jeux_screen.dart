@@ -553,40 +553,74 @@ class _CardClone extends StatelessWidget {
           width: w,
           height: h,
           child: Card(
-            elevation: 6,
+            elevation: 8,
             margin: EdgeInsets.zero,
-            color: const Color(0xFF1E1E2C),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            color: const Color(0xFF2C2C3E),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: Colors.white.withValues(alpha: 0.15),
+                width: 1,
+              ),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (imagePath.isNotEmpty)
-                  Expanded(
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(12)),
-                        child: Container(
-                          color: Colors.black26,
-                          child: SmartImage(
-                            path: imagePath,
-                            fit: hasLogo ? BoxFit.contain : BoxFit.cover,
-                            enableShimmer: false,
-                            autoPreload: true,
-                            fallbackIcon: Icons.business,
-                          ),
-                        ),
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.indigo.shade900.withValues(alpha: 0.8),
+                          Colors.purple.shade900.withValues(alpha: 0.8),
+                        ],
+                      ),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(12),
                       ),
                     ),
+                    child: imagePath.isNotEmpty
+                        ? ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(12),
+                            ),
+                            child: SmartImage(
+                              path: imagePath,
+                              fit: hasLogo ? BoxFit.contain : BoxFit.cover,
+                              enableShimmer: false,
+                              autoPreload: true,
+                              fallbackIcon: Icons.business,
+                            ),
+                          )
+                        : const Center(
+                            child: Icon(
+                              Icons.business,
+                              color: Colors.white70,
+                              size: 28,
+                            ),
+                          ),
                   ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
-                  child: ResponsiveText.bodySmall(
+                ),
+                Container(
+                  width: double.infinity,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF1E1E2C),
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(12),
+                    ),
+                  ),
+                  child: Text(
                     exp.entreprise,
                     style: const TextStyle(
-                        fontWeight: FontWeight.bold, color: Colors.white),
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontSize: 9,
+                    ),
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

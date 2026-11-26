@@ -269,7 +269,6 @@ class _PokerExperienceCardState extends ConsumerState<PokerExperienceCard>
 
   Widget _buildMediaContent(ResponsiveInfo info) {
     final hasSIG = widget.experience.tags.contains('SIG');
-    final hasVideo = widget.experience.youtubeVideoId?.isNotEmpty ?? false;
     final hasImage = widget.experience.image.isNotEmpty;
 
     // ✅ Afficher un loader pendant le chargement initial
@@ -344,8 +343,6 @@ class _PokerExperienceCardState extends ConsumerState<PokerExperienceCard>
         },
       );
     }
-
-
 
     // CAS 3 : Image standard
     if (hasImage) {
