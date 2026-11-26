@@ -546,7 +546,8 @@ class _CardClone extends StatelessWidget {
       builder: (context, constraints) {
         final w = constraints.hasBoundedWidth ? constraints.maxWidth : 80.0;
         final h = constraints.hasBoundedHeight ? constraints.maxHeight : 106.0;
-        final imagePath = exp.image.isNotEmpty ? exp.image : exp.logo;
+        final hasLogo = exp.logo.isNotEmpty;
+        final imagePath = hasLogo ? exp.logo : exp.image;
 
         return SizedBox(
           width: w,
@@ -567,12 +568,15 @@ class _CardClone extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(12)),
-                        child: SmartImage(
-                          path: imagePath,
-                          fit: BoxFit.cover,
-                          enableShimmer: false,
-                          autoPreload: true,
-                          fallbackIcon: Icons.business,
+                        child: Container(
+                          color: Colors.black26,
+                          child: SmartImage(
+                            path: imagePath,
+                            fit: hasLogo ? BoxFit.contain : BoxFit.cover,
+                            enableShimmer: false,
+                            autoPreload: true,
+                            fallbackIcon: Icons.business,
+                          ),
                         ),
                       ),
                     ),

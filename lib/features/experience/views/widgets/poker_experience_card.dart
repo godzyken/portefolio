@@ -345,67 +345,7 @@ class _PokerExperienceCardState extends ConsumerState<PokerExperienceCard>
       );
     }
 
-    // CAS 2 : Vidéo YouTube (carte centrale)
-    if (widget.isCenter && hasVideo) {
-      final isVideoVisible = ref.watch(globalVideoVisibilityProvider);
-      final playingVideo = ref.watch(playingVideoProvider);
 
-      if (isVideoVisible && playingVideo == widget.experience.id) {
-        return YoutubeVideoPlayerIframe(
-          youtubeVideoId: widget.experience.youtubeVideoId!,
-          cardId: widget.experience.id,
-        );
-      }
-
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          if (hasImage)
-            SmartImage(
-              path: widget.experience.image,
-              fit: BoxFit.cover,
-              width: info.size.width * 0.5,
-              height: info.size.height * 0.5,
-              responsiveSize: ResponsiveImageSize.medium,
-              fallbackIcon: Icons.business,
-              enableShimmer: true,
-            )
-          else
-            ResponsiveBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.indigo.shade900, Colors.purple.shade900],
-                ),
-              ),
-            ),
-          // Bouton Play au centre
-          Center(
-            child: AbsorbPointer(
-              absorbing: false,
-              child: ResponsiveBox(
-                padding: const EdgeInsets.all(16),
-                paddingSize: ResponsiveSpacing.m,
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.5),
-                  shape: BoxShape.circle,
-                ),
-                child: ResponsiveButton.icon(
-                  type: ButtonType.primary,
-                  icon: const Icon(Icons.play_arrow),
-                  label: 'Jouer',
-                  onPressed: () {
-                    ref.read(globalVideoVisibilityProvider.notifier).setTrue();
-                    ref
-                        .read(playingVideoProvider.notifier)
-                        .play(widget.experience.id);
-                  },
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
-    }
 
     // CAS 3 : Image standard
     if (hasImage) {

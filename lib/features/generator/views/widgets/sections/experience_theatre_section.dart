@@ -8,6 +8,7 @@ import 'package:portefolio/core/ui/widgets/narrative_bubble.dart';
 import 'package:portefolio/core/ui/widgets/smart_image.dart';
 
 import '../../../../experience/data/experiences_data.dart';
+import '../youtube_video_player.dart';
 
 /// Version immersive et narrative pour une expérience professionnelle.
 /// Reproduit le layout du "Théâtre du Projet" pour les expériences.
@@ -80,8 +81,33 @@ class ExperienceTheatreSection extends StatelessWidget {
                             : null,
                       ),
 
-                      // NOUVEAU : IMAGE D'EXPÉRIENCE SI DISPONIBLE
-                      if (experience.image.isNotEmpty)
+                      // VIDÉO YOUTUBE OU IMAGE D'EXPÉRIENCE SI DISPONIBLE
+                      if (experience.youtubeVideoId != null &&
+                          experience.youtubeVideoId!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: Colors.white24),
+                                boxShadow: const [
+                                  BoxShadow(
+                                      color: Colors.black45, blurRadius: 10)
+                                ],
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(19),
+                                child: YoutubeVideoPlayerIframe(
+                                  youtubeVideoId: experience.youtubeVideoId!,
+                                  cardId: experience.id,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ).animate().fadeIn(delay: 300.ms)
+                      else if (experience.image.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 16),
                           child: Container(
@@ -90,7 +116,7 @@ class ExperienceTheatreSection extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(color: Colors.white10),
-                              boxShadow: [
+                              boxShadow: const [
                                 BoxShadow(color: Colors.black45, blurRadius: 10)
                               ],
                             ),
