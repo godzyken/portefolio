@@ -2,7 +2,7 @@ import os
 import shutil
 
 ROUTES = {
-    "projets": {
+    "projects": {
         "title": "Projets Flutter & Réalisations — Emryck Doré",
         "description": "Découvrez les applications mobiles et web développées par Emryck Doré en Flutter, Clean Architecture et Supabase.",
         "heading": "Mes Projets Flutter & Réalisations",
@@ -20,11 +20,29 @@ ROUTES = {
         "heading": "Me Contacter",
         "content": "Prenez contact avec Emryck Doré via LinkedIn, GitHub ou le formulaire du portfolio pour toute opportunité ou collaboration."
     },
-    "about": {
-        "title": "À propos — Emryck Doré",
-        "description": "En savoir plus sur Emryck Doré, développeur Flutter passionné et chef de projet digital formé à la WIS.",
-        "heading": "À propos d'Emryck Doré",
-        "content": "Développeur Flutter et chef de projet digital basé en France, combinant expertise technique mobile et vision produit UX/UI."
+    "avatar": {
+        "title": "Avatar Interactif 3D — Emryck Doré",
+        "description": "Découvrez l'avatar 3D interactif et immersif du portfolio d'Emryck Doré.",
+        "heading": "Avatar 3D Interactif",
+        "content": "Expérience interactive 3D intégrée au portfolio d'Emryck Doré."
+    },
+    "diagnostic": {
+        "title": "Diagnostic Technique & UI/UX — Emryck Doré",
+        "description": "Outil de diagnostic et d'analyse technique et UI/UX sur le portfolio d'Emryck Doré.",
+        "heading": "Diagnostic Technique & UX",
+        "content": "Module interactif d'analyse et de diagnostic d'application."
+    },
+    "project-wizard": {
+        "title": "Assistant de Projet (Project Wizard) — Emryck Doré",
+        "description": "Configurez votre projet digital en direct avec l'assistant interactif d'Emryck Doré.",
+        "heading": "Project Wizard",
+        "content": "Assistant interactif de cadrage de projet digital et estimation de besoins."
+    },
+    "legal": {
+        "title": "Mentions Légales — Emryck Doré",
+        "description": "Mentions légales et informations réglementaires du portfolio d'Emryck Doré.",
+        "heading": "Mentions Légales",
+        "content": "Informations légales et hébergement du portfolio de Emryck Doré."
     }
 }
 
