@@ -44,21 +44,26 @@ def prerender():
         os.makedirs(route_dir, exist_ok=True)
 
         html = template
+        title = data['title']
+        desc = data['description']
+        heading = data['heading']
+        content = data['content']
+
         # Replace title
         html = html.replace(
             "<title>Emryck Doré | Développeur Flutter & Chef de projet digital</title>",
-            f"<title>{data['title']}</title>"
+            f"<title>{title}</title>"
         )
         # Replace description meta
         html = html.replace(
             '<meta name="description" content="Portfolio d\'Emryck Doré, développeur Flutter senior et chef de projet digital. Spécialisé applications mobiles, web et expériences digitales. Basé en France.">',
-            f'<meta name="description" content="{data[\'description\']}">'
+            f'<meta name="description" content="{desc}">'
         )
 
         noscript_block = f"""<noscript>
   <div style="max-width: 800px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif; line-height: 1.6;">
-    <h1>{data['heading']}</h1>
-    <p>{data['content']}</p>
+    <h1>{heading}</h1>
+    <p>{content}</p>
     <p><a href="/portefolio/">Retour à l'accueil du portfolio d'Emryck Doré</a></p>
   </div>
 </noscript>"""
