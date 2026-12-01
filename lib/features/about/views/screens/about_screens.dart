@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:portefolio/core/affichage/screen_size_detector.dart';
 import 'package:portefolio/core/ui/ui_widgets_extentions.dart';
 import 'package:portefolio/features/experience/views/widgets/experience_widgets_extentions.dart';
+import 'package:seo/seo.dart';
 
 class AboutSection extends ConsumerStatefulWidget {
   const AboutSection({super.key});
@@ -94,20 +95,24 @@ class _AboutSectionState extends ConsumerState<AboutSection>
         if (!isDesktop) ...[
           _buildAnimatedText(
             delay: 200,
-            child: ResponsiveText.titleLarge(
-              "Emryck Doré",
-              style: GoogleFonts.montserrat(
-                fontSize: 42,
-                fontWeight: FontWeight.bold,
-                foreground: Paint()
-                  ..shader = LinearGradient(
-                    colors: [
-                      theme.colorScheme.primary,
-                      theme.colorScheme.secondary,
-                    ],
-                  ).createShader(const Rect.fromLTWH(0, 0, 400, 70)),
+            child: Seo.text(
+              text: "Emryck Doré",
+              style: TextTagStyle.h1,
+              child: ResponsiveText.titleLarge(
+                "Emryck Doré",
+                style: GoogleFonts.montserrat(
+                  fontSize: 42,
+                  fontWeight: FontWeight.bold,
+                  foreground: Paint()
+                    ..shader = LinearGradient(
+                      colors: [
+                        theme.colorScheme.primary,
+                        theme.colorScheme.secondary,
+                      ],
+                    ).createShader(const Rect.fromLTWH(0, 0, 400, 70)),
+                ),
+                textAlign: isCentered ? TextAlign.center : TextAlign.left,
               ),
-              textAlign: isCentered ? TextAlign.center : TextAlign.left,
             ),
           ),
           const ResponsiveBox(paddingSize: ResponsiveSpacing.m),
@@ -133,12 +138,16 @@ class _AboutSectionState extends ConsumerState<AboutSection>
                 children: [
                   Icon(Icons.code, color: theme.colorScheme.primary, size: 20),
                   const SizedBox(width: 8),
-                  ResponsiveText.titleMedium(
-                    "Développeur Flutter",
-                    style: GoogleFonts.openSans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.primary,
+                  Seo.text(
+                    text: "Développeur Flutter",
+                    style: TextTagStyle.h2,
+                    child: ResponsiveText.titleMedium(
+                      "Développeur Flutter",
+                      style: GoogleFonts.openSans(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                   ),
                 ],

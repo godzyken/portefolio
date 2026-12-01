@@ -1,7 +1,10 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portefolio/core/ui/ui_widgets_extentions.dart';
+import 'package:seo/seo.dart';
+
 import '../../data/project_data.dart';
 
 class ModernProjectCard extends StatelessWidget {
@@ -98,30 +101,41 @@ class ModernProjectCard extends StatelessWidget {
                       const SizedBox(height: 16),
 
                       // Titre
-                      Text(
-                        project.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.montserrat(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                      Seo.text(
+                        text: project.title,
+                        style: TextTagStyle.h3,
+                        child: Text(
+                          project.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.montserrat(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 6),
 
                       // Description (Storyline ou premier point)
-                      Text(
-                        project.storyline ??
+                      Seo.text(
+                        text: project.storyline ??
                             (project.points.isNotEmpty
                                 ? project.points.first
                                 : ""),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.openSans(
-                          fontSize: 12,
-                          color: Colors.white70,
-                          height: 1.4,
+                        style: TextTagStyle.p,
+                        child: Text(
+                          project.storyline ??
+                              (project.points.isNotEmpty
+                                  ? project.points.first
+                                  : ""),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.openSans(
+                            fontSize: 12,
+                            color: Colors.white70,
+                            height: 1.4,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -164,21 +178,25 @@ class ModernProjectCard extends StatelessWidget {
   }
 
   Widget _buildTechBadge(String label, ThemeData theme) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: theme.colorScheme.primary.withValues(alpha: 0.3),
+    return Seo.text(
+      text: label,
+      style: TextTagStyle.p,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.primary.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(
+            color: theme.colorScheme.primary.withValues(alpha: 0.3),
+          ),
         ),
-      ),
-      child: Text(
-        label,
-        style: GoogleFonts.openSans(
-          fontSize: 9,
-          fontWeight: FontWeight.w600,
-          color: theme.colorScheme.primary,
+        child: Text(
+          label,
+          style: GoogleFonts.openSans(
+            fontSize: 9,
+            fontWeight: FontWeight.w600,
+            color: theme.colorScheme.primary,
+          ),
         ),
       ),
     );
