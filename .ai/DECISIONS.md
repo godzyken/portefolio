@@ -125,3 +125,21 @@ Démontrer l'expertise à la croisée du développement technique et de la conce
 ### Status
 
 Accepted
+
+## ADR-006
+
+### Decision
+
+Mise en place d'un système de **Prerender statique des routes** pour le SEO de Flutter Web.
+
+### Reason
+
+Flutter Web produit par défaut une SPA avec un unique `index.html`. Pour permettre aux robots d'indexation (Googlebot) d'indexer correctement les pages profondes (`/projets`, `/experiences`, `/contact`, `/about`) avec des balises meta title/description dédiées sur GitHub Pages, un script post-build (`prerender_web.py`) génère des sous-dossiers statiques contenant des `index.html` pré-rendus.
+
+### Date
+
+2026-03-24
+
+### Status
+
+Accepted

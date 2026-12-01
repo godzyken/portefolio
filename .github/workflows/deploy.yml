@@ -96,6 +96,10 @@ jobs:
             --dart-define=GCC_CLIENT_ID="${{ secrets.GCC_CLIENT_ID }}" \
             --dart-define=EMAILJS_PROJECT_TEMPLATE_ID="${{ secrets.EMAILJS_PROJECT_TEMPLATE_ID }}"
 
+      - name: Prerender static routes for SEO
+        run: |
+          python3 prerender_web.py
+
       # Cache busting
       - name: Append build version (cache busting)
         run: |
