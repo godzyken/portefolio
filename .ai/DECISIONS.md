@@ -126,15 +126,15 @@ Démontrer l'expertise à la croisée du développement technique et de la conce
 
 Accepted
 
-## ADR-006
+## ADR-007
 
 ### Decision
 
-Mise en place d'un système de **Prerender statique des routes** pour le SEO de Flutter Web.
+Intégration du document `parcours_pro.md` dans l'écosystème du portfolio (`assets/data/experiences.json`, RAG Avatar IA, et framework de maturité technique).
 
 ### Reason
 
-Flutter Web produit par défaut une SPA avec un unique `index.html`. Pour permettre aux robots d'indexation (Googlebot) d'indexer correctement les pages profondes (`/projets`, `/experiences`, `/contact`, `/about`) avec des balises meta title/description dédiées sur GitHub Pages, un script post-build (`prerender_web.py`) génère des sous-dossiers statiques contenant des `index.html` pré-rendus.
+Enrichir le parcours professionnel d'Emryck Doré avec ses réalisations réelles, son socle de formation AFPA 2009, ses responsabilités AMOA/CCTP chez Apside, l'outil de collecte et réplication géolocalisée en Startup Nursery, et l'application métier prévisionnelle chez JC Aubry. Cet enrichissement alimente directement le RAG de l'Avatar IA pour des réponses ultra-précises aux visiteurs et recruteurs.
 
 ### Date
 

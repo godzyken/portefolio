@@ -130,36 +130,37 @@
     "entreprise": "Apside",
     "logo": "assets/images/entreprises/apside_logo.webp",
     "image": "assets/images/realisations/medimail3.webp",
-    "contexte": "Mission de conseil AMOA au sein d’Apside pour la création d’une application mobile B2B (secteur santé) destinée à fluidifier la communication entre praticiens et établissements, avec un écosystème technique entièrement basé sur Angular et un back-end Node.js.",
+    "contexte": "Mission de conseil AMOA et référent technique au sein d’Apside pour le projet MIPI : création d’une application mobile B2B de messagerie enrichie destinée aux professionnels de santé (Angular 12, Ionic Capacitor, TypeScript, Node.js, Express).",
     "objectifs": [
       "Établir une feuille de route technique et fonctionnelle claire dès la phase d’avant‑vente",
-      "Chiffrer précisément les lots de travail (capex/opex) pour sécuriser le budget client",
-      "Réaliser une maquette UI validée en ateliers UX avec le commanditaire",
-      "Accompagner l’équipe de développement jusqu’au MVP et à la mise en production"
+      "Chiffrer précisément les lots de travail (capex/opex) et évaluer la charge avec le responsable de projet",
+      "Formaliser les prescriptions techniques (CCTP) et la configuration d'un poste de dev reproductible",
+      "Définir une stratégie de validation sur émulateurs et terminaux physiques réels (smartphone perso)",
+      "Accompagner l’équipe jusqu’au MVP, onboarder un 2nd développeur et coordonner la répartition des tâches"
     ],
     "missions": [
-      "Analyse approfondie des besoins métier et rédaction des user stories (méthode MoSCoW)",
-      "Choix de l’architecture front (Angular 12 + Ionic Capacitor) et back (Node/Express)",
-      "Élaboration du cahier des charges technique et fonctionnel (+ diagrammes d’architecture)",
-      "Prototype UX/UI en Figma puis intégration Angular avec tests Cypress",
-      "Planification des sprints (Scrum) et répartition des tâches via Jira",
-      "Mise en place d’un pipeline CI/CD (SonarQube, build, tests, déploiement)"
+      "1. Avant-vente & Chiffrage : Participation aux premières discussions de cadrage, chiffrage capex/opex et évaluation de l'effort.",
+      "2. Choix techniques & CCTP : Rédaction du Cahier des Clauses Techniques Particulières (CCTP), sélection des packages et identification des dépendances à éviter.",
+      "3. Socle & Développement UI : Première implémentation des principales interfaces utilisateur (Angular 12 + Ionic) et du socle applicatif.",
+      "4. Stratégie de tests : Organisation des tests sur émulateurs et terminaux physiques réels (mise à disposition de mon smartphone) pour valider les comportements.",
+      "5. Coordination d'équipe : Accueil, intégration d'un second développeur et organisation de la répartition des tâches."
     ],
     "code": "// Extrait de composant Angular\n@Component({\n  selector: 'app-home',\n  templateUrl: './home.page.html',\n})\nexport class HomePage implements OnInit {\n  clients: any[] = [];\n  constructor(private clientsService: ClientsService) {}\n  ngOnInit() {\n    this.clients = this.clientsService.getClients();\n  }\n}",
-    "tags": ["Angular", "AMOA", "UI/UX", "Gestion de projet", "Chiffrage", "CI/CD"],
+    "tags": ["Angular", "AMOA", "UI/UX", "Référent Technique", "CCTP", "Chiffrage", "CI/CD", "Santé"],
     "stack": {
-      "frontend": ["Angular", "Ionic"],
-      "backend": ["Node.js", "Express.js", "Capacitorjs"],
-      "devops": ["Git", "SonarQube", "CI/CD"]
+      "frontend": ["Angular 12", "Ionic", "Capacitor", "TypeScript"],
+      "backend": ["Node.js", "Express.js"],
+      "devops & qa": ["Git", "SonarQube", "Cypress", "CI/CD", "Émulateurs & Mobile Physique"]
     },
     "periode": "Avril 2022 – Septembre 2022",
     "lienProjet": "https://play.google.com/store/apps/details?id=com.mipih.medimail&hl=fr",
     "resultats": [
       "UI validée dès le 2ᵉ sprint, zéro retouche majeure",
       "Backlog initial chiffré avec une dérive budgétaire < 5%",
+      "CCTP et environnement de dev reproductible formalisés",
       "Organisation Scrum mise en place et adoptée par toute l’équipe en moins d’un mois"
     ],
-    "poste": "Ingénieur d'études et développement"
+    "poste": "Développeur Frontend Angular – Référent technique"
   },
   {
     "id": "exp_18",
@@ -243,78 +244,71 @@
     "entreprise": "Jean Claude Aubry",
     "logo": "assets/images/entreprises/aubry_logo.webp",
     "image": "assets/images/realisations/business_app.svg",
-    "contexte": "Conception d'une application SF&A pour l'empire de M. Jean Claude Aubry.",
+    "contexte": "Évolution de l'application mobile métier SF&A destinée à l'estimation et à la prévision du chiffre d'affaires du réseau Jean Claude Aubry (plus de 300 succursales et établissements franchisés). Passage d'une maquette fonctionnelle à un produit opérationnel fondé sur des données réelles.",
     "objectifs": [
-      "Transformer la maquette présentée au Salon du Numérique en un produit abouti",
-      "Migrer les données critiques de MongoDB vers Elasticsearch sans interruption de service",
-      "Maintenir et optimiser le site internet existant pendant la transition",
-      "Garantir une expérience utilisateur fluide sur web, tablette et mobile"
+      "Analyser la structure du modèle de données métier et remplacer les valeurs statiques par des données dynamiques",
+      "Connecter les composants d'interface UI aux véritables services applicatifs",
+      "Garantir la fiabilité des fonctionnalités avec des tests unitaires et d'intégration (Karma, Jasmine, JUnit)",
+      "Assurer la maintenance du site vitrine des salons et traiter les retours via Trello et Slack avec les équipes Data et Marketing"
     ],
     "missions": [
-      "Intégration des modules de gestion financière, de reporting et de pilotage",
-      "Refonte complète du back‑office (Angular + Ionic) et optimisation des performances UI/UX",
-      "Migration de plusieurs bases MongoDB vers Elasticsearch (ETL + indexation avancée)",
-      "Mise en place d’un pipeline CI/CD (build, tests, déploiement auto)",
-      "Connexion de l’application au système de vidéo‑surveillance (stocks et salons)",
-      "Monitoring applicatif et alertes en temps réel (Elastic APM + dashboards Kibana)"
+      "1. Analyse fonctionnelle & Modèle métier : Analyse de la structure des données et identification des valeurs codées en dur dans la maquette.",
+      "2. Évolution UI & Intégration : Développement de nouvelles fonctionnalités métier, adaptation des interfaces et raccordement aux API réelles.",
+      "3. Tests & Fiabilisation : Rédaction et exécution de suites de tests avec Karma, Jasmine et JUnit.",
+      "4. Support & Maintenance : Résolution des tickets d'incidents via Trello et coordination Slack avec la team Data & Marketing."
     ],
-    "code": "// Exemple de service Angular pour la recherche Elasticsearch\\nconstructor(private searchService: SearchService) {}",
-    "tags": ["Angular", "Full‑Stack", "IoT", "Ionic", "CI/CD", "Elasticsearch", "Video‑surveillance"],
+    "code": "// Exemple de service Angular pour la recherche Elasticsearch\nconstructor(private searchService: SearchService) {}",
+    "tags": ["Angular", "Ionic", "TypeScript", "Full‑Stack", "Karma", "Jasmine", "JUnit", "Trello/Slack"],
     "stack": {
-      "frontend": ["Angular", "Ionic"],
+      "frontend": ["Angular", "Ionic", "TypeScript", "JavaScript"],
       "backend": ["Node.js", "Express.js", "Sequelize", "MongoDB", "Elasticsearch"],
-      "devops": ["GitLab CI", "CI/CD"]
+      "testing & tooling": ["Karma", "Jasmine", "JUnit", "GitLab CI", "Trello", "Slack"]
     },
     "periode": "Avril 2019 – Décembre 2019",
     "lienProjet": "https://www.jean-claude-aubry.fr/",
     "resultats": [
-      "Gain de productivité interne de 30%",
-      "Suivi budgétaire par entité en quasi temps réel",
-      "Sécurisation des stocks et suivi des collaborateurs via vidéo‑surveillance",
-      "Déploiement continu maîtrisé",
-      "Mise en production de l’application finale sans interruption de service"
+      "Intégration réussie des données métiers réelles pour 300+ succursales",
+      "Gain de productivité interne de 30% et suivi budgétaire en quasi temps réel",
+      "Fiabilisation du produit via tests unitaires Karma/Jasmine/JUnit"
     ],
-    "poste": "Développeur Fullstack"
+    "poste": "Développeur d'applications mobiles"
   },
   {
     "id": "exp_15",
-    "entreprise": "Wayma Group",
+    "entreprise": "Wayma Group (Startup Nursery)",
     "logo": "assets/images/entreprises/wayma_logo.webp",
     "image": "assets/images/entreprises/startup_nursery.webp",
-    "contexte": "Wayma Group est un incubateur de la Startup Nursery avec de multiple projets axé sur l’innovation numérique (marketplaces, IA, IoT). Le stage visait à plonger dans un environnement de start‑up pour contribuer activement au delivery.",
+    "contexte": "Intégration d'une Startup Nursery spécialisée dans la conception de solutions numériques. Contribution à un écosystème applicatif de désengorgement hospitalier (apps web et mobiles interconnectées) à l'issue d'une préparation autonome intensive en langages et frameworks web/mobiles.",
     "objectifs": [
-      "Observer et assimiler les méthodes agiles et DevOps de l’équipe",
-      "Participer au développement full‑stack de modules clés sur plusieurs projets",
-      "Mettre en place une stratégie de persistance multi‑niveau réutilisable (cache + base NoSQL)",
-      "Améliorer l’UX/UI globale des applications en cours"
+      "Assimiler l'environnement Angular/Ionic et participer dès le 1er jour aux tests fonctionnels sur smartphone de l'ensemble de l'écosystème",
+      "Concevoir de manière autonome un outil de collecte et de réplication de données de géolocalisation issues des applications mobiles",
+      "Assurer la sauvegarde multi-infrastructure des points d'intervention sur AWS Cloud, serveur interne et MongoDB"
     ],
     "missions": [
-      "Développement Angular + Ionic (front) et Node.js (API REST) sur 5 projets incubés",
-      "Détection et correction d’anomalies via système de tickets Jira", "Répartition des taches via Google Calendar et GitLab CI",
-      "Conception d’un module de gestion de données (Repository pattern) avec cache local, IndexedDB et synchronisation Aws Cloud",
-      "Optimisation de l’UI/UX: refonte de composants, accessibilité, performance (Lighthouse > 90)",
-      "Participations aux daily stand‑up et rétrospectives Scrum"
+      "1. Prise en main & Tests dès J1 : Intégration technique immédiate et validation fonctionnelle des apps mobiles sur smartphones.",
+      "2. Outil de géolocalisation & Réplication 3-way : Conception autonome en Java/Node d'un outil collectant les données GPS et assurant leur réplication sur AWS Cloud, serveur interne et MongoDB via WebSockets et Sequelize.",
+      "3. Développement écosystème : Contribution aux fonctionnalités web (Angular) et mobiles (Ionic), correction d'anomalies via Jira.",
+      "4. Modèle de données & Cache : Utilisation de Sequelize pour la modélisation et mise en place d'un cache de persistance."
     ],
     "code": "// Injection d'un service Angular\nconstructor(private searchService: SearchService) {}",
-    "tags": ["Angular", "Full‑Stack", "JavaScript",  "Ionic", "CI/CD", "Node.js", "UX"],
+    "tags": ["Angular", "Ionic", "Node.js", "Java", "WebSocket", "Sequelize", "MongoDB", "AWS Cloud", "Désengorgement Hospitalier"],
     "stack": {
-      "frontend": ["Angular", "Ionic", "JavaScript", "Typescript"],
-      "backend": ["Node.js", "AWS Cloud", "Sequelize", "MongoDB"],
-      "devops": ["GitLab CI", "CI-CD"]
+      "frontend": ["Angular", "Ionic", "TypeScript", "JavaScript"],
+      "backend": ["Java", "Node.js", "Express.js", "Sequelize", "WebSocket", "MongoDB", "AWS Cloud"],
+      "devops & tools": ["GitLab CI", "Jira", "Scrum"]
     },
-    "periode": "Janvier 2019 – Mars 2019",
+    "periode": "Période : 2018–2019 (Stage Startup Nursery)",
     "lienProjet": "https://specialist-wanted.com/",
     "location": {
       "latitude": 43.61042958510021,
       "longitude": 3.9170689568655113
     },
     "resultats": [
-      "UX améliorée sur 5 projets (score Lighthouse +15 pts)",
-      "Réduction du temps de réponse API de 30% grâce au module de cache",
-      "Livraison d’une architecture Edge‑to‑Cloud documentée et réutilisable",
-      "Stage conclu par une présentation technique retenue pour la roadmap 2019"
+      "Tests fonctionnels sur smartphone réussis dès la première journée",
+      "Conception et déploiement autonome de l'outil de collecte GPS répliqué sur 3 infrastructures (AWS, local, MongoDB)",
+      "Amélioration des performances UI/UX et contribution à l'écosystème hospitalier"
     ],
-    "poste": "Développer Fullstack"
+    "poste": "Développeur Logiciel – Stage Startup Nursery"
   },
   {
     "id": "exp_14",
@@ -629,25 +623,63 @@
     "entreprise": "2RouesVertes",
     "logo": "assets/images/entreprises/2rouesvertes_original_logo.webp",
     "image": "assets/images/realisations/vitrine.webp",
-    "contexte": "Création d’une boutique en ligne pour la vente de vélos électriques",
-    "objectifs":["Améliorer la visibilité et automatiser la gestion du stock et des commandes."],
-    "missions": ["Installation et configuration de PrestaShop, gestion de base MySQL, intégration vidéos, hébergement OVH."],
-    "code": "// Extrait de config PrestaShop\n$db = new PDO('mysql:host=localhost;dbname=boutique', 'user', 'pass');",
-    "tags": ["E-commerce", "PrestaShop", "PHP", "Base de données"],
+    "contexte": "Stage en développement logiciel visant la transformation du site vitrine statique de 2RouesVertes en boutique e-commerce dynamique et administrable.",
+    "objectifs": [
+      "Mener une étude comparative entre PrestaShop et Magento pour identifier le CMS le plus adapté",
+      "Reproduire l'identité visuelle du site existant à partir de sa charte graphique",
+      "Développer spécifiquement un champ de gestion de vidéos dans le back-office pour enrichir les fiches produits",
+      "Mettre en place la gestion du catalogue, la base MySQL et le déploiement sur hébergement OVH via FTP"
+    ],
+    "missions": [
+      "1. Étude comparative CMS : Évaluation des solutions PrestaShop et Magento selon les besoins métiers.",
+      "2. Intégration graphique & CMS : Adaptation du template Smarty/HTML/CSS à la charte visuelle.",
+      "3. Développement spécifique : Création d'un champ back-office pour intégrer des vidéos de présentation et de test.",
+      "4. BDD & Déploiement : Modélisation MySQL sous phpMyAdmin et transfert FTP vers les serveurs OVH."
+    ],
+    "code": "// Extrait de config PrestaShop / PDO MySQL\n$db = new PDO('mysql:host=localhost;dbname=2rouesvertes_shop', 'user', 'pass');",
+    "tags": ["E-commerce", "PrestaShop", "Magento", "PHP", "Smarty", "MySQL", "phpMyAdmin", "OVH"],
     "stack": {
       "frontend": ["Smarty", "HTML", "CSS", "JavaScript", "jQuery"],
-      "backend": ["PHP", "Prestashop", "MySQL"],
-      "devops": ["FTP/SSH"]
+      "backend": ["PHP", "PrestaShop", "MySQL", "phpMyAdmin"],
+      "devops & tools": ["FileZilla FTP", "OVH Hosting"]
     },
-    "periode": "Mars 2010 - Juin 2012",
+    "periode": "Mars 2010 – Juin 2010 (Stage)",
     "lienProjet": "https://www.2rouesvertes.fr",
     "youtubeVideoId": "gbalqHfDWCM",
     "resultats": [
-      "Créer une boutique en ligne, installer PrestaShop",
-      "Deployer sur OVH",
-      "Back-office opérationnel pour la gestion de stock et de commandes"
+      "Transformation réussie du site vitrine statique en boutique e-commerce opérationnelle",
+      "Développement spécifique du module vidéo back-office pour l'enrichissement des fiches produits",
+      "Back-office de gestion du catalogue et des stocks déployé chez OVH"
     ],
-    "poste": "Développeur Web"
+    "poste": "Développeur Logiciel – Stage E-Commerce"
+  },
+  {
+    "id": "exp_03_afpa",
+    "entreprise": "AFPA Toulouse",
+    "logo": "assets/images/entreprises/2rouesvertes_original_logo.webp",
+    "image": "assets/images/realisations/vitrine.webp",
+    "contexte": "Formation professionnelle structurée autour de deux modules majeurs : programmation orientée objet (C#, conception d'interfaces homme-machine IHM) et développement / gestion de bases de données relationnelles (SQL, MySQL).",
+    "objectifs": [
+      "Acquérir les principes de la programmation orientée objet et structurer la logique applicative",
+      "Maîtriser la modélisation, la création, l'interrogation et la gestion de bases de données relationnelles"
+    ],
+    "missions": [
+      "1. Module POO & Conception : Apprentissage du C#, développement d'IHM et principes de POO.",
+      "2. Module Bases de données : Modélisation relationnelle, requêtage SQL et persistance sous MySQL."
+    ],
+    "code": "// Exemple de requête SQL d'apprentissage\nSELECT p.nom, c.libelle FROM produits p JOIN categories c ON p.cat_id = c.id;",
+    "tags": ["Formation", "AFPA", "POO", "C#", "SQL", "MySQL", "BDD"],
+    "stack": {
+      "Programmation": ["C#", "POO", "Conception IHM"],
+      "Bases de données": ["SQL", "MySQL", "Modélisation relationnelle"]
+    },
+    "periode": "Septembre 2009 – Juillet 2010",
+    "lienProjet": "",
+    "resultats": [
+      "Module Développement et gestion de bases de données validé",
+      "Acquisition du socle fondamental en bases de données et conception logicielle"
+    ],
+    "poste": "Développeur Logiciel (Formation AFPA)"
   },
   {
     "id": "exp_03",

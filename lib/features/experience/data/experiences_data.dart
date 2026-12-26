@@ -53,6 +53,11 @@ class Experience {
           if (allText.contains('clean')) score += 0.4;
           if (allText.contains('modul')) score += 0.3;
           if (allText.contains('ddd') || allText.contains('mvvm')) score += 0.3;
+          if (allText.contains('cctp') ||
+              allText.contains('amoa') ||
+              allText.contains('cadrage')) {
+            score += 0.3;
+          }
           break;
         case TechPillar.stateManagement:
           if (allText.contains('riverpod') || allText.contains('bloc')) {
@@ -63,18 +68,28 @@ class Experience {
           }
           break;
         case TechPillar.testing:
-          if (allText.contains('test')) score += 0.4;
-          if (allText.contains('qualité')) score += 0.3;
+          if (allText.contains('test')) score += 0.3;
+          if (allText.contains('qualité')) score += 0.2;
+          if (allText.contains('karma') ||
+              allText.contains('jasmine') ||
+              allText.contains('junit') ||
+              allText.contains('cypress')) {
+            score += 0.3;
+          }
           break;
         case TechPillar.security:
           if (allText.contains('auth')) score += 0.3;
-          if (allText.contains('chiffr')) score += 0.4;
+          if (allText.contains('chiffr') || allText.contains('sécur')) {
+            score += 0.4;
+          }
           break;
         case TechPillar.performance:
           if (allText.contains('perf') || allText.contains('optim')) {
             score += 0.4;
           }
-          if (allText.contains('async')) score += 0.3;
+          if (allText.contains('async') || allText.contains('websocket')) {
+            score += 0.3;
+          }
           break;
         case TechPillar.cicd:
           if (allText.contains('ci') || allText.contains('deploy')) {
