@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 2 (Navigation 7 entrées, socle technique & Accueil).
+- [ ] Refonte stratégique Godzyken — Mission 3 (Expertises & Catalogue des 7 Offres « Sur devis »).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Aucun point bloquant pour Mission 2.
+- [ ] Validation de la Mission 2 avant commit et démarrage de la Mission 3.
 
 ## Terminées
+
+- [x] Mission 2 — Navigation 7 entrées, socle technique (`showPerformanceOverlay`, `ProviderScope`), retrait FAB et refonte de l'accueil (10/10 tests verts).
 
 - [x] Mission 1 — Architecture éditoriale, dossier `docs/refonte/`, ADR-008 et déplacement `docs/audit_infrastructure/` vers `emap_services/docs/`.
 

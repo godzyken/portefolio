@@ -28,7 +28,6 @@ class MyFullApp extends ConsumerWidget {
     if (themeAsync.isLoading) {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
-        showPerformanceOverlay: true,
         theme: themeData,
         home: const Scaffold(
           backgroundColor: Color(0xFF0A0A0A),
@@ -71,7 +70,8 @@ class MyFullApp extends ConsumerWidget {
       enabled: true,
       tree: WidgetTree(context: context),
       child: MaterialApp.router(
-        title: 'Portfolio',
+        title:
+            'Godzyken | Consultant AMOA & Architecte de solutions numériques et IA',
         theme: themeData,
         darkTheme: themeData,
         themeMode: themeMode.mode == AppThemeMode.dark

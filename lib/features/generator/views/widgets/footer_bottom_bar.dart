@@ -13,63 +13,69 @@ class PortfolioFooter extends ConsumerWidget {
     final info = ref.watch(responsiveInfoProvider);
     final isMobile = info.isMobile;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface.withValues(alpha: 0.92),
+        border: Border(
+          top: BorderSide(
+            color: theme.colorScheme.outline.withValues(alpha: 0.14),
+          ),
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // --- Icônes / Infos principales ---
           Wrap(
-            spacing: isMobile ? 16 : 32, // Réduction de l'espacement sur mobile
-            runSpacing: isMobile
-                ? 8
-                : 12, // Réduction de l'espacement vertical sur mobile
+            spacing: isMobile ? 12 : 24,
+            runSpacing: isMobile ? 6 : 8,
             alignment: WrapAlignment.center,
             children: [
-              _buildFooterInfo(
-                  context, theme, info, Icons.schedule, 'Réponse sous 24h'),
               _buildFooterInfo(
                 context,
                 theme,
                 info,
-                Icons.gavel,
-                'Confidentialité garantie',
-                route: '/legal',
+                Icons.description_outlined,
+                'Prestations sur devis',
+                route: '/offres',
+              ),
+              _buildFooterInfo(
+                context,
+                theme,
+                info,
+                Icons.fact_check_outlined,
+                'Diagnostic d’orientation',
+                route: '/diagnostic',
               ),
               _buildFooterInfo(
                 context,
                 theme,
                 info,
                 Icons.psychology_outlined,
-                'Parler à mon Avatar IA',
+                'Avatar IA (découverte)',
                 route: '/avatar',
               ),
               _buildFooterInfo(
-                  context, theme, info, Icons.verified, 'Devis gratuit'),
+                context,
+                theme,
+                info,
+                Icons.gavel_outlined,
+                'Mentions légales & RGPD',
+                route: '/legal',
+              ),
             ],
           ),
-
-          const ResponsiveBox(paddingSize: ResponsiveSpacing.xs),
-
-          // --- Séparateur léger ---
-          Divider(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
-            thickness: 0.5,
-            height: isMobile ? 16 : 24, // Hauteur réduite sur mobile
-          ),
-
-          // --- Section Copyright (5 taps rapides = accès admin, discret) ---
+          const SizedBox(height: 8),
           _SecretAdminTrigger(year: DateTime.now().year),
         ],
       ),
     );
   }
 
-  /// Élément d'information du footer
   Widget _buildFooterInfo(
     BuildContext context,
     ThemeData theme,
-    ResponsiveInfo info, // Ajout de ResponsiveInfo
+    ResponsiveInfo info,
     IconData icon,
     String text, {
     String? route,
@@ -77,21 +83,17 @@ class PortfolioFooter extends ConsumerWidget {
     final isMobile = info.isMobile;
     final content = Row(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Icon(
           icon,
-          size: isMobile
-              ? 16
-              : 18, // Taille d'icône légèrement réduite sur mobile
-          color: theme.colorScheme.primary.withValues(alpha: 0.8),
+          size: isMobile ? 15 : 16,
+          color: theme.colorScheme.primary.withValues(alpha: 0.85),
         ),
-        const ResponsiveBox(paddingSize: ResponsiveSpacing.xs),
+        const SizedBox(width: 6),
         ResponsiveText.bodySmall(
-          // Changé de bodyMedium à bodySmall pour plus de compacité sur mobile
           text,
           style: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.78),
           ),
         ),
       ],
@@ -104,10 +106,9 @@ class PortfolioFooter extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         hoverColor: theme.colorScheme.primary.withValues(alpha: 0.08),
-        onTap: () => context.push(route),
-        child: ResponsiveBox(
-          paddingSize: ResponsiveSpacing.xs,
-          padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+        onTap: () => context.go(route),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
           child: content,
         ),
       ),
@@ -155,9 +156,10 @@ class _SecretAdminTriggerState extends State<_SecretAdminTrigger> {
       behavior: HitTestBehavior.opaque,
       onTap: _onTap,
       child: ResponsiveText.bodySmall(
-        '© ${widget.year} Godzyken — Tous droits réservés.',
+        '© ${widget.year} Godzyken — Consultant AMOA & Architecte de solutions numériques et IA.',
+        textAlign: TextAlign.center,
         style: TextStyle(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+          color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
         ),
       ),
     );

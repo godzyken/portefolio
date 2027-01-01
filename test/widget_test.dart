@@ -119,11 +119,16 @@ void main() {
 
     await tester.pump();
 
-    // 4. Vérifiez la présence d'un texte clé de votre page d'accueil.
-    //    Changez ce texte pour qu'il corresponde à un vrai texte de votre UI.
-    //    Par exemple, si vous avez un titre "Développeur Flutter" ou votre nom.
-    //    `findsOneWidget` signifie "trouve exactement un widget correspondant".
-    expect(find.textContaining("Développeur Flutter"), findsOneWidget);
+    // 4. Vérifiez la présence du positionnement Godzyken sur la page d'accueil.
+    expect(
+      find.textContaining(
+        'Votre projet numérique mérite une architecture',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Présenter mon projet'), findsWidgets);
+    expect(find.text('Découvrir les expertises'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
 
     // 5. Vous pouvez aussi chercher un autre widget, comme votre image de profil,
     //    si vous lui avez donné une clé de test.
@@ -153,6 +158,9 @@ class MockSplashNotifier extends SplashNotifier {
 void setupTestAssets() {
   // 1. Définir les données pour chaque fichier
   final Map<String, dynamic> mockData = {
+    'assets/data/positioning.json': jsonDecode(
+      File('assets/data/positioning.json').readAsStringSync(),
+    ),
     'assets/data/services.json': [
       {'id': '1', 'name': 'Service Test'}
     ],
@@ -174,6 +182,7 @@ void setupTestAssets() {
   };
 
   final manifest = {
+    'assets/data/positioning.json': ['assets/data/positioning.json'],
     'assets/data/services.json': ['assets/data/services.json'],
     'assets/data/projects.json': ['assets/data/projects.json'],
     'assets/data/experience.json': ['assets/data/experience.json'],

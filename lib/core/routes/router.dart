@@ -24,6 +24,7 @@ import '../../features/project_wizard/views/screens/project_wizard_screen.dart';
 import '../../features/projets/views/screens/projects_screen.dart';
 import '../notifier/notifiers.dart';
 import '../provider/providers.dart';
+import '../ui/widgets/section_placeholder_screen.dart';
 
 /// Capture la route réellement demandée par l'utilisateur (deep link web
 /// via HashUrlStrategy, ex: recharger sur /#/avatar) AVANT que
@@ -154,6 +155,78 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               path: '/',
               name: 'home',
               builder: (_, __) => const HomeScreen(),
+            ),
+            GoRoute(
+              path: '/expertises',
+              name: 'expertises',
+              builder: (_, __) => const SectionPlaceholderScreen(
+                title: 'Expertises — Une chaîne de valeur intégrée',
+                seoTitle: 'Expertises | Godzyken',
+                seoDescription:
+                    'Conseil AMOA, architecture logicielle, développement Flutter, intégration IA et automatisation, pilotage de projet et transformation digitale.',
+                seoUrl: 'https://godzyken.github.io/portefolio/expertises',
+                subtitle:
+                    'La page détaillée des 6 expertises reliées en chaîne de valeur sera enrichie lors de la Mission 3.',
+                icon: Icons.architecture_outlined,
+                highlights: [
+                  'Conseil AMOA & conception fonctionnelle',
+                  'Architecture de solutions numériques',
+                  'Développement applicatif Flutter',
+                  'Intégration IA et automatisation métier',
+                  'Pilotage et coordination de projet',
+                  'Transformation digitale',
+                ],
+                secondaryRoute: '/offres',
+                secondaryLabel: 'Voir les offres',
+              ),
+            ),
+            GoRoute(
+              path: '/methodologie',
+              name: 'methodologie',
+              builder: (_, __) => const SectionPlaceholderScreen(
+                title: 'Méthodologie — 7 phases de mission',
+                seoTitle: 'Méthodologie | Godzyken',
+                seoDescription:
+                    'Découvrez les 7 phases d’accompagnement Godzyken et la collaboration active attendue côté client.',
+                seoUrl: 'https://godzyken.github.io/portefolio/methodologie',
+                subtitle:
+                    'La page détaillée des 7 phases et de l’implication client sera construite lors de la Mission 4.',
+                icon: Icons.route_outlined,
+                highlights: [
+                  'Découverte, Diagnostic & Cadrage',
+                  'Conception fonctionnelle et technique',
+                  'Réalisation, Validation & Recette',
+                  'Livraison, documentation et évolution',
+                ],
+                secondaryRoute: '/diagnostic',
+                secondaryLabel: 'Faire un diagnostic',
+              ),
+            ),
+            GoRoute(
+              path: '/realisations',
+              name: 'realisations',
+              builder: (_, __) => const ProjectsScreen(),
+            ),
+            GoRoute(
+              path: '/a-propos',
+              name: 'a_propos',
+              builder: (_, __) => const SectionPlaceholderScreen(
+                title: 'À propos — Godzyken',
+                seoTitle: 'À propos | Godzyken',
+                seoDescription:
+                    'Consultant AMOA et architecte de solutions numériques et IA : relier les enjeux métier aux réalités techniques.',
+                seoUrl: 'https://godzyken.github.io/portefolio/a-propos',
+                subtitle:
+                    'La présentation complète du parcours (architecture/habitat, conception applicative, santé, Flutter et IA) sera enrichie lors de la Mission 6.',
+                icon: Icons.person_outline,
+                highlights: [
+                  'Double lecture métier et technique',
+                  'Culture conception, modélisation et architecture',
+                  'Expérience sur des applications métier et environnements exigeants',
+                ],
+                secondaryRoute: '/experiences',
+                secondaryLabel: 'Voir le parcours détaillé',
+              ),
             ),
             GoRoute(
               path: '/experiences',

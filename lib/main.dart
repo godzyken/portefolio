@@ -20,80 +20,10 @@ import 'features/generator/views/generator_widgets_extentions.dart';
 import 'features/parametres/themes/controller/theme_controller.dart';
 import 'features/parametres/themes/provider/theme_repository_provider.dart';
 
-// ====================
-// ÉTAPE 1 : Test minimal
-// Décommentez UNIQUEMENT cette section pour tester
-// ====================
-/*void main() {
-  runApp(const MyMinimalApp());
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// ENTRY POINT
+// ─────────────────────────────────────────────────────────────────────────────
 
-class MyMinimalApp extends StatelessWidget {
-  const MyMinimalApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Debug Portfolio',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
-      home: const DebugScreen(),
-    );
-  }
-}
-
-class DebugScreen extends StatelessWidget {
-  const DebugScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Debug Portfolio")),
-      body: const SafeArea(child: GeolocationTesterWidget()),
-    );
-  }
-}*/
-
-// ====================
-// ÉTAPE 2 : Test avec Router
-// Décommentez cette section après validation de l'étape 1
-// ====================
-/*void main() {
-  runApp(
-    ProviderScope(
-      overrides: [
-        themeControllerProvider.overrideWith(ThemeController.new),
-        navigatorKeyProvider.overrideWithValue(GlobalKey<NavigatorState>()),
-      ],
-      child: const ResponsiveScope(child: MyRouterApp()),
-    ),
-  );
-}
-
-class MyRouterApp extends ConsumerWidget {
-  const MyRouterApp({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(themeControllerProvider);
-    final router = ref.watch(goRouterProvider);
-
-    return MaterialApp.router(
-      title: 'Router Test',
-      theme: theme.toThemeData(),
-      darkTheme: theme.toThemeData(),
-      routerConfig: router,
-      debugShowCheckedModeBanner: false,
-    );
-  }
-}*/
-
-// ====================
-// ÉTAPE 3 : Application complète
-// Version finale avec toutes les fonctionnalités
-// ====================
 const _log = AppLogger('Main');
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -138,9 +68,13 @@ Future<void> _boot() async {
 
   setUrlStrategy(const HashUrlStrategy());
 
-  // ── ProviderContainer racine ───────────────────────────────────────────────
+  // ── ProviderContainer racine (scope unique) ────────────────────────────────
   final container = ProviderContainer(
     observers: const [AppProviderObserver()],
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(bootstrap.prefs),
+      themeControllerProvider.overrideWith(ThemeController.new),
+    ],
   );
 
   // ── Validation configuration ───────────────────────────────────────────────
@@ -154,7 +88,7 @@ Future<void> _boot() async {
   // ── Singleton Env ──────────────────────────────────────────────────────────
   Env.init(container);
 
-  // ── Supabase (tarifs & formulaire admin) ─────────────────────────────────
+  // ── Supabase (back-office admin) ───────────────────────────────────────────
   await SupabaseService.init(
     url: Env.supabaseUrl,
     anonKey: Env.supabaseAnonKey,
@@ -164,15 +98,8 @@ Future<void> _boot() async {
   runApp(
     UncontrolledProviderScope(
       container: container,
-      child: ProviderScope(
-        observers: const [AppProviderObserver()],
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(bootstrap.prefs),
-          themeControllerProvider.overrideWith(ThemeController.new),
-        ],
-        child: ResponsiveScope(
-          child: MyFullApp(bootstrap: bootstrap),
-        ),
+      child: ResponsiveScope(
+        child: MyFullApp(bootstrap: bootstrap),
       ),
     ),
   );

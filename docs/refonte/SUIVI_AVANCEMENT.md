@@ -9,7 +9,7 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **M0** | Audit de l'existant | ✅ Terminée | Validée | 6 arbitrages confirmés par l'utilisateur |
 | **M1** | Architecture éditoriale et commerciale | ✅ Terminée | Validée | Dossier `docs/refonte/` validé et committé + `.ai/` mis à jour |
-| **M2** | Navigation, socle & Accueil | 🟡 En cours | Oui | Inclut fix `showPerformanceOverlay`, `ProviderScope`, retrait FAB |
+| **M2** | Navigation, socle & Accueil | ✅ Terminée | En revue (avant M3) | Navbar 7 entrées, Drawer mobile, `FadeTransition`, fix `showPerformanceOverlay` & `ProviderScope`, Home refondue, 10/10 tests verts |
 | **M3** | Expertises & 7 Offres (« Sur devis ») | ⬜ À faire | Oui | Zéro prix public, `/admin` préservé |
 | **M4** | Méthodologie & collaboration client | ⬜ À faire | Oui | 7 phases + encadré pédagogique AMOA |
 | **M5** | Réalisations & études de cas | ⬜ À faire | Oui | Anonymisation EMAP-82, retrait KPI simulés, exclusion Egote Live & Compta4me |

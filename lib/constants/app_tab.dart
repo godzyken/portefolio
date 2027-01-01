@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:portefolio/core/ui/widgets/responsive_text.dart';
 
 import '../core/provider/json_data_provider.dart';
-import '../core/provider/providers.dart';
 import '../features/experience/views/widgets/experience_filter_chips.dart';
-import '../features/projets/data/project_data.dart';
-import '../features/projets/providers/projet_providers.dart';
 
 class AppBarConfig {
   final String title;
@@ -21,16 +17,20 @@ class AppBarConfig {
   });
 }
 
+/// Navigation principale orientée conseil & conversion (7 pages).
 enum AppTab {
-  home(path: '/', label: 'Home', icon: Icons.home),
-  experiences(path: '/experiences', label: 'Exp', icon: Icons.history),
-  projects(path: '/projects', label: 'Projets', icon: Icons.work),
-  avatar(path: '/avatar', label: 'Avatar IA', icon: Icons.psychology),
-  contact(path: '/contact', label: 'Contact', icon: Icons.mail),
-  startProject(
-      path: '/start-project',
-      label: 'Cadrer un projet',
-      icon: Icons.rocket_launch);
+  home(path: '/', label: 'Accueil', icon: Icons.home_outlined),
+  expertises(
+      path: '/expertises',
+      label: 'Expertises',
+      icon: Icons.architecture_outlined),
+  offres(path: '/offres', label: 'Offres', icon: Icons.layers_outlined),
+  methodologie(
+      path: '/methodologie', label: 'Méthodologie', icon: Icons.route_outlined),
+  realisations(
+      path: '/realisations', label: 'Réalisations', icon: Icons.work_outline),
+  aPropos(path: '/a-propos', label: 'À propos', icon: Icons.person_outline),
+  contact(path: '/contact', label: 'Contact', icon: Icons.mail_outline);
 
   final String path;
   final String label;
@@ -38,36 +38,39 @@ enum AppTab {
 
   const AppTab({required this.path, required this.label, required this.icon});
 
-// 🔥 Chaque onglet expose sa config d’AppBar
-  AppBarConfig config(BuildContext context, WidgetRef ref) {
+  /// Chaque onglet expose sa configuration d'AppBar.
+  AppBarConfig config(BuildContext context, WidgetRef ref,
+      {String location = '/'}) {
     switch (this) {
       case AppTab.home:
-        return AppBarConfig(title: "Godzyken Portefolio", actions: [
-          // Bouton de debug (à retirer en production)
-/*          IconButton(
-            icon: const Icon(Icons.bug_report),
-            tooltip: 'Debug Assets',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AssetsDebugger()),
-              );
-            },
-          ),*/
-          IconButton(
-            icon: const Icon(Icons.palette_outlined),
-            tooltip: 'Personnaliser le thème',
-            onPressed: () => context.pushNamed('theme_settings'),
-          ),
-          const SizedBox.shrink(),
-        ]);
-
-      case AppTab.experiences:
-        final expAsync = ref.watch(experiencesProvider);
-        final isPageView = ref.watch(isPageViewProvider);
-
         return AppBarConfig(
-            title: "Expériences",
+          title: 'Godzyken',
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.palette_outlined),
+              tooltip: 'Personnaliser le thème',
+              onPressed: () => context.pushNamed('theme_settings'),
+            ),
+          ],
+        );
+
+      case AppTab.expertises:
+        return const AppBarConfig(title: 'Expertises');
+
+      case AppTab.offres:
+        return const AppBarConfig(title: 'Offres');
+
+      case AppTab.methodologie:
+        return const AppBarConfig(title: 'Méthodologie');
+
+      case AppTab.realisations:
+        return const AppBarConfig(title: 'Réalisations');
+
+      case AppTab.aPropos:
+        if (location.startsWith('/experiences')) {
+          final expAsync = ref.watch(experiencesProvider);
+          return AppBarConfig(
+            title: 'Parcours détaillé',
             drawer: Drawer(
               child: SafeArea(
                 child: Padding(
@@ -96,109 +99,37 @@ enum AppTab {
                       );
                     },
                     error: (e, _) =>
-                        Text("Erreur de chargement: ${e.toString()}"),
+                        Text('Erreur de chargement: ${e.toString()}'),
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
                   ),
                 ),
               ),
             ),
-            actions: [
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Row(
-                  children: [
-                    const ResponsiveText.bodySmall('Vue:',
-                        style: TextStyle(fontSize: 12)),
-                    const SizedBox(width: 4),
-                    ToggleButtons(
-                      constraints:
-                          const BoxConstraints(minHeight: 30, minWidth: 40),
-                      isSelected: <bool>[isPageView, !isPageView],
-                      onPressed: (index) {
-                        // ✅ Logique corrigée
-                        if (index == 0) {
-                          // Clic sur Swipe
-                          ref.read(isPageViewProvider.notifier).setTrue();
-                        } else {
-                          // Clic sur Timeline
-                          ref.read(isPageViewProvider.notifier).setFalse();
-                        }
-                      },
-                      selectedColor: Theme.of(context).colorScheme.onPrimary,
-                      color: Theme.of(context).colorScheme.primary,
-                      fillColor: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                      children: const [
-                        Tooltip(
-                          message: 'Mode Swipe (glisser)',
-                          child: Text("⇆", style: TextStyle(fontSize: 12)),
-                        ),
-                        Tooltip(
-                          message: 'Mode Timeline',
-                          child: Text("⏱", style: TextStyle(fontSize: 12)),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ]);
-
-      case AppTab.projects:
-        final projects = ref
-            .read(projectsProvider)
-            .maybeWhen(data: (list) => list, orElse: () => <ProjectInfo>[]);
-
-        return AppBarConfig(
-          title: "Mes Projets",
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.construction_rounded),
-              tooltip: "Parametres wakatime",
-              onPressed: () => context.pushNamed("wakatime_settings"),
-            ),
-            IconButton(
-              icon: const Icon(Icons.select_all),
-              tooltip: "Tout sélectionner",
-              onPressed: () {
-                ref.read(selectedProjectsProvider.notifier).toggleAll(projects);
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.picture_as_pdf),
-              tooltip: "Exporter PDF",
-              onPressed: () {
-                final selected = ref.read(selectedProjectsProvider);
-                if (selected.isNotEmpty) {
-                  ref.read(pdfExportProvider).export(selected);
-                  context.pushNamed("pdf");
-                }
-              },
-            ),
-          ],
-        );
-
-      case AppTab.avatar:
-        return const AppBarConfig(title: "Avatar Interactif");
+          );
+        }
+        return const AppBarConfig(title: 'À propos');
 
       case AppTab.contact:
-        return const AppBarConfig(title: "Contact");
-
-      case AppTab.startProject:
-        return const AppBarConfig(title: "Cadrage de Projet");
+        return const AppBarConfig(title: 'Contact');
     }
   }
 
   static AppTab fromLocation(String location) {
-    if (location.startsWith('/experiences')) return AppTab.experiences;
-    if (location.startsWith('/projects')) return AppTab.projects;
-    if (location.startsWith('/avatar')) return AppTab.avatar;
+    if (location.startsWith('/expertises')) return AppTab.expertises;
+    if (location.startsWith('/offres') || location.startsWith('/tarifs')) {
+      return AppTab.offres;
+    }
+    if (location.startsWith('/methodologie')) return AppTab.methodologie;
+    if (location.startsWith('/realisations') ||
+        location.startsWith('/projects')) {
+      return AppTab.realisations;
+    }
+    if (location.startsWith('/a-propos') ||
+        location.startsWith('/experiences')) {
+      return AppTab.aPropos;
+    }
     if (location.startsWith('/contact')) return AppTab.contact;
-    if (location.startsWith('/start-project')) return AppTab.startProject;
     return AppTab.home;
   }
 }

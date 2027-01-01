@@ -1,0 +1,261 @@
+{
+  "brand": "Godzyken",
+  "role": "Consultant AMOA & Architecte de solutions numériques et IA",
+  "tagline": "Du besoin métier à la solution opérationnelle.",
+  "hero": {
+    "title": "Votre projet numérique mérite une architecture, pas seulement du code.",
+    "subtitle": "J'accompagne les organisations de l'analyse du besoin à la mise en production de solutions numériques adaptées à leurs réalités métier.",
+    "pillars": [
+      "AMOA",
+      "Architecture logicielle",
+      "Flutter",
+      "IA",
+      "Automatisation"
+    ],
+    "primaryCtaLabel": "Présenter mon projet",
+    "primaryCtaRoute": "/contact",
+    "secondaryCtaLabel": "Découvrir les expertises",
+    "secondaryCtaRoute": "/expertises"
+  },
+  "problems": [
+    {
+      "id": "idea-to-project",
+      "title": "Structurer une idée",
+      "description": "Vous avez une idée mais ne savez pas comment la transformer en projet réalisable.",
+      "icon": "lightbulb"
+    },
+    {
+      "id": "disconnected-tools",
+      "title": "Connecter vos outils",
+      "description": "Vos outils actuels ne communiquent pas entre eux.",
+      "icon": "hub"
+    },
+    {
+      "id": "manual-processes",
+      "title": "Limiter les tâches manuelles",
+      "description": "Vos processus métier reposent encore sur des tâches manuelles.",
+      "icon": "repeat"
+    },
+    {
+      "id": "business-app",
+      "title": "Créer une application métier",
+      "description": "Vous souhaitez développer une application métier.",
+      "icon": "apps"
+    },
+    {
+      "id": "pragmatic-ai",
+      "title": "Intégrer l'IA utilement",
+      "description": "Vous voulez intégrer l'IA sans multiplier les outils inutiles.",
+      "icon": "smart_toy"
+    },
+    {
+      "id": "project-governance",
+      "title": "Sécuriser le pilotage",
+      "description": "Votre projet informatique manque de cadrage ou de pilotage.",
+      "icon": "track_changes"
+    },
+    {
+      "id": "bridge-business-tech",
+      "title": "Relier métier et technique",
+      "description": "Vous avez besoin d'un interlocuteur technique capable de dialoguer avec vos équipes métier.",
+      "icon": "handshake"
+    }
+  ],
+  "valueChain": [
+    {
+      "step": 1,
+      "id": "besoin-metier",
+      "title": "Besoin métier",
+      "summary": "Clarifier le contexte, les enjeux opérationnels et les irritants réels avant toute solution technique.",
+      "deliverable": "Note d'intention et enjeux priorisés",
+      "targetRoute": "/methodologie"
+    },
+    {
+      "step": 2,
+      "id": "analyse",
+      "title": "Analyse",
+      "summary": "Observer l'existant, les outils en place, les flux d'information et les contraintes terrain.",
+      "deliverable": "Diagnostic de l'existant",
+      "targetRoute": "/offres/diagnostic-cadrage"
+    },
+    {
+      "step": 3,
+      "id": "cadrage",
+      "title": "Cadrage",
+      "summary": "Formaliser les objectifs, le périmètre, les priorités et les critères de réussite.",
+      "deliverable": "Expression de besoins & feuille de route",
+      "targetRoute": "/offres/diagnostic-cadrage"
+    },
+    {
+      "step": 4,
+      "id": "conception",
+      "title": "Conception",
+      "summary": "Modéliser les parcours utilisateurs, règles de gestion, cas d'usage et backlog priorisé.",
+      "deliverable": "Spécifications fonctionnelles & user stories",
+      "targetRoute": "/offres/amoa-conception-fonctionnelle"
+    },
+    {
+      "step": 5,
+      "id": "architecture",
+      "title": "Architecture",
+      "summary": "Définir une architecture modulaire, des données cohérentes, des API et une stratégie de sécurité.",
+      "deliverable": "Dossier d'architecture technique",
+      "targetRoute": "/offres/architecture-logicielle"
+    },
+    {
+      "step": 6,
+      "id": "developpement",
+      "title": "Développement",
+      "summary": "Construire l'application métier (Flutter mobile/web/desktop) de manière incrémentale et maintenable.",
+      "deliverable": "Incréments applicatifs testables",
+      "targetRoute": "/offres/developpement-flutter"
+    },
+    {
+      "step": 7,
+      "id": "integration",
+      "title": "Intégration",
+      "summary": "Connecter les API, services tiers, automatisations et briques IA sous contrôle humain.",
+      "deliverable": "Flux interconnectés & garde-fous documentés",
+      "targetRoute": "/offres/ia-automatisation"
+    },
+    {
+      "step": 8,
+      "id": "validation",
+      "title": "Validation",
+      "summary": "Organiser les tests, accompagner les recettes métier et corriger les anomalies avec le client.",
+      "deliverable": "Plan et rapport de recette",
+      "targetRoute": "/methodologie"
+    },
+    {
+      "step": 9,
+      "id": "exploitation",
+      "title": "Exploitation",
+      "summary": "Préparer la mise en production, documenter, accompagner la prise en main et planifier les évolutions.",
+      "deliverable": "Documentation & plan d'évolution",
+      "targetRoute": "/offres/transformation-digitale"
+    }
+  ],
+  "expertises": [
+    {
+      "id": "amoa",
+      "title": "Conseil AMOA",
+      "summary": "Traduire vos enjeux métier en spécifications claires et organiser la convergence entre équipes métier et techniques.",
+      "icon": "assignment",
+      "offerSlug": "amoa-conception-fonctionnelle"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture de solutions numériques",
+      "summary": "Concevoir des socles fiables, modulaires, sécurisés et maintenables, sans technologie imposée sans justification.",
+      "icon": "architecture",
+      "offerSlug": "architecture-logicielle"
+    },
+    {
+      "id": "flutter",
+      "title": "Développement applicatif Flutter",
+      "summary": "Réaliser des applications métier multiplateformes (mobile, web, desktop) adaptées aux usages terrain réels.",
+      "icon": "devices",
+      "offerSlug": "developpement-flutter"
+    },
+    {
+      "id": "ia-automatisation",
+      "title": "Intégration IA et automatisation",
+      "summary": "Optimiser des processus ciblés avec des garde-fous clairs : limites, coûts d'API, confidentialité et validation humaine.",
+      "icon": "auto_awesome",
+      "offerSlug": "ia-automatisation"
+    },
+    {
+      "id": "pilotage",
+      "title": "Pilotage et coordination de projet",
+      "summary": "Structurer les jalons, maîtriser les risques et sécuriser la conformité aux besoins tout au long de la réalisation.",
+      "icon": "timeline",
+      "offerSlug": "pilotage-projet"
+    },
+    {
+      "id": "transformation",
+      "title": "Transformation digitale",
+      "summary": "Moderniser progressivement les outils, interconnecter les flux et accompagner l'appropriation par les équipes.",
+      "icon": "sync_alt",
+      "offerSlug": "transformation-digitale"
+    }
+  ],
+  "featuredProjects": [
+    {
+      "id": "egote-services",
+      "title": "Egote Services",
+      "sector": "Services & gestion opérationnelle",
+      "statusLabel": "En développement",
+      "statusType": "in_development",
+      "context": "Projet applicatif multiplateforme visant à centraliser la gestion administrative, RH, approvisionnement et suivi terrain.",
+      "businessNeed": "Réduire la dispersion des outils et structurer le suivi des interventions et de l'activité commerciale.",
+      "problem": "Coexistence de supports hétérogènes freinant la continuité entre terrain, suivi administratif et prospection.",
+      "workDone": "Cadrage fonctionnel, conception d'architecture modulaire Flutter, modules métiers et préparation au déploiement multiplateforme.",
+      "techChoices": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "Architecture modulaire"
+      ],
+      "features": [
+        "Modules RH et approvisionnement",
+        "Suivi commercial / CRM",
+        "Interfaces adaptées mobile et desktop",
+        "Prototypage visualisation 3D/AR"
+      ],
+      "currentState": "Projet actif en cours de développement. Aucun indicateur commercial public tant que le périmètre n'est pas validé en production.",
+      "lessons": "L'alignement préalable des règles métier et la séparation des modules évitent les régressions lors de l'élargissement fonctionnel."
+    },
+    {
+      "id": "bat-track",
+      "title": "BatTrack",
+      "sector": "BTP & suivi de chantier",
+      "statusLabel": "En développement",
+      "statusType": "in_development",
+      "context": "Conception d'une application Flutter orientée terrain pour centraliser les chantiers, interventions et documents techniques.",
+      "businessNeed": "Assurer la continuité de saisie même en zone à faible connectivité et automatiser la génération documentaire.",
+      "problem": "Les équipes terrain perdent du temps en ressaisies et manquent d'un support unifié pour les comptes rendus et suivis.",
+      "workDone": "Conception d'une architecture offline-first, modélisation des interventions, génération de PDF et prototypes de capteurs IoT et vues 3D/VR simulées.",
+      "techChoices": [
+        "Flutter",
+        "Hive",
+        "Firebase",
+        "Génération PDF",
+        "3D / glTF"
+      ],
+      "features": [
+        "Gestion des chantiers et interventions",
+        "Stockage local hors-ligne",
+        "Génération PDF de comptes rendus",
+        "Démonstrateur IoT & visualisation 3D/VR (données simulées)"
+      ],
+      "currentState": "En développement — les flux IoT et WebSocket intégrés à ce stade sont simulés à des fins de démonstration technique.",
+      "lessons": "Penser le mode hors-ligne dès l'architecture simplifie fortement la synchronisation et la fiabilité en conditions terrain."
+    },
+    {
+      "id": "etude-cas-btp-proximite",
+      "title": "Étude de cas — Service BTP de proximité",
+      "sector": "Artisanat & bâtiment (cas anonymisé)",
+      "statusLabel": "Étude de cas anonymisée",
+      "statusType": "case_study_anonymized",
+      "context": "Accompagnement de bout en bout d'une entreprise artisanale du bâtiment souhaitant structurer sa présence numérique et ses demandes entrantes.",
+      "businessNeed": "Disposer d'un point d'entrée web clair, sécurisé et administrable pour qualifier les demandes d'intervention et de devis.",
+      "problem": "Absence de socle applicatif unifié, dépendance au contact manuel et besoin d'une architecture simple à maintenir.",
+      "workDone": "Analyse du besoin AMOA, cadrage fonctionnel et UX/UI, développement Flutter Web, intégration backend sécurisée, pipeline CI/CD et documentation de reprise.",
+      "techChoices": [
+        "Flutter Web",
+        "Riverpod",
+        "Supabase",
+        "Cloudflare Turnstile",
+        "GitHub Actions"
+      ],
+      "features": [
+        "Parcours de demande d'intervention responsive",
+        "Formulaires protégés anti-bot",
+        "Génération documentaire PDF",
+        "Documentation d'exploitation et de transfert"
+      ],
+      "currentState": "Étude de cas anonymisée à des fins de confidentialité. Aucun indicateur commercial client n'est publié.",
+      "lessons": "Clarifier dès le départ la propriété des comptes cloud, des noms de domaine et des coûts récurrents sécurise l'autonomie du client."
+    }
+  ]
+}

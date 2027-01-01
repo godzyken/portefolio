@@ -46,8 +46,8 @@
   - Suppression de `showPerformanceOverlay: true` et simplification du `ProviderScope`.
 - **Résultat attendu** : accueil crédible auprès des décideurs, compréhensible en quelques secondes.
 - **Critères d'acceptation** : `dart format`, `flutter analyze`, `flutter test` verts ; zéro prix affiché ; zéro stat inventée.
-- **État d'avancement** : ⬜ À faire.
-- **Points bloquants** : validation Mission 1.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 3)** — `dart format`, `flutter test` (10/10) verts, 0 diagnostic sur les fichiers modifiés.
+- **Points bloquants** : aucun.
 
 ---
 
