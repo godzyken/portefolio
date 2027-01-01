@@ -6,11 +6,13 @@ portefolio
 
 ## Purpose
 
-Portfolio conçu pour illustrer les compétences en développement et en UX/UI Design d'Emryck Doré. Il sert de vitrine interactive et immersive pour son parcours et ses réalisations, en cohérence directe avec son ambition professionnelle de devenir **Chef de Projet UX/UI Design** (cursus suivi à l'école **WIS** - Bachelor Chef de Projet Digital - UX Design Track / RNCP 36467).
+Portfolio professionnel de **Godzyken** — **Consultant AMOA & Architecte de solutions numériques et IA** (*Du besoin métier à la solution opérationnelle*).
+
+Vitrine orientée conseil et ingénierie numérique destinée à transformer des problématiques métier en solutions concrètes, de bout en bout (analyse du besoin, cadrage AMOA, architecture, développement Flutter, intégration IA & automatisation, pilotage, transformation digitale).
 
 ## Target
 
-Recruteurs, directeurs artistiques, experts UX/UI, clients potentiels et communauté tech/design.
+Dirigeants de PME/TPE, entrepreneurs, artisans, indépendants, associations, startups, porteurs de projets, éditeurs de logiciels et décideurs techniques ou métier.
 
 ## Platforms
 

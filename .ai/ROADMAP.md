@@ -1,13 +1,25 @@
 # Roadmap
 
-## 🔴 Critique
+## 🔴 Critique — Refonte stratégique Godzyken (`feature/refonte-positionnement`)
 
-- [ ] Finaliser l'intégration des analytics d'expérience.
+Voir le détail complet dans `docs/refonte/ROADMAP_REFONTE.md`.
+
+- [x] Mission 0 : Audit complet de l'existant.
+- [x] Mission 1 : Validation de l'architecture éditoriale et commerciale (`docs/refonte/`).
+- [ ] Mission 2 : Navigation 7 entrées, socle technique & refonte de l'accueil.
+- [ ] Mission 3 : Pages Expertises & Catalogue des 7 Offres (« Sur devis »).
+- [ ] Mission 4 : Page Méthodologie & collaboration client.
+- [ ] Mission 5 : Page Réalisations (anonymisation EMAP-82, retrait KPI simulés, exclusion Egote Live & Compta4me).
+- [ ] Mission 6 : Page À propos (`/a-propos`).
+- [ ] Mission 7 : Contact B2B, Diagnostic & RGPD (simplification des tunnels).
+- [ ] Mission 8 : Tests, SEO, optimisation AVIF et déploiement.
 
 ## 🟠 Important
 
+- [x] Déplacer `docs/audit_infrastructure/` vers le projet racine EMAP-82 (`C:\Users\soufi\StudioProjects\emap_services\docs\audit_infrastructure`).
+- [ ] Finaliser l'intégration des analytics d'expérience.
 - [ ] Optimiser le chargement des assets 3D (model_viewer_plus).
-- [ ] Améliorer le SEO Web.
+- [ ] Améliorer le SEO Web (`prerender_web.py`, `sitemap.xml`, `SeoWrapper`).
 
 ## 🟢 Amélioration
 
