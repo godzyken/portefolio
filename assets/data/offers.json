@@ -1,0 +1,467 @@
+[
+  {
+    "id": "diagnostic-cadrage",
+    "number": "01",
+    "title": "Diagnostic numérique et cadrage stratégique",
+    "tagline": "Transformer une idée ou une problématique en projet structuré.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Diagnostic et cadrage",
+    "icon": "fact_check",
+    "audience": "Entrepreneurs, dirigeants de PME, associations, indépendants et porteurs de projets.",
+    "problemsSolved": [
+      "Projet encore imprécis.",
+      "Besoins mal identifiés.",
+      "Outils numériques inadaptés.",
+      "Difficultés organisationnelles.",
+      "Absence de vision technique ou budgétaire."
+    ],
+    "objectives": [
+      "Clarifier les enjeux métier et les irritants prioritaires.",
+      "Objectiver la faisabilité technique et organisationnelle.",
+      "Produire une feuille de route exploitable avant d'engager des développements."
+    ],
+    "interventions": [
+      "Entretien de découverte.",
+      "Analyse de l'activité et des processus existants.",
+      "Identification des irritants métier.",
+      "Analyse des outils et systèmes existants.",
+      "Identification des besoins fonctionnels.",
+      "Définition des priorités.",
+      "Étude de faisabilité.",
+      "Identification des risques.",
+      "Proposition de scénarios de réalisation."
+    ],
+    "deliverables": [
+      "Diagnostic de l'existant.",
+      "Cartographie des processus.",
+      "Expression des besoins.",
+      "Liste des fonctionnalités prioritaires.",
+      "Recommandations.",
+      "Estimation indicative des charges et du budget.",
+      "Feuille de route."
+    ],
+    "clientResponsibilities": [
+      "Présenter le contexte métier réel et les contraintes internes.",
+      "Faciliter l'accès aux interlocuteurs clés et aux outils existants.",
+      "Valider les constats, les priorités et le scénario retenu."
+    ],
+    "limitations": [
+      "N'inclut pas le développement applicatif ni le déploiement technique.",
+      "Les estimations de charges et de budget restent indicatives et dépendent de la précision des informations transmises."
+    ],
+    "steps": [
+      "Découverte",
+      "Analyse de l'existant",
+      "Priorisation & scénarios",
+      "Restitution de la feuille de route"
+    ],
+    "followUps": [
+      "amoa-conception-fonctionnelle",
+      "architecture-logicielle",
+      "transformation-digitale"
+    ]
+  },
+  {
+    "id": "amoa-conception-fonctionnelle",
+    "number": "02",
+    "title": "AMOA et conception fonctionnelle",
+    "tagline": "Faire le lien entre les besoins métier et les équipes techniques.",
+    "pricingLabel": "Sur devis",
+    "contactType": "AMOA",
+    "icon": "assignment",
+    "audience": "Entreprises ayant un projet informatique, un logiciel à faire évoluer ou une transformation à conduire.",
+    "problemsSolved": [
+      "Écart de compréhension entre équipes métier et équipes techniques.",
+      "Spécifications incomplètes ou ambiguës.",
+      "Dérive de périmètre en cours de réalisation.",
+      "Recettes fonctionnelles insuffisamment cadrées."
+    ],
+    "objectives": [
+      "Traduire fidèlement les besoins métier en spécifications exploitables par les développeurs.",
+      "Sécuriser la conformité fonctionnelle de la solution grâce à des critères de validation clairs."
+    ],
+    "interventions": [
+      "Recueil des besoins.",
+      "Animation des ateliers métier.",
+      "Analyse des utilisateurs et de leurs parcours.",
+      "Rédaction des spécifications fonctionnelles.",
+      "Définition des règles de gestion.",
+      "Formalisation des cas d'utilisation.",
+      "Priorisation du backlog.",
+      "Définition des critères d'acceptation.",
+      "Coordination entre métier et technique.",
+      "Organisation des recettes fonctionnelles."
+    ],
+    "deliverables": [
+      "Cahier des charges fonctionnel.",
+      "User stories.",
+      "Cas d'utilisation.",
+      "Parcours utilisateurs.",
+      "Backlog priorisé.",
+      "Critères de validation.",
+      "Plan de recette."
+    ],
+    "clientResponsibilities": [
+      "Participer aux ateliers métier.",
+      "Arbitrer les règles de gestion et les priorités.",
+      "Valider formellement les spécifications.",
+      "Réaliser les tests métier finaux et prononcer la recette."
+    ],
+    "limitations": [
+      "L'AMOA accompagne la maîtrise d'ouvrage et ne se substitue pas aux décisions métier du client.",
+      "Elle ne remplace pas les validations juridiques ou réglementaires internes du client."
+    ],
+    "notice": "L'AMOA accompagne la maîtrise d'ouvrage et ne se substitue pas aux décisions métier du client.",
+    "steps": [
+      "Ateliers métier",
+      "Formalisation fonctionnelle",
+      "Validation client",
+      "Accompagnement réalisation & recette"
+    ],
+    "followUps": [
+      "architecture-logicielle",
+      "developpement-flutter",
+      "pilotage-projet"
+    ]
+  },
+  {
+    "id": "architecture-logicielle",
+    "number": "03",
+    "title": "Architecture logicielle et conception technique",
+    "tagline": "Concevoir une solution fiable, évolutive et maintenable.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Architecture logicielle",
+    "icon": "architecture",
+    "audience": "Startups, PME, éditeurs de logiciels, intégrateurs et organisations ayant un projet applicatif.",
+    "problemsSolved": [
+      "Dette technique et difficultés d'évolution.",
+      "Choix technologiques non justifiés par le besoin.",
+      "Intégrations API fragiles ou mal documentées.",
+      "Contraintes de sécurité, de droits ou de déploiement mal anticipées."
+    ],
+    "objectives": [
+      "Définir un socle technique cohérent, documenté et adapté aux enjeux métier.",
+      "Réduire les risques de refonte prématurée et faciliter la maintenance dans la durée."
+    ],
+    "interventions": [
+      "Analyse de l'architecture existante.",
+      "Définition de l'architecture cible.",
+      "Identification des composants.",
+      "Choix des technologies.",
+      "Conception des API et interfaces.",
+      "Modélisation des données.",
+      "Définition des flux d'échanges.",
+      "Gestion des authentifications et des droits.",
+      "Identification des contraintes de sécurité.",
+      "Définition des stratégies de déploiement et de maintenance."
+    ],
+    "extraSectionTitle": "Technologies et domaines",
+    "extraItems": [
+      "Flutter / Dart",
+      "Android et Web",
+      "Node.js",
+      "JavaScript / TypeScript",
+      "API REST",
+      "Supabase",
+      "PostgreSQL",
+      "Riverpod",
+      "Intégrations Cloud",
+      "CI/CD",
+      "Architecture modulaire"
+    ],
+    "deliverables": [
+      "Dossier d'architecture technique.",
+      "Schémas d'architecture.",
+      "Modèles de données.",
+      "Contrats API.",
+      "Recommandations technologiques.",
+      "Stratégie de déploiement.",
+      "Documentation technique."
+    ],
+    "clientResponsibilities": [
+      "Partager les contraintes du système d'information, de sécurité et de conformité.",
+      "Fournir les accès à la documentation de l'existant.",
+      "Valider les arbitrages techniques et les choix d'hébergement."
+    ],
+    "limitations": [
+      "Aucune technologie n'est imposée sans justification métier et technique.",
+      "Cette prestation ne constitue pas un test d'intrusion (pentest) certifié."
+    ],
+    "notice": "Aucune technologie n'est imposée sans justification métier et technique.",
+    "steps": [
+      "État des lieux technique",
+      "Conception de l'architecture cible",
+      "Revue d'arbitrage",
+      "Documentation technique"
+    ],
+    "followUps": [
+      "developpement-flutter",
+      "ia-automatisation",
+      "pilotage-projet"
+    ]
+  },
+  {
+    "id": "developpement-flutter",
+    "number": "04",
+    "title": "Développement d'applications Flutter",
+    "tagline": "Construire des applications métier adaptées aux usages réels.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Développement Flutter",
+    "icon": "devices",
+    "audience": "Entreprises, startups, éditeurs et organisations souhaitant digitaliser leurs activités.",
+    "problemsSolved": [
+      "Outils internes dispersés ou reposant sur des saisies manuelles.",
+      "Besoin d'une application cohérente sur mobile, web et/ou desktop.",
+      "Manque de visibilité terrain ou de suivi centralisé d'activité."
+    ],
+    "objectives": [
+      "Concevoir et livrer une application maintenable, testée et alignée sur les usages réels validés.",
+      "Capitaliser sur une base de code structurée (Flutter & Riverpod) et connectée à vos API."
+    ],
+    "interventions": [
+      "Conception des écrans.",
+      "Développement Flutter.",
+      "Applications Web et mobiles.",
+      "Gestion des états avec Riverpod.",
+      "Connexion aux API.",
+      "Authentification et gestion des utilisateurs.",
+      "Gestion des données.",
+      "Tableaux de bord.",
+      "Interfaces d'administration.",
+      "Tests et corrections.",
+      "Préparation au déploiement."
+    ],
+    "extraSectionTitle": "Types de solutions",
+    "extraItems": [
+      "Applications métier",
+      "Applications de gestion",
+      "CRM",
+      "ERP spécialisés",
+      "Applications terrain",
+      "Interfaces de suivi d'activité",
+      "Portails clients",
+      "Outils de pilotage"
+    ],
+    "deliverables": [
+      "Application fonctionnelle selon le périmètre défini.",
+      "Code source selon les modalités contractuelles.",
+      "Documentation.",
+      "Procédure de déploiement.",
+      "Tests et recette."
+    ],
+    "clientResponsibilities": [
+      "Fournir les contenus, chartes graphiques et accès nécessaires.",
+      "Valider les spécifications et les écrans avant développement.",
+      "Tester les incréments livrés et prononcer la recette avant mise en production."
+    ],
+    "limitations": [
+      "Le périmètre développé correspond strictement au cahier des charges validé.",
+      "Les comptes cloud, noms de domaine, stores et abonnements d'infrastructure restent au nom et à la charge du client."
+    ],
+    "steps": [
+      "Cadrage et spécifications",
+      "Itérations de développement",
+      "Tests & recette utilisateur",
+      "Préparation au déploiement"
+    ],
+    "followUps": [
+      "ia-automatisation",
+      "pilotage-projet",
+      "transformation-digitale"
+    ]
+  },
+  {
+    "id": "ia-automatisation",
+    "number": "05",
+    "title": "Intégration IA et automatisation métier",
+    "tagline": "Utiliser l'intelligence artificielle pour améliorer les processus, pas simplement ajouter un chatbot.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Intégration IA",
+    "icon": "auto_awesome",
+    "audience": "Entreprises qui souhaitent gagner du temps, améliorer leur traitement de l'information et automatiser certaines opérations.",
+    "problemsSolved": [
+      "Tâches administratives ou documentaires répétitives.",
+      "Qualification manuelle lente des demandes entrantes.",
+      "Multiplication d'outils IA isolés sans intégration réelle au métier."
+    ],
+    "objectives": [
+      "Valider la pertinence concrète de l'IA avant d'investir.",
+      "Intégrer des automatisations fiables, encadrées humainement et économiquement maîtrisées."
+    ],
+    "interventions": [
+      "Analyse des tâches répétitives.",
+      "Identification des processus automatisables.",
+      "Étude de pertinence de l'IA.",
+      "Sélection des modèles et services adaptés.",
+      "Intégration des API IA.",
+      "Création d'assistants métier.",
+      "Traitement documentaire.",
+      "Aide à la qualification des demandes.",
+      "Automatisation des flux.",
+      "Contrôle humain et validation des résultats."
+    ],
+    "extraSectionTitle": "Exemples de cas d'usage",
+    "extraItems": [
+      "Préqualification de demandes clients",
+      "Assistance à la rédaction de devis",
+      "Extraction d'informations documentaires",
+      "Recherche intelligente",
+      "Aide à la décision",
+      "Automatisation CRM",
+      "Agents IA spécialisés",
+      "Assistance aux équipes administratives"
+    ],
+    "deliverables": [
+      "Analyse du processus.",
+      "Architecture IA.",
+      "Démonstrateur ou prototype.",
+      "Intégration fonctionnelle.",
+      "Documentation.",
+      "Procédure de contrôle et de validation."
+    ],
+    "clientResponsibilities": [
+      "Définir les données autorisées et les règles de confidentialité.",
+      "Fournir des exemples représentatifs pour l'évaluation.",
+      "Désigner les valideurs humains et prendre en charge les coûts d'usage des API tierces."
+    ],
+    "limitations": [
+      "L'IA générative présente des limites probabilistes (risque d'erreurs ou d'approximations).",
+      "Les coûts d'utilisation des API varient selon le volume consommé.",
+      "Les enjeux de confidentialité et RGPD doivent être validés avant envoi de données sensibles.",
+      "Une validation humaine reste nécessaire selon la criticité de chaque usage."
+    ],
+    "notice": "Vigilance IA : prise en compte systématique des limites des modèles, des coûts d'API, de la confidentialité et de la validation humaine.",
+    "steps": [
+      "Étude de pertinence",
+      "Prototype contrôlé",
+      "Évaluation qualité & coûts",
+      "Intégration avec validation humaine"
+    ],
+    "followUps": [
+      "architecture-logicielle",
+      "developpement-flutter",
+      "transformation-digitale"
+    ]
+  },
+  {
+    "id": "pilotage-projet",
+    "number": "06",
+    "title": "Pilotage de projet et accompagnement technique",
+    "tagline": "Sécuriser la réalisation et éviter les dérives de projet.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Pilotage de projet",
+    "icon": "timeline",
+    "audience": "Entreprises qui développent une solution avec des équipes internes ou des prestataires.",
+    "problemsSolved": [
+      "Manque de visibilité sur l'avancement réel.",
+      "Dérives de délais, de budget ou de périmètre.",
+      "Coordination difficile entre parties prenantes et prestataires.",
+      "Tests et anomalies non suivis de façon structurée."
+    ],
+    "objectives": [
+      "Maintenir l'alignement entre besoin métier, qualité, délais et budget.",
+      "Anticiper les risques et sécuriser chaque jalon de livraison."
+    ],
+    "interventions": [
+      "Organisation du projet.",
+      "Définition des jalons.",
+      "Structuration du backlog.",
+      "Suivi des développements.",
+      "Coordination des intervenants.",
+      "Gestion des risques.",
+      "Contrôle de la conformité aux besoins.",
+      "Organisation des tests.",
+      "Suivi des anomalies.",
+      "Préparation des livraisons."
+    ],
+    "deliverables": [
+      "Plan de projet.",
+      "Planning.",
+      "Backlog.",
+      "Comptes rendus.",
+      "Tableau de suivi.",
+      "Registre des risques.",
+      "Rapports de recette.",
+      "Documentation de livraison."
+    ],
+    "clientResponsibilities": [
+      "Assurer la disponibilité d'un décideur référent.",
+      "Arbitrer rapidement les priorités et demandes d'évolution.",
+      "Participer aux comités de suivi et valider les jalons."
+    ],
+    "limitations": [
+      "Le pilotage n'exonère pas les prestataires de développement de leurs obligations contractuelles.",
+      "Il ne remplace pas les arbitrages stratégiques de la direction."
+    ],
+    "steps": [
+      "Cadrage de gouvernance",
+      "Suivi des jalons & risques",
+      "Pilotage des recettes",
+      "Bilan et livraison"
+    ],
+    "followUps": [
+      "amoa-conception-fonctionnelle",
+      "transformation-digitale"
+    ]
+  },
+  {
+    "id": "transformation-digitale",
+    "number": "07",
+    "title": "Transformation digitale et évolution des systèmes",
+    "tagline": "Faire évoluer l'organisation et les outils numériques de manière cohérente.",
+    "pricingLabel": "Sur devis",
+    "contactType": "Autre demande",
+    "icon": "sync_alt",
+    "audience": "PME, organisations, associations et équipes confrontées à des outils vieillissants ou silotés.",
+    "problemsSolved": [
+      "Ruptures de flux entre outils et doublons applicatifs.",
+      "Difficulté à prioriser les chantiers de modernisation.",
+      "Appropriation inégale des nouveaux outils par les équipes."
+    ],
+    "objectives": [
+      "Définir une cible numérique cohérente et réaliste.",
+      "Piloter la modernisation par paliers tout en accompagnant les équipes."
+    ],
+    "interventions": [
+      "Analyse de maturité numérique.",
+      "Cartographie des outils existants.",
+      "Analyse des processus métier.",
+      "Identification des ruptures et doublons.",
+      "Définition de la cible numérique.",
+      "Étude des possibilités d'interconnexion.",
+      "Plan de modernisation.",
+      "Accompagnement au changement.",
+      "Formation et transfert de compétences.",
+      "Suivi des améliorations."
+    ],
+    "deliverables": [
+      "Diagnostic de maturité.",
+      "Cartographie applicative.",
+      "Schéma directeur numérique.",
+      "Plan de transformation.",
+      "Plan d'accompagnement.",
+      "Indicateurs de suivi."
+    ],
+    "clientResponsibilities": [
+      "Porter le projet auprès des équipes internes.",
+      "Libérer du temps pour les entretiens, ateliers et formations.",
+      "Identifier des référents métier pour relayer l'adoption."
+    ],
+    "limitations": [
+      "La transformation repose sur l'appropriation interne des équipes.",
+      "L'accompagnement ne se substitue pas au management opérationnel de l'organisation."
+    ],
+    "steps": [
+      "Diagnostic & cartographie",
+      "Schéma directeur numérique",
+      "Déploiement par paliers",
+      "Formation & suivi des améliorations"
+    ],
+    "followUps": [
+      "amoa-conception-fonctionnelle",
+      "architecture-logicielle",
+      "ia-automatisation",
+      "pilotage-projet"
+    ]
+  }
+]

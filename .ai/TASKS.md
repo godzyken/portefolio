@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 3 (Expertises & Catalogue des 7 Offres « Sur devis »).
+- [ ] Refonte stratégique Godzyken — Mission 4 (Méthodologie & collaboration client).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Validation de la Mission 2 avant commit et démarrage de la Mission 3.
+- [ ] Validation de la Mission 3 avant commit et démarrage de la Mission 4.
 
 ## Terminées
+
+- [x] Mission 3 — Page `/expertises` et catalogue des 7 offres « Sur devis » dans `ShellRoute` (13/13 tests verts).
 
 - [x] Mission 2 — Navigation 7 entrées, socle technique (`showPerformanceOverlay`, `ProviderScope`), retrait FAB et refonte de l'accueil (10/10 tests verts).
 

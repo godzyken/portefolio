@@ -166,7 +166,7 @@ class _ServicesSliderState extends ConsumerState<ServicesSlider> {
                       leading: Icon(service.icon),
                       statusBadge: InkWell(
                         borderRadius: BorderRadius.circular(20),
-                        onTap: () => context.push('/tarifs/${service.id}'),
+                        onTap: () => context.go('/offres/${service.id}'),
                         child: Container(
                           margin: const EdgeInsets.symmetric(horizontal: 4),
                           padding: const EdgeInsets.symmetric(
@@ -181,7 +181,7 @@ class _ServicesSliderState extends ConsumerState<ServicesSlider> {
                             children: [
                               Flexible(
                                 child: ResponsiveText.bodySmall(
-                                  service.priceLabel,
+                                  'Sur devis',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(

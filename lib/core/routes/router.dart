@@ -14,6 +14,7 @@ import '../../features/contact/views/screens/contact_screen.dart';
 import '../../features/conversion/views/screens/qualification_wizard_screen.dart';
 import '../../features/diagnostic/views/screens/diagnostic_screen.dart';
 import '../../features/experience/views/screens/experiences_screen.dart';
+import '../../features/expertises/views/screens/expertises_screen.dart';
 import '../../features/generator/views/screens/generator_extentions_screens.dart';
 import '../../features/home/views/screens/home_screen.dart';
 import '../../features/home/views/screens/splash_screen.dart';
@@ -75,7 +76,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           name: 'splash',
           builder: (_, __) => SplashScreen(targetRoute: deepLinkTarget),
         ),
-
         GoRoute(
           path: '/admin/login',
           name: 'admin_login',
@@ -91,51 +91,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           name: 'admin',
           builder: (_, __) => const AdminDashboardScreen(),
         ),
-
         GoRoute(
           path: '/project-wizard',
           name: 'project_wizard',
           builder: (_, __) => const ProjectWizardScreen(),
         ),
-
         GoRoute(
           path: '/start-project',
           name: 'start_project',
           builder: (_, __) => const QualificationWizardScreen(),
         ),
-
-        // Catalogue d'offres (conversion)
-        GoRoute(
-          path: '/offres',
-          name: 'offers_catalog',
-          builder: (_, state) {
-            final cat = state.uri.queryParameters['category'];
-            final sid = state.uri.queryParameters['service'];
-            return OffersCatalogScreen(
-              highlightCategory: cat,
-              highlightServiceId: sid,
-            );
-          },
-          routes: [
-            GoRoute(
-              path: ':serviceId',
-              name: 'offer_detail',
-              builder: (_, state) => OfferDetailScreen(
-                serviceId: state.pathParameters['serviceId']!,
-              ),
-            ),
-          ],
-        ),
-
-        // Compat: anciennes URLs /tarifs/:id → fiche offre
-        GoRoute(
-          path: '/tarifs/:serviceId',
-          name: 'pricing_rationale',
-          builder: (_, state) => OfferDetailScreen(
-            serviceId: state.pathParameters['serviceId']!,
-          ),
-        ),
-
         GoRoute(
           path: '/landing/flutter',
           name: 'landing_flutter',
@@ -146,7 +111,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           name: 'landing_amoa',
           builder: (_, __) => const LandingAmoaPage(),
         ),
-
         ShellRoute(
           navigatorKey: shellNavigatorKey,
           builder: (context, state, child) => MainScaffold(child: child),
@@ -159,25 +123,36 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/expertises',
               name: 'expertises',
-              builder: (_, __) => const SectionPlaceholderScreen(
-                title: 'Expertises — Une chaîne de valeur intégrée',
-                seoTitle: 'Expertises | Godzyken',
-                seoDescription:
-                    'Conseil AMOA, architecture logicielle, développement Flutter, intégration IA et automatisation, pilotage de projet et transformation digitale.',
-                seoUrl: 'https://godzyken.github.io/portefolio/expertises',
-                subtitle:
-                    'La page détaillée des 6 expertises reliées en chaîne de valeur sera enrichie lors de la Mission 3.',
-                icon: Icons.architecture_outlined,
-                highlights: [
-                  'Conseil AMOA & conception fonctionnelle',
-                  'Architecture de solutions numériques',
-                  'Développement applicatif Flutter',
-                  'Intégration IA et automatisation métier',
-                  'Pilotage et coordination de projet',
-                  'Transformation digitale',
-                ],
-                secondaryRoute: '/offres',
-                secondaryLabel: 'Voir les offres',
+              builder: (_, __) => const ExpertisesScreen(),
+            ),
+            // Catalogue d'offres (100 % « Sur devis »)
+            GoRoute(
+              path: '/offres',
+              name: 'offers_catalog',
+              builder: (_, state) {
+                final cat = state.uri.queryParameters['category'];
+                final sid = state.uri.queryParameters['service'];
+                return OffersCatalogScreen(
+                  highlightCategory: cat,
+                  highlightServiceId: sid,
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: ':serviceId',
+                  name: 'offer_detail',
+                  builder: (_, state) => OfferDetailScreen(
+                    serviceId: state.pathParameters['serviceId']!,
+                  ),
+                ),
+              ],
+            ),
+            // Compat: anciennes URLs /tarifs/:id → fiche offre sans montants
+            GoRoute(
+              path: '/tarifs/:serviceId',
+              name: 'pricing_rationale',
+              builder: (_, state) => OfferDetailScreen(
+                serviceId: state.pathParameters['serviceId']!,
               ),
             ),
             GoRoute(

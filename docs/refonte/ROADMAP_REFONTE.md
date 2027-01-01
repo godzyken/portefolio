@@ -46,7 +46,7 @@
   - Suppression de `showPerformanceOverlay: true` et simplification du `ProviderScope`.
 - **Résultat attendu** : accueil crédible auprès des décideurs, compréhensible en quelques secondes.
 - **Critères d'acceptation** : `dart format`, `flutter analyze`, `flutter test` verts ; zéro prix affiché ; zéro stat inventée.
-- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 3)** — `dart format`, `flutter test` (10/10) verts, 0 diagnostic sur les fichiers modifiés.
+- **État d'avancement** : ✅ **Terminée & validée (`24e7e70`)**.
 - **Points bloquants** : aucun.
 
 ---
@@ -63,7 +63,7 @@
   - Intégrer les écrans `/offres` dans le `ShellRoute` (footer + navigation persistants).
 - **Résultat attendu** : un dirigeant non technique comprend clairement chaque prestation, ses livrables et ses limites.
 - **Critères d'acceptation** : zéro montant affiché côté public ; garde-fous IA/AMOA présents ; navigation cohérente.
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 4)** — `dart format`, `flutter analyze` (0 issue sur les fichiers M3) et `flutter test` (13/13) verts.
 - **Points bloquants** : aucun.
 
 ---

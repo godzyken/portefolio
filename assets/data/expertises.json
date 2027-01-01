@@ -1,0 +1,118 @@
+[
+  {
+    "id": "amoa",
+    "order": 1,
+    "title": "Conseil AMOA",
+    "tagline": "Clarifier avant de construire.",
+    "icon": "assignment",
+    "businessChallenge": "Un projet mal cadré génère des incompréhensions, des dérives de périmètre et des fonctionnalités qui ne répondent pas aux usages réels.",
+    "concreteValue": "Je fais le lien entre les équipes métier et les équipes techniques : recueil des besoins, formalisation des parcours, règles de gestion, spécifications, backlog priorisé et organisation des recettes.",
+    "deliverables": [
+      "Expression de besoins & cahier des charges fonctionnel",
+      "User stories & cas d'utilisation",
+      "Backlog priorisé & critères d'acceptation",
+      "Plan et accompagnement de recette"
+    ],
+    "linkedOfferIds": [
+      "diagnostic-cadrage",
+      "amoa-conception-fonctionnelle"
+    ],
+    "linkedProjectNote": "Mobilisé sur le projet MIPI (rédaction CCTP et cadrage), Egote Services et l'étude de cas BTP anonymisée."
+  },
+  {
+    "id": "architecture",
+    "order": 2,
+    "title": "Architecture de solutions numériques",
+    "tagline": "Poser un socle fiable, évolutif et justifié.",
+    "icon": "architecture",
+    "businessChallenge": "Empiler des outils ou choisir une technologie par effet de mode crée de la dette technique, des coûts cachés et des blocages d'évolution.",
+    "concreteValue": "Je conçois l'architecture cible (composants, modèles de données, contrats API, droits, sécurité, CI/CD) en justifiant chaque choix par le besoin métier et la maintenabilité.",
+    "deliverables": [
+      "Dossier d'architecture technique",
+      "Schémas de flux et modèles de données",
+      "Contrats API & règles d'accès",
+      "Stratégie de déploiement et de maintenance"
+    ],
+    "linkedOfferIds": [
+      "architecture-logicielle"
+    ],
+    "linkedProjectNote": "Appliqué à la conception offline-first de BatTrack, à la modularité d'Egote Services et à la réplication multi-infrastructures en Startup Nursery."
+  },
+  {
+    "id": "flutter",
+    "order": 3,
+    "title": "Développement applicatif Flutter",
+    "tagline": "Des applications métier adaptées aux usages terrain.",
+    "icon": "devices",
+    "businessChallenge": "De nombreuses organisations jonglent encore avec des tableurs isolés ou des outils trop rigides pour leurs équipes terrain et administratives.",
+    "concreteValue": "Je conçois et développe des applications Flutter multiplateformes (mobile, web, desktop) structurées avec Riverpod, connectées aux API et testées sur les parcours prioritaires.",
+    "deliverables": [
+      "Application métier selon périmètre validé",
+      "Interfaces responsives mobile, web ou desktop",
+      "Intégrations API, authentification & tableaux de bord",
+      "Documentation et procédure de déploiement"
+    ],
+    "linkedOfferIds": [
+      "developpement-flutter"
+    ],
+    "linkedProjectNote": "Mis en œuvre sur Egote Services (en développement), BatTrack (en développement) et l'étude de cas BTP anonymisée."
+  },
+  {
+    "id": "ia-automatisation",
+    "order": 4,
+    "title": "Intégration IA et automatisation",
+    "tagline": "Optimiser un processus réel, pas empiler des chatbots.",
+    "icon": "auto_awesome",
+    "businessChallenge": "Les équipes consacrent du temps à qualifier, ressaisir, synthétiser ou trier des documents, tandis que les outils IA non cadrés génèrent des risques de qualité et de confidentialité.",
+    "concreteValue": "J'analyse les tâches répétitives, j'évalue la pertinence réelle de l'IA, j'intègre les API adaptées et j'installe des garde-fous explicites : maîtrise des coûts, confidentialité et validation humaine.",
+    "deliverables": [
+      "Analyse de processus et étude de pertinence IA",
+      "Architecture IA & choix des modèles adaptés",
+      "Prototype ou intégration fonctionnelle encadrée",
+      "Procédure de contrôle et de validation humaine"
+    ],
+    "linkedOfferIds": [
+      "ia-automatisation"
+    ],
+    "linkedProjectNote": "Expérimenté dans ce portfolio (assistant documentaire basé sur le parcours réel) et les workflows de qualification."
+  },
+  {
+    "id": "pilotage",
+    "order": 5,
+    "title": "Pilotage et coordination de projet",
+    "tagline": "Sécuriser les jalons et éviter les dérives.",
+    "icon": "timeline",
+    "businessChallenge": "Sans gouvernance claire, les délais glissent, les équipes techniques et métier divergent et les livraisons s'enchaînent sans recette structurée.",
+    "concreteValue": "J'organise les jalons, structure le backlog, coordonne les intervenants, suis les risques et les anomalies, et prépare les recettes jusqu'à la livraison.",
+    "deliverables": [
+      "Plan de projet & planning des jalons",
+      "Backlog structuré & tableau de suivi",
+      "Registre des risques & comptes rendus",
+      "Rapports de recette et dossier de livraison"
+    ],
+    "linkedOfferIds": [
+      "pilotage-projet"
+    ],
+    "linkedProjectNote": "Expérience de coordination technique et chiffrage sur MIPI (Apside) et suivi d'évolution applicative chez Jean Claude Aubry."
+  },
+  {
+    "id": "transformation",
+    "order": 6,
+    "title": "Transformation digitale",
+    "tagline": "Faire évoluer les outils et les usages de manière cohérente.",
+    "icon": "sync_alt",
+    "businessChallenge": "La modernisation échoue lorsqu'elle ignore l'existant, les doublons applicatifs ou l'appropriation quotidienne par les équipes.",
+    "concreteValue": "Je cartographie le système d'information existant, j'identifie les ruptures et opportunités d'interconnexion, et je bâtis une trajectoire progressive accompagnée de transfert de compétences.",
+    "deliverables": [
+      "Diagnostic de maturité & cartographie applicative",
+      "Schéma directeur numérique",
+      "Plan de modernisation par paliers",
+      "Plan d'accompagnement et de transfert"
+    ],
+    "linkedOfferIds": [
+      "transformation-digitale",
+      "diagnostic-cadrage"
+    ],
+    "linkedProjectNote": "Démarche globale mobilisée sur l'étude de cas BTP anonymisée et la transformation e-commerce 2RouesVertes."
+  }
+]
