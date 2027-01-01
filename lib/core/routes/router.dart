@@ -18,6 +18,7 @@ import '../../features/expertises/views/screens/expertises_screen.dart';
 import '../../features/generator/views/screens/generator_extentions_screens.dart';
 import '../../features/home/views/screens/home_screen.dart';
 import '../../features/home/views/screens/splash_screen.dart';
+import '../../features/methodology/views/screens/methodology_screen.dart';
 import '../../features/offers/views/screens/offer_detail_screen.dart';
 import '../../features/offers/views/screens/offers_catalog_screen.dart';
 import '../../features/parametres/themes/views/screens/theme_settings_page.dart';
@@ -158,24 +159,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/methodologie',
               name: 'methodologie',
-              builder: (_, __) => const SectionPlaceholderScreen(
-                title: 'Méthodologie — 7 phases de mission',
-                seoTitle: 'Méthodologie | Godzyken',
-                seoDescription:
-                    'Découvrez les 7 phases d’accompagnement Godzyken et la collaboration active attendue côté client.',
-                seoUrl: 'https://godzyken.github.io/portefolio/methodologie',
-                subtitle:
-                    'La page détaillée des 7 phases et de l’implication client sera construite lors de la Mission 4.',
-                icon: Icons.route_outlined,
-                highlights: [
-                  'Découverte, Diagnostic & Cadrage',
-                  'Conception fonctionnelle et technique',
-                  'Réalisation, Validation & Recette',
-                  'Livraison, documentation et évolution',
-                ],
-                secondaryRoute: '/diagnostic',
-                secondaryLabel: 'Faire un diagnostic',
-              ),
+              builder: (_, __) => const MethodologyScreen(),
             ),
             GoRoute(
               path: '/realisations',

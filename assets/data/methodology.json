@@ -1,0 +1,96 @@
+{
+  "title": "Comment se déroule une mission ?",
+  "subtitle": "Une méthode structurée en sept phases, conçue pour relier la compréhension métier à une livraison fiable et exploitable.",
+  "pedagogicalQuote": "Le développeur construit la solution. Le client valide qu'elle répond à son métier. L'AMOA organise cette convergence.",
+  "clientInvolvementTitle": "Un point essentiel : votre implication",
+  "clientInvolvementIntro": "La réussite d'un projet numérique repose sur une collaboration active. Le développement ne peut jamais remplacer les validations métier, les contenus, les décisions et les tests utilisateurs.",
+  "clientResponsibilities": [
+    "Fournir les informations métier.",
+    "Valider les spécifications.",
+    "Transmettre les contenus et ressources nécessaires.",
+    "Tester les fonctionnalités.",
+    "Répondre aux demandes de validation.",
+    "Participer aux recettes.",
+    "Signaler les anomalies.",
+    "Valider les livrables."
+  ],
+  "phases": [
+    {
+      "number": 1,
+      "id": "decouverte",
+      "title": "Découverte",
+      "summary": "Comprendre le contexte, l'activité, les utilisateurs et les difficultés.",
+      "icon": "explore",
+      "godzykenRole": "Mener l'entretien initial, écouter les irritants métier et cerner les enjeux réels.",
+      "clientRole": "Présenter l'activité, les objectifs et les contraintes majeures.",
+      "deliverable": "Synthèse de contexte & enjeux initiaux",
+      "validationGate": "Validation commune de la compréhension du besoin."
+    },
+    {
+      "number": 2,
+      "id": "diagnostic",
+      "title": "Diagnostic",
+      "summary": "Étudier les outils, processus, contraintes et possibilités d'évolution.",
+      "icon": "fact_check",
+      "godzykenRole": "Analyser l'existant, cartographier les flux et repérer les doublons ou ruptures.",
+      "clientRole": "Donner accès aux outils existants et aux interlocuteurs terrain.",
+      "deliverable": "Diagnostic de l'existant & points d'amélioration",
+      "validationGate": "Partage et validation des constats prioritaires."
+    },
+    {
+      "number": 3,
+      "id": "cadrage",
+      "title": "Cadrage",
+      "summary": "Formaliser les objectifs, besoins, fonctionnalités et priorités.",
+      "icon": "assignment",
+      "godzykenRole": "Structurer le périmètre, prioriser les fonctionnalités et identifier les risques.",
+      "clientRole": "Arbitrer les priorités, le périmètre et les décisions métier.",
+      "deliverable": "Expression de besoins & feuille de route",
+      "validationGate": "Accord formel sur le périmètre avant conception."
+    },
+    {
+      "number": 4,
+      "id": "conception",
+      "title": "Conception",
+      "summary": "Élaborer les parcours, spécifications, architecture fonctionnelle et technique.",
+      "icon": "architecture",
+      "godzykenRole": "Concevoir les parcours, rédiger les spécifications et définir l'architecture cible.",
+      "clientRole": "Relire et valider les règles de gestion, maquettes et contenus attendus.",
+      "deliverable": "Spécifications fonctionnelles & dossier d'architecture",
+      "validationGate": "Validation écrite des spécifications avant réalisation."
+    },
+    {
+      "number": 5,
+      "id": "realisation",
+      "title": "Réalisation",
+      "summary": "Développer, intégrer, configurer et documenter la solution.",
+      "icon": "code",
+      "godzykenRole": "Implémenter de manière incrémentale, intégrer les API/IA et documenter.",
+      "clientRole": "Fournir les contenus/accès en temps utile et répondre aux questions métier.",
+      "deliverable": "Incréments applicatifs & documentation technique",
+      "validationGate": "Démonstrations intermédiaires sur les jalons clés."
+    },
+    {
+      "number": 6,
+      "id": "validation",
+      "title": "Validation",
+      "summary": "Organiser les tests, les retours utilisateurs, les corrections et la recette.",
+      "icon": "verified",
+      "godzykenRole": "Préparer le plan de recette, qualifier et corriger les anomalies retenues.",
+      "clientRole": "Tester sur des cas réels, signaler les écarts et prononcer la recette.",
+      "deliverable": "Plan et rapport de recette",
+      "validationGate": "Validation officielle de conformité métier (PV de recette)."
+    },
+    {
+      "number": 7,
+      "id": "livraison-evolution",
+      "title": "Livraison et évolution",
+      "summary": "Déployer, accompagner, mesurer et faire évoluer la solution.",
+      "icon": "rocket_launch",
+      "godzykenRole": "Préparer la mise en production, transférer la documentation et cadrer les évolutions.",
+      "clientRole": "Déployer auprès des équipes, recueillir les retours d'usage et piloter la propriété des comptes.",
+      "deliverable": "Dossier de livraison & feuille de route d'évolution",
+      "validationGate": "Clôture du jalon de livraison et autonomie d'exploitation."
+    }
+  ]
+}

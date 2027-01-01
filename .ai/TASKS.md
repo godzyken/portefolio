@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 4 (Méthodologie & collaboration client).
+- [ ] Refonte stratégique Godzyken — Mission 5 (Réalisations & études de cas).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Validation de la Mission 3 avant commit et démarrage de la Mission 4.
+- [ ] Validation de la Mission 4 avant commit et démarrage de la Mission 5.
 
 ## Terminées
+
+- [x] Mission 4 — Page `/methodologie` (7 phases, 8 responsabilités client, encadré AMOA).
 
 - [x] Mission 3 — Page `/expertises` et catalogue des 7 offres « Sur devis » dans `ShellRoute` (13/13 tests verts).
 

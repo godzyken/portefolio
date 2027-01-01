@@ -63,7 +63,7 @@
   - Intégrer les écrans `/offres` dans le `ShellRoute` (footer + navigation persistants).
 - **Résultat attendu** : un dirigeant non technique comprend clairement chaque prestation, ses livrables et ses limites.
 - **Critères d'acceptation** : zéro montant affiché côté public ; garde-fous IA/AMOA présents ; navigation cohérente.
-- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 4)** — `dart format`, `flutter analyze` (0 issue sur les fichiers M3) et `flutter test` (13/13) verts.
+- **État d'avancement** : ✅ **Terminée & validée (`d67b16c`)**.
 - **Points bloquants** : aucun.
 
 ---
@@ -79,7 +79,7 @@
   - Relier les 9 étapes cliquables de l'accueil aux phases correspondantes.
 - **Résultat attendu** : visibilité totale sur la contribution indispensable du client.
 - **Critères d'acceptation** : responsive desktop/mobile, textes clairs et actionnables.
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 5)**.
 - **Points bloquants** : aucun.
 
 ---
