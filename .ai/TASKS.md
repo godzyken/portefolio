@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 6 (Page À propos `/a-propos`).
+- [ ] Refonte stratégique Godzyken — Mission 7 (Contact B2B, Diagnostic & RGPD).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Validation du plan de la Mission 6 (Page À propos `/a-propos`).
+- [ ] Validation du plan de la Mission 7 (Contact B2B, Diagnostic & RGPD).
 
 ## Terminées
+
+- [x] Mission 6 — Page `/a-propos` (cohérence du parcours en 7 étapes, 7 compétences transversales, retrait `97%` et nettoyage duplication `ContactScreen`).
 
 - [x] Mission 5 — Page `/realisations` (séparation par statut, fiches 13 rubriques, anonymisation EMAP-82, purge des KPI simulés dans `projects.json` et `experiences.json`).
 

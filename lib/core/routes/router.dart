@@ -2,9 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:portefolio/landing_pages/pages/landing_amoa_page.dart';
 import 'package:portefolio/landing_pages/pages/landing_flutter_page.dart';
+
+import '../../features/about/views/screens/about_screen.dart';
 import '../../features/about/views/screens/legal_mentions_screen.dart';
 import '../../features/admin/views/screens/admin_dashboard_screen.dart';
 import '../../features/admin/views/screens/admin_login_screen.dart';
@@ -27,7 +28,6 @@ import '../../features/realisations/views/screens/case_study_detail_screen.dart'
 import '../../features/realisations/views/screens/realisations_screen.dart';
 import '../notifier/notifiers.dart';
 import '../provider/providers.dart';
-import '../ui/widgets/section_placeholder_screen.dart';
 
 /// Capture la route réellement demandée par l'utilisateur (deep link web
 /// via HashUrlStrategy, ex: recharger sur /#/avatar) AVANT que
@@ -179,23 +179,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/a-propos',
               name: 'a_propos',
-              builder: (_, __) => const SectionPlaceholderScreen(
-                title: 'À propos — Godzyken',
-                seoTitle: 'À propos | Godzyken',
-                seoDescription:
-                    'Consultant AMOA et architecte de solutions numériques et IA : relier les enjeux métier aux réalités techniques.',
-                seoUrl: 'https://godzyken.github.io/portefolio/a-propos',
-                subtitle:
-                    'La présentation complète du parcours (architecture/habitat, conception applicative, santé, Flutter et IA) sera enrichie lors de la Mission 6.',
-                icon: Icons.person_outline,
-                highlights: [
-                  'Double lecture métier et technique',
-                  'Culture conception, modélisation et architecture',
-                  'Expérience sur des applications métier et environnements exigeants',
-                ],
-                secondaryRoute: '/experiences',
-                secondaryLabel: 'Voir le parcours détaillé',
-              ),
+              builder: (_, __) => const AboutScreen(),
             ),
             GoRoute(
               path: '/experiences',

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:portefolio/core/affichage/screen_size_detector.dart';
 import 'package:portefolio/core/ui/ui_widgets_extentions.dart';
 import 'package:portefolio/core/ui/widgets/seo_wrapper.dart';
-import 'package:portefolio/features/about/views/screens/about_screens.dart';
 import 'package:portefolio/resources/resources.dart';
 
 import '../../../../core/provider/app_providers.dart';
@@ -296,7 +296,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
                                     children: [
                                       _buildProfileImage(context, theme, info),
                                       const SizedBox(height: 20),
-                                      const AboutSection(),
+                                      _buildAboutShortcut(context, theme),
                                     ],
                                   ),
                                 ),
@@ -381,23 +381,58 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
     );
   }
 
-  /// ✨ Section About avec effet glassmorphism
+  /// ✨ Raccourci sobre vers /a-propos et /experiences (sans duplication)
   Widget _buildAboutSection(ResponsiveInfo info, ThemeData theme) {
-    return ResponsiveBox(
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: info.isMobile ? 0 : 12),
+      child: _buildAboutShortcut(context, theme),
+    );
+  }
+
+  Widget _buildAboutShortcut(BuildContext context, ThemeData theme) {
+    final primary = theme.colorScheme.primary;
+    return Container(
       width: double.infinity,
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            theme.colorScheme.primary.withValues(alpha: 0.05),
-            theme.colorScheme.secondary.withValues(alpha: 0.03),
-            Colors.transparent,
-          ],
-          stops: const [0.0, 0.5, 1.0],
-        ),
+        color: theme.colorScheme.surface.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: primary.withValues(alpha: 0.25)),
       ),
-      child: const AboutSection(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ResponsiveText.titleLarge(
+            'Godzyken — Emryck Doré',
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          ResponsiveText.bodyMedium(
+            'Consultant AMOA & Architecte de solutions numériques et IA. Du besoin métier à la solution opérationnelle.',
+            style: TextStyle(
+              height: 1.5,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.82),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => context.go('/a-propos'),
+                icon: const Icon(Icons.person_outline, size: 18),
+                label: const Text('Découvrir mon parcours'),
+              ),
+              TextButton.icon(
+                onPressed: () => context.go('/experiences'),
+                icon: const Icon(Icons.history_edu_outlined, size: 18),
+                label: const Text('Frise des expériences'),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,0 +1,134 @@
+{
+  "badge": "À PROPOS DE GODZYKEN",
+  "title": "Relier les enjeux métier aux réalités techniques",
+  "subtitle": "Consultant AMOA & Architecte de solutions numériques et IA",
+  "introParagraphs": [
+    "Je m'appelle Emryck Doré (Godzyken). Mon rôle est d'accompagner les dirigeants, porteurs de projets et équipes techniques pour transformer un besoin métier concret en une solution numérique fiable, compréhensible et exploitable dans la durée.",
+    "Mon parcours ne s'est pas construit en ligne droite autour d'une seule technologie : il s'est forgé à l'intersection de la conception, du terrain opérationnel, du développement applicatif et du cadrage AMOA. Cette trajectoire explique ma façon de travailler : comprendre d'abord le fonctionnement réel d'une activité avant de choisir l'architecture ou le code."
+  ],
+  "bridgeHighlight": {
+    "title": "Pourquoi cette double lecture métier & technique ?",
+    "body": "Trop de projets échouent non pas par manque de code, mais parce que le besoin métier n'a pas été traduit en règles claires, ou parce que les contraintes d'exploitation ont été découvertes trop tard. J'interviens précisément sur cette charnière."
+  },
+  "journeyTitle": "Cohérence du parcours",
+  "journeySubtitle": "Une progression continue de la conception spatiale et logicielle vers l'AMOA, l'architecture Flutter et l'intégration IA.",
+  "journeySteps": [
+    {
+      "id": "architecture-dao",
+      "era": "Socle conception",
+      "title": "Culture conception, espace & DAO",
+      "domain": "Architecture, habitat & modélisation",
+      "summary": "Première école de rigueur structurelle : apprendre à lire un besoin, structurer un espace sous contraintes techniques, documenter des plans et concevoir avant de construire.",
+      "contribution": "Réflexe de modélisation, précision documentaire et vision d'ensemble avant toute réalisation."
+    },
+    {
+      "id": "afpa-logiciel",
+      "era": "2009 – 2010",
+      "title": "Socle logiciel & bases de données",
+      "domain": "Formation Développeur Logiciel — AFPA Toulouse",
+      "summary": "Apprentissage structuré de la programmation orientée objet (C#, conception d'IHM) et de la modélisation relationnelle (SQL, persistance des données — module Bases de données validé).",
+      "contribution": "Compréhension durable des modèles de données et de la séparation entre logique métier et interface."
+    },
+    {
+      "id": "web-ecommerce",
+      "era": "2010",
+      "title": "Premières réalisations web & e-commerce",
+      "domain": "2RouesVertes — Passage du statique à l'administrable",
+      "summary": "Analyse du besoin commercial, étude comparative Magento / PrestaShop, intégration et personnalisation PHP/MySQL pour transformer un site vitrine statique en catalogue administrable.",
+      "contribution": "Première mise en pratique d'un choix d'outil guidé par la capacité d'exploitation du client plutôt que par la complexité technique."
+    },
+    {
+      "id": "startup-nursery",
+      "era": "2018 – 2019",
+      "title": "Systèmes interconnectés & secteur santé",
+      "domain": "Startup Nursery — Écosystème de désengorgement hospitalier",
+      "summary": "Participation aux évolutions d'un écosystème web/mobile (Angular, Ionic, Node.js) et conception autonome en Java d'un outil de collecte et réplication de données géolocalisées vers AWS, serveur interne et MongoDB.",
+      "contribution": "Capacité à appréhender un système distribué multi-briques et à concevoir des composants transverses interopérables."
+    },
+    {
+      "id": "reseau-metier",
+      "era": "2019",
+      "title": "Applications métier en contexte réseau",
+      "domain": "Jean Claude Aubry — Prévisionnel d'activité (> 300 établissements)",
+      "summary": "Évolution d'une application mobile de prévision de chiffre d'affaires depuis une maquette statique vers l'intégration de données métier réelles, avec fiabilisation et tests (Karma, Jasmine, JUnit).",
+      "contribution": "Passage de l'intention fonctionnelle à la donnée métier fiable et préparée pour la mise en production."
+    },
+    {
+      "id": "apside-amoa",
+      "era": "2022",
+      "title": "Référent technique, AMOA & CCTP",
+      "domain": "Apside Toulouse — Projet MIPI (professionnels de santé)",
+      "summary": "Participation au chiffrage amont, sélection raisonnée des dépendances, rédaction du Cahier des Clauses Techniques Particulières (CCTP), stratégie de tests sur émulateurs et terminaux physiques, et coordination avec un second développeur.",
+      "contribution": "Consolidation du rôle charnière entre gestion de projet, prescription technique et qualité applicative."
+    },
+    {
+      "id": "flutter-ia",
+      "era": "Depuis 2023",
+      "title": "Architecture Flutter, accompagnement & IA raisonnée",
+      "domain": "Godzyken — Conseil AMOA & ingénierie multiplateforme",
+      "summary": "Conception de solutions multiplateformes Flutter (Egote Services, BatTrack), accompagnement de bout en bout d'organisations (étude de cas BTP anonymisée) et intégration pragmatique de l'IA avec garde-fous de confidentialité, coûts et validation humaine.",
+      "contribution": "Une approche unifiée : cadrer le besoin, concevoir l'architecture adaptée et livrer un socle maintenable."
+    }
+  ],
+  "skillsTitle": "7 compétences transversales",
+  "skillsSubtitle": "Des savoir-faire complémentaires pour sécuriser chaque étape, de la première analyse jusqu'à l'exploitation.",
+  "transversalSkills": [
+    {
+      "id": "comprehension-metier",
+      "title": "Compréhension métier",
+      "description": "Reformuler vos contraintes opérationnelles, irritants quotidiens et objectifs sans jargon technique.",
+      "icon": "business_center"
+    },
+    {
+      "id": "analyse-conception",
+      "title": "Analyse et conception",
+      "description": "Structurer les règles de gestion, les parcours utilisateurs et le périmètre réaliste d'un projet.",
+      "icon": "fact_check"
+    },
+    {
+      "id": "vision-systeme",
+      "title": "Vision système",
+      "description": "Penser l'articulation entre applications, bases de données, API, sécurité et exploitation.",
+      "icon": "hub"
+    },
+    {
+      "id": "dialogue-metier-tech",
+      "title": "Dialogue métiers ↔ développeurs",
+      "description": "Assurer la traduction bidirectionnelle entre décideurs, utilisateurs finaux et équipes techniques.",
+      "icon": "forum"
+    },
+    {
+      "id": "dev-prototypage",
+      "title": "Développement et prototypage",
+      "description": "Concrétiser rapidement des socles applicatifs fiables et des démonstrateurs vérifiables sous Flutter.",
+      "icon": "code"
+    },
+    {
+      "id": "integration-technique",
+      "title": "Intégration technique",
+      "description": "Connecter les briques existantes, automatiser les flux utiles et encadrer l'usage de l'IA.",
+      "icon": "extension"
+    },
+    {
+      "id": "pilotage-coordination",
+      "title": "Pilotage et coordination",
+      "description": "Organiser les jalons, la documentation, les recettes et la passation vers une exploitation autonome.",
+      "icon": "timeline"
+    }
+  ],
+  "commitmentsTitle": "Engagements d'intervention",
+  "commitments": [
+    {
+      "title": "Probité & transparence",
+      "description": "Aucune promesse irréaliste, aucun indicateur chiffré inventé. Les prototypes restent présentés comme tels."
+    },
+    {
+      "title": "Architecture justifiée",
+      "description": "Chaque choix technologique (Flutter, backend, automatisation ou IA) répond à une contrainte métier et de maintenance."
+    },
+    {
+      "title": "Autonomie du client",
+      "description": "Documentation claire, propriété des comptes et code maintenable pour éviter toute dépendance opaque."
+    }
+  ]
+}

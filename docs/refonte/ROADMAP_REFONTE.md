@@ -111,7 +111,7 @@
   - Relier discrètement `/experiences` pour la frise complète.
 - **Résultat attendu** : identité crédible reliant AMOA, architecture et développement.
 - **Critères d'acceptation** : aucune stat inventée, pas de format CV chronologique brut.
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 7)**.
 - **Points bloquants** : aucun.
 
 ---
@@ -128,7 +128,7 @@
   - Mise à jour `/legal` (stack réelle : Supabase, EmailJS, Cloudflare Turnstile, GitHub Pages) dans `MainScaffold`.
 - **Résultat attendu** : tunnel de conversion clair, sécurisé et conforme.
 - **Critères d'acceptation** : validation champs, consentement bloquant, confirmation d'envoi, zéro coordonnée inventée.
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 7)**.
 - **Points bloquants** : aucun.
 
 ---
@@ -146,5 +146,5 @@
   - Vérifier `git diff` et préparer la documentation de déploiement.
 - **Résultat attendu** : build de production vert et SEO opérationnel.
 - **Critères d'acceptation** : 0 erreur analyze, tests verts, vérification liens et responsive (mobile/tablette/desktop).
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 7)**.
 - **Points bloquants** : aucun.
