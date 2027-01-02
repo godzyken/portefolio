@@ -54,7 +54,6 @@ dependencies:
   # Data & Storage
   shared_preferences: ^2.5.3
   flutter_dotenv: ^6.0.0
-  emailjs: ^4.0.0
   flutter_highlight: ^0.7.0
   timelines_plus: ^2.0.1
   flutter_animate: ^4.5.2

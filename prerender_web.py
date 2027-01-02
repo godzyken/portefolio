@@ -2,47 +2,65 @@ import os
 import shutil
 
 ROUTES = {
-    "projects": {
-        "title": "Projets Flutter & Réalisations — Emryck Doré",
-        "description": "Découvrez les applications mobiles et web développées par Emryck Doré en Flutter, Clean Architecture et Supabase.",
-        "heading": "Mes Projets Flutter & Réalisations",
-        "content": "Explorez les applications professionnelles et projets personnels développés par Emryck Doré : EMAP Services, portfolios interactifs, applications métier et solutions cross-platform."
+    "expertises": {
+        "title": "Expertises AMOA & Architecture Flutter — Emryck Doré (Godzyken)",
+        "description": "Découvrez les expertises en assistance à maîtrise d'ouvrage, architecture technique, développement Flutter et intégration IA.",
+        "heading": "Expertises AMOA & Solutions Numériques",
+        "content": "Démarche d'accompagnement de bout en bout : cadrage fonctionnel, architecture Clean Architecture, ingénierie Flutter et intégration IA."
     },
-    "experiences": {
-        "title": "Expériences Professionnelles — Emryck Doré",
-        "description": "Parcours professionnel d'Emryck Doré en tant que Développeur Flutter Senior et Chef de projet digital.",
-        "heading": "Expériences & Parcours Professionnel",
-        "content": "Découvrez le parcours d'Emryck Doré, son expertise en développement mobile cross-platform, gestion de projets digitaux et architecture logicielle."
+    "offres": {
+        "title": "Catalogue des 7 Offres d'Accompagnement — Emryck Doré (Godzyken)",
+        "description": "Catalogue des 7 offres sur devis : diagnostic, AMOA, architecture logicielle, développement Flutter, intégration IA, pilotage et modernisation.",
+        "heading": "Catalogue des 7 Offres d'Accompagnement (Sur devis)",
+        "content": "Offres d'accompagnement sur mesure adaptées aux besoins de cadrage, conception, réalisation et gouvernance de vos projets digitaux."
+    },
+    "methodologie": {
+        "title": "Méthodologie en 7 Phases de Mission — Emryck Doré (Godzyken)",
+        "description": "Processus rigoureux en 7 phases : Découverte, Diagnostic, Cadrage, Conception, Réalisation, Validation et Livraison.",
+        "heading": "Méthodologie & Démarche Projets",
+        "content": "Cadre méthodologique clair définissant chaque phase de mission, les livrables associés et l'implication indispensable du client."
+    },
+    "realisations": {
+        "title": "Réalisations & Études de Cas — Emryck Doré (Godzyken)",
+        "description": "Projets en production, études de cas détaillées et prototypes d'applications web & mobiles développés par Emryck Doré.",
+        "heading": "Projets & Études de Cas",
+        "content": "Découvrez les réalisations concrètes : EMAP Services, portfolios interactifs, solutions métier et architectures cross-platform."
+    },
+    "a-propos": {
+        "title": "À Propos — Emryck Doré (Godzyken)",
+        "description": "Parcours professionnel, 7 compétences transversales et posture d'assistant à maîtrise d'ouvrage et d'architecte Flutter.",
+        "heading": "À Propos d'Emryck Doré",
+        "content": "Plus de 15 ans d'expérience dans les métiers du digital, de la formation initiale AFPA (2009) jusqu'à la maîtrise des architectures Flutter et IA."
     },
     "contact": {
-        "title": "Contactez Emryck Doré — Développeur Flutter",
-        "description": "Contactez Emryck Doré pour vos projets d'applications mobiles, web ou missions de développement Flutter et chef de projet digital.",
-        "heading": "Me Contacter",
-        "content": "Prenez contact avec Emryck Doré via LinkedIn, GitHub ou le formulaire du portfolio pour toute opportunité ou collaboration."
-    },
-    "avatar": {
-        "title": "Avatar Interactif 3D — Emryck Doré",
-        "description": "Découvrez l'avatar 3D interactif et immersif du portfolio d'Emryck Doré.",
-        "heading": "Avatar 3D Interactif",
-        "content": "Expérience interactive 3D intégrée au portfolio d'Emryck Doré."
+        "title": "Contact B2B & Diagnostic — Emryck Doré (Godzyken)",
+        "description": "Contactez Emryck Doré pour qualifier votre projet digital, obtenir un devis sur mesure ou échanger sur vos besoins AMOA et Flutter.",
+        "heading": "Prendre Contact",
+        "content": "Formulaire de qualification B2B sécurisé (Turnstile + RGPD) et prise de contact pour vos projets digitaux."
     },
     "diagnostic": {
-        "title": "Diagnostic Technique & UI/UX — Emryck Doré",
-        "description": "Outil de diagnostic et d'analyse technique et UI/UX sur le portfolio d'Emryck Doré.",
+        "title": "Diagnostic Technique & UX — Emryck Doré (Godzyken)",
+        "description": "Module d'évaluation et de diagnostic rapide de votre projet digital, application mobile ou architecture existante.",
         "heading": "Diagnostic Technique & UX",
-        "content": "Module interactif d'analyse et de diagnostic d'application."
+        "content": "Outil interactif d'analyse préalable de maturité technique, ergonomique et fonctionnelle."
     },
-    "project-wizard": {
-        "title": "Assistant de Projet (Project Wizard) — Emryck Doré",
-        "description": "Configurez votre projet digital en direct avec l'assistant interactif d'Emryck Doré.",
-        "heading": "Project Wizard",
-        "content": "Assistant interactif de cadrage de projet digital et estimation de besoins."
+    "experiences": {
+        "title": "Parcours & Expériences — Emryck Doré (Godzyken)",
+        "description": "Historique des missions et expériences professionnelles d'Emryck Doré.",
+        "heading": "Expériences & Parcours Professionnel",
+        "content": "Découvrez le détail des projets, missions AMOA, développements et gouvernance menés par Emryck Doré."
+    },
+    "avatar": {
+        "title": "Avatar 3D & Agent IA — Emryck Doré (Godzyken)",
+        "description": "Assistant conversationnel et avatar 3D interactif du portfolio d'Emryck Doré.",
+        "heading": "Avatar 3D & RAG IA",
+        "content": "Expérience interactive 3D et agent conversationnel basé sur le parcours professionnel d'Emryck Doré."
     },
     "legal": {
-        "title": "Mentions Légales — Emryck Doré",
-        "description": "Mentions légales et informations réglementaires du portfolio d'Emryck Doré.",
-        "heading": "Mentions Légales",
-        "content": "Informations légales et hébergement du portfolio de Emryck Doré."
+        "title": "Mentions Légales & RGPD — Emryck Doré (Godzyken)",
+        "description": "Mentions légales, politique de confidentialité RGPD et hébergement du portfolio d'Emryck Doré.",
+        "heading": "Mentions Légales & RGPD",
+        "content": "Informations réglementaires, sous-traitants techniques et droits d'accès aux données personnelles."
     }
 }
 
@@ -68,21 +86,16 @@ def prerender():
         content = data['content']
 
         # Replace title
-        html = html.replace(
-            "<title>Emryck Doré | Développeur Flutter & Chef de projet digital</title>",
-            f"<title>{title}</title>"
-        )
-        # Replace description meta
-        html = html.replace(
-            '<meta name="description" content="Portfolio d\'Emryck Doré, développeur Flutter senior et chef de projet digital. Spécialisé applications mobiles, web et expériences digitales. Basé en France.">',
-            f'<meta name="description" content="{desc}">'
-        )
+        if "<title>" in html and "</title>" in html:
+            start_t = html.find("<title>")
+            end_t = html.find("</title>") + len("</title>")
+            html = html[:start_t] + f"<title>{title}</title>" + html[end_t:]
 
         noscript_block = f"""<noscript>
   <div style="max-width: 800px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif; line-height: 1.6;">
     <h1>{heading}</h1>
     <p>{content}</p>
-    <p><a href="/portefolio/">Retour à l'accueil du portfolio d'Emryck Doré</a></p>
+    <p><a href="/">Retour à l'accueil du portfolio d'Emryck Doré</a></p>
   </div>
 </noscript>"""
 

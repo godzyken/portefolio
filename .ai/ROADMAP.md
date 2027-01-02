@@ -12,14 +12,14 @@ Voir le détail complet dans `docs/refonte/ROADMAP_REFONTE.md`.
 - [x] Mission 5 : Page Réalisations (anonymisation EMAP-82, retrait KPI simulés, exclusion Egote Live & Compta4me).
 - [x] Mission 6 : Page À propos (`/a-propos`).
 - [x] Mission 7 : Contact B2B, Diagnostic & RGPD (simplification des tunnels).
-- [ ] Mission 8 : Tests, SEO, optimisation AVIF et déploiement.
+- [x] Mission 8 : Tests, SEO, nettoyage code mort & pré-rendu web.
 
 ## 🟠 Important
 
 - [x] Déplacer `docs/audit_infrastructure/` vers le projet racine EMAP-82 (`C:\Users\soufi\StudioProjects\emap_services\docs\audit_infrastructure`).
 - [ ] Finaliser l'intégration des analytics d'expérience.
 - [ ] Optimiser le chargement des assets 3D (model_viewer_plus).
-- [ ] Améliorer le SEO Web (`prerender_web.py`, `sitemap.xml`, `SeoWrapper`).
+- [x] Améliorer le SEO Web (`prerender_web.py`, `sitemap.xml`, `SeoWrapper`).
 
 ## 🟢 Amélioration
 

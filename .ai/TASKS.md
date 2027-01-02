@@ -2,7 +2,6 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 8 (QA, SEO, AVIF & déploiement).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
@@ -10,6 +9,8 @@
 - [x] Validation de la Mission 7 avant commit et démarrage de la Mission 8.
 
 ## Terminées
+
+- [x] Mission 8 — QA, SEO, Nettoyage code mort, Build Web Release & prerender_web.py.
 
 - [x] Mission 7 — Contact B2B (`/contact?type=...`), Turnstile, RGPD, suppression du faux WhatsApp `33600000000`, redirection `/start-project` et `/project-wizard`, mise à jour `/legal` sans double `AppBar`.
 

@@ -4,6 +4,5 @@ export '../../projets/data/project_data.dart';
 export '../../wakatime/data/wakatime_models_data.dart';
 export 'factories/chart_factory.dart';
 export 'models/benchmark_info.dart';
-export 'models/bubble_menu_item.dart';
 export 'models/chart_data.dart';
 export 'models/location_data.dart';

@@ -123,18 +123,6 @@ class _InteractivePotState extends ConsumerState<InteractivePot>
     widget.onCardsArrivedInPot?.call(cardsToFly);
   }
 
-  Widget _buildTagChip(String tag, {double opacity = 1.0}) {
-    return Builder(builder: (context) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final rb = context.findRenderObject() as RenderBox?;
-        if (rb != null && mounted) {
-          _chipPositions[tag] = rb.localToGlobal(Offset.zero);
-        }
-      });
-      return CompetenceChip(competenceName: tag, opacity: opacity);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final activeTags = ref.watch(activeTagsProvider);

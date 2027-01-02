@@ -15,7 +15,7 @@
 | **M5** | Réalisations & études de cas | ✅ Terminée | Validée & committée | Commit `74ade1f` — `/realisations` + fiches 13 rubriques, EMAP-82 anonymisé, KPI simulés purgés, `Egote Live` & `Compta4me` exclus |
 | **M6** | À propos (`/a-propos`) | ✅ Terminée | Validée & committée | Commit `746c474` — `assets/data/about.json`, `/a-propos` (7 étapes + 7 compétences), retrait `97%` |
 | **M7** | Contact, Diagnostic & RGPD | ✅ Terminée | Validée & committée | Formulaire B2B + `?type=...` + Turnstile + RGPD + retrait `33600000000` + `/legal` sans double AppBar |
-| **M8** | QA, SEO, Performance & Déploiement | ⬜ À faire | Oui | Build Web + tests + SEO |
+| **M8** | QA, SEO, Performance & Déploiement | ✅ Terminée | Validée | SEO (OpenGraph, JSON-LD, sitemap, prerender_web.py), nettoyage code mort, build release Web vert (29/29 tests) |
 
 ## Points de vigilance / Actions hors périmètre automatique
 
