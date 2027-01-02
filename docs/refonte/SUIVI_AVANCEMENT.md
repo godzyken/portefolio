@@ -11,9 +11,9 @@
 | **M1** | Architecture éditoriale et commerciale | ✅ Terminée | Validée | Dossier `docs/refonte/` validé et committé + `.ai/` mis à jour |
 | **M2** | Navigation, socle & Accueil | ✅ Terminée | Validée & committée | Commit `24e7e70` — Navbar 7 entrées, Drawer mobile, `FadeTransition`, Home refondue |
 | **M3** | Expertises & 7 Offres (« Sur devis ») | ✅ Terminée | Validée & committée | Commit `d67b16c` — `/expertises` + `/offres` (7 offres Sur devis) |
-| **M4** | Méthodologie & collaboration client | ✅ Terminée | En revue (avant M5) | `/methodologie` (7 phases, 8 responsabilités client, encadré AMOA), tests verts |
-| **M5** | Réalisations & études de cas | ⬜ À faire | Oui | Anonymisation EMAP-82, retrait KPI simulés, exclusion Egote Live & Compta4me |
-| **M6** | À propos (`/a-propos`) | ⬜ À faire | Oui | Récit cohérent, retrait `97%` |
+| **M4** | Méthodologie & collaboration client | ✅ Terminée | Validée & committée | Commit `0c3764a` — `/methodologie` (7 phases, implication client) |
+| **M5** | Réalisations & études de cas | ✅ Terminée | Validée & committée | `/realisations` + fiches 13 rubriques, EMAP-82 anonymisé, KPI simulés purgés, `Egote Live` & `Compta4me` exclus |
+| **M6** | À propos (`/a-propos`) | 🔄 Planification | En attente de validation | Récit cohérent, 7 compétences transversales, retrait `97%` |
 | **M7** | Contact, Diagnostic & RGPD | ⬜ À faire | Oui | Formulaire B2B + Turnstile + `/legal` |
 | **M8** | QA, SEO, Performance & Déploiement | ⬜ À faire | Oui | Build Web + tests + SEO |
 

@@ -253,8 +253,7 @@ class ExperienceSectionManager {
               ProjectSprintItem.fromJson(Map<String, dynamic>.from(item)))
           .toList();
     }
-    if (experience.id == 'exp_23' ||
-        experience.entreprise.toLowerCase().contains('emap')) {
+    if (experience.id == 'exp_23') {
       return const [
         ProjectSprintItem(
           step: 1,
@@ -290,17 +289,17 @@ class ExperienceSectionManager {
         ),
         ProjectSprintItem(
           step: 5,
-          title: 'CI/CD Netlify & DNS',
+          title: 'CI/CD & DNS',
           description:
-              'Pipelines GitHub Actions, gestion du domaine emap-82.fr et redirections HTTPS.',
+              'Pipelines GitHub Actions, gestion DNS et redirections HTTPS (domaine client anonymisé).',
           status: 'completed',
           completion: 100,
         ),
         ProjectSprintItem(
           step: 6,
-          title: 'SEO Local & Acquisition',
+          title: 'SEO Technique & Acquisition',
           description:
-              'Google Search Console, référencement ciblé Tarn-et-Garonne et tunnel de conversion.',
+              'Google Search Console, balisage sémantique et parcours de prise de contact.',
           status: 'completed',
           completion: 100,
         ),

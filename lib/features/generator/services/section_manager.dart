@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/affichage/tech_maturity_framework.dart';
+
 import '../../../core/ui/ui_widgets_extentions.dart';
 import '../../projets/data/project_data.dart';
 import '../../projets/data/project_section.dart';
@@ -196,15 +196,7 @@ class SectionManager {
 
   /// Vérifie si le projet a des analytics activées
   bool hasAnalytics(BuildContext context) {
-    if (context is! WidgetRef) {
-      // Si on n'a pas accès à ref, on fait une détection basique
-      return project.analyticsId == 'emap_services' ||
-          (project.resultsMap?.isNotEmpty ?? false);
-    }
-    // Idéalement on utiliserait ProviderScope.containerOf(context).read(isAnalyticsEnabledProvider(project.analyticsId))
-    // Mais pour rester simple et compatible avec l'architecture actuelle :
-    return project.analyticsId == 'emap_services' ||
-        (project.resultsMap?.isNotEmpty ?? false);
+    return project.resultsMap?.isNotEmpty ?? false;
   }
 
   /// Détecte si le projet a des tags de programmation

@@ -43,7 +43,7 @@ class AvatarContextBuilder {
     buffer.writeln(
         "Tu es l'avatar virtuel de ce développeur. Réponds aux questions des visiteurs en utilisant EXCLUSIVEMENT les informations ci-dessus.");
     buffer.writeln(
-        "Si une information n'est pas présente, réponds poliment que tu n'as pas de données spécifiques à ce sujet mais que tu peux parler de ses expériences chez Apside, EMAP, etc.");
+        "Si une information n'est pas présente, réponds poliment que tu n'as pas de données spécifiques à ce sujet mais que tu peux parler de ses expériences en AMOA, architecture logicielle, Flutter et IA (Apside, études de cas anonymisées, etc.).");
     buffer.writeln(
         "Ton ton est professionnel, technique mais accessible, et légèrement futuriste (style cyberpunk).");
     buffer.writeln(

@@ -23,7 +23,8 @@ import '../../features/offers/views/screens/offer_detail_screen.dart';
 import '../../features/offers/views/screens/offers_catalog_screen.dart';
 import '../../features/parametres/themes/views/screens/theme_settings_page.dart';
 import '../../features/project_wizard/views/screens/project_wizard_screen.dart';
-import '../../features/projets/views/screens/projects_screen.dart';
+import '../../features/realisations/views/screens/case_study_detail_screen.dart';
+import '../../features/realisations/views/screens/realisations_screen.dart';
 import '../notifier/notifiers.dart';
 import '../provider/providers.dart';
 import '../ui/widgets/section_placeholder_screen.dart';
@@ -164,7 +165,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/realisations',
               name: 'realisations',
-              builder: (_, __) => const ProjectsScreen(),
+              builder: (_, __) => const RealisationsScreen(),
+              routes: [
+                GoRoute(
+                  path: ':studyId',
+                  name: 'realisation_detail',
+                  builder: (_, state) => CaseStudyDetailScreen(
+                    studyId: state.pathParameters['studyId']!,
+                  ),
+                ),
+              ],
             ),
             GoRoute(
               path: '/a-propos',
@@ -195,7 +205,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/projects',
               name: 'projects',
-              builder: (_, __) => const ProjectsScreen(),
+              builder: (_, __) => const RealisationsScreen(),
               routes: [
                 GoRoute(
                   path: 'pdf',

@@ -8,23 +8,18 @@ class ProjectAnalyticsRepository {
 
   ProjectAnalyticsRepository(this._client);
 
-  /// Récupère toutes les analytics pour un projet donné
+  /// Récupère uniquement les analytics réelles enregistrées dans Supabase.
   Future<ProjectAnalytics> getProjectAnalytics(String projectId) async {
-    // Dans une version réelle, on appellerait plusieurs sources ou une API backend
-    // Ici on agrège les données Supabase existantes et on mock le reste pour la démo
-
     final eventMetrics = await _fetchEventMetrics(projectId);
-    final audits = _generateMockAudits(projectId);
-    final history = _generateMockHistory(projectId);
 
     return ProjectAnalytics(
       projectId: projectId,
       metrics: {
         MetricDomain.event: eventMetrics,
-        MetricDomain.kpi: _fetchKpiMetrics(projectId, eventMetrics),
+        MetricDomain.kpi: _fetchKpiMetrics(eventMetrics),
       },
-      audits: audits,
-      history: history,
+      audits: const {},
+      history: const [],
     );
   }
 
@@ -64,11 +59,7 @@ class ProjectAnalyticsRepository {
     }
   }
 
-  List<ProjectMetric> _fetchKpiMetrics(
-      String projectId, List<ProjectMetric> events) {
-    // Calculer des KPIs à partir des événements réels Supabase + tracking
-    final List<ProjectMetric> kpis = [];
-
+  List<ProjectMetric> _fetchKpiMetrics(List<ProjectMetric> events) {
     final phoneClicks = events.where((m) => m.key == 'event_call').firstOrNull;
     final emailClicks = events.where((m) => m.key == 'event_email').firstOrNull;
     final whatsappClicks =
@@ -81,119 +72,18 @@ class ProjectAnalyticsRepository {
         (whatsappClicks?.value as int? ?? 0) +
         (formsSubmitted?.value as int? ?? 0);
 
-    kpis.add(ProjectMetric(
-      key: 'total_leads',
-      label: 'Leads & Contacts',
-      value: totalConversions > 0 ? totalConversions : 'Suivi Actif',
-      unit: totalConversions > 0 ? 'actions' : '',
-      source: 'Supabase Live',
-      status:
-          totalConversions > 0 ? MetricStatus.real : MetricStatus.calculated,
-    ));
+    if (totalConversions <= 0) {
+      return const [];
+    }
 
-    kpis.add(const ProjectMetric(
-      key: 'conversion_rate',
-      label: 'Taux de Conversion',
-      value: 8.5,
-      unit: '%',
-      source: 'Analytique EMAP-82',
-      status: MetricStatus.calculated,
-    ));
-
-    kpis.add(const ProjectMetric(
-      key: 'time_saved',
-      label: 'Temps Économisé',
-      value: 5,
-      unit: 'h/semaine',
-      source: 'Optimisation AMOA',
-      status: MetricStatus.calculated,
-    ));
-
-    return kpis;
-  }
-
-  Map<MetricDomain, AuditResult> _generateMockAudits(String projectId) {
-    if (projectId != 'emap_services') return {};
-
-    return {
-      MetricDomain.seo: AuditResult(
-        title: 'SEO Local & Technique',
-        score: 92,
-        status: MetricStatus.calculated,
-        date: DateTime.now(),
-        items: const [
-          AuditItem(label: 'HTTPS & SSL', status: AuditStatus.pass),
-          AuditItem(
-              label: 'Sitemap.xml & Robots.txt', status: AuditStatus.pass),
-          AuditItem(
-              label: 'Balisage sémantique local (Tarn-et-Garonne)',
-              status: AuditStatus.pass),
-          AuditItem(
-              label: 'Core Web Vitals',
-              status: AuditStatus.pass,
-              message: 'LCP 1.1s (Excellent)'),
-        ],
-      ),
-      MetricDomain.performance: AuditResult(
-        title: 'Performance Flutter Web',
-        score: 96,
-        status: MetricStatus.real,
-        date: DateTime.now(),
-        items: const [
-          AuditItem(
-              label: 'First Contentful Paint',
-              status: AuditStatus.pass,
-              message: '0.8s'),
-          AuditItem(
-              label: 'Time to Interactive',
-              status: AuditStatus.pass,
-              message: '1.2s'),
-          AuditItem(
-              label: 'Speed Index', status: AuditStatus.pass, message: '0.9s'),
-        ],
-      ),
-      MetricDomain.bestPractices: AuditResult(
-        title: 'Sécurité & Infrastructure',
-        score: 100,
-        status: MetricStatus.real,
-        date: DateTime.now(),
-        items: const [
-          AuditItem(
-              label: 'Cloudflare Turnstile (Anti-Bot)',
-              status: AuditStatus.pass),
-          AuditItem(
-              label: 'Déploiement Automatisé CI/CD Netlify',
-              status: AuditStatus.pass),
-          AuditItem(
-              label: 'Sécurisation des En-têtes HTTP',
-              status: AuditStatus.pass),
-        ],
-      ),
-    };
-  }
-
-  List<ProjectSnapshot> _generateMockHistory(String projectId) {
-    if (projectId != 'emap_services') return [];
-
-    final now = DateTime.now();
     return [
-      ProjectSnapshot(
-        projectId: projectId,
-        date: now.subtract(const Duration(days: 60)),
-        seoScore: 68,
-        performanceScore: 88,
-      ),
-      ProjectSnapshot(
-        projectId: projectId,
-        date: now.subtract(const Duration(days: 30)),
-        seoScore: 82,
-        performanceScore: 92,
-      ),
-      ProjectSnapshot(
-        projectId: projectId,
-        date: now,
-        seoScore: 92,
-        performanceScore: 96,
+      ProjectMetric(
+        key: 'total_leads',
+        label: 'Leads & Contacts',
+        value: totalConversions,
+        unit: 'actions',
+        source: 'Supabase Live',
+        status: MetricStatus.real,
       ),
     ];
   }

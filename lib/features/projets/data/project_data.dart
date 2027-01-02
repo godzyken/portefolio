@@ -51,11 +51,9 @@ class ProjectInfo {
 
   /// Identifiant robuste pour les services externes (Analytics, GitHub, etc.)
   ///
-  /// Retourne 'emap_services' pour EMAP, sinon nettoie le titre ou utilise l'ID
-  /// si celui-ci n'est pas un générique 'projet_X'.
+  /// Nettoie le titre ou utilise l'ID si celui-ci n'est pas un générique 'projet_X'.
   String get analyticsId {
     final t = title.toLowerCase();
-    if (t.contains('emap')) return 'emap_services';
     if (t.contains('e-foot')) return 'e-foot_amateur';
     if (t.contains('portefolio') || t.contains('portfolio')) return 'portfolio';
 

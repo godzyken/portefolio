@@ -79,7 +79,7 @@
   - Relier les 9 étapes cliquables de l'accueil aux phases correspondantes.
 - **Résultat attendu** : visibilité totale sur la contribution indispensable du client.
 - **Critères d'acceptation** : responsive desktop/mobile, textes clairs et actionnables.
-- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 5)**.
+- **État d'avancement** : ✅ **Terminée & validée (`0c3764a`)**.
 - **Points bloquants** : aucun.
 
 ---
@@ -96,7 +96,7 @@
   - Séparer visuellement *Opérationnels / En développement / Prototypes & démonstrateurs / Études de cas anonymisées*.
 - **Résultat attendu** : portfolio probant, honnête et orienté résolution de problème métier.
 - **Critères d'acceptation** : zéro mention publique d'`emap-82.fr`, `EMAP-82`, `Egote Live`, `Compta4me` ni KPI simulé.
-- **État d'avancement** : ⬜ À faire.
+- **État d'avancement** : ✅ **Terminée (en attente de validation avant Mission 6)**.
 - **Points bloquants** : aucun.
 
 ---

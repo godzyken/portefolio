@@ -1,48 +1,47 @@
 [
   {
     "id": "exp_23",
-    "entreprise": "EMAP Services",
-    "logo": "assets/images/entreprises/emap_3d.webp",
-    "image": "assets/images/realisations/landing_page_emap.webp",
-    "contexte": "Conception et déploiement d’un écosystème digital pour EMAP-82, entreprise artisanale du BTP spécialisée en plomberie, chauffage, climatisation, VMC et performance énergétique. Mission combinant AMOA, cadrage fonctionnel, UX/UI, développement Flutter Web, backend Supabase, CI/CD, SEO local, acquisition et pilotage par la donnée (Data Driven).",
+    "entreprise": "Étude de cas anonymisée — Service BTP de proximité",
+    "logo": "assets/images/entreprises/logo_godzyken.webp",
+    "image": "assets/images/services/btp_workflow_blueprint.webp",
+    "contexte": "Conception et déploiement d’un écosystème digital pour une entreprise artisanale du BTP (cas anonymisé). Mission combinant AMOA, cadrage fonctionnel, UX/UI, développement Flutter Web, backend Supabase, CI/CD, SEO technique et structuration des demandes entrantes.",
     "objectifs": [
       "Traduire les besoins métier d'une PME artisanale du BTP en fonctionnalités numériques concrètes (AMOA & Cadrage).",
-      "Transformer le site web en un outil commercial et opérationnel de génération de prospects qualifiés.",
-      "Déployer une infrastructure automatisée, sécurisée et évolutive vers un écosystème numérique complet (CRM & Automatisation)."
+      "Transformer la présence web en un outil opérationnel de qualification des demandes entrantes.",
+      "Déployer une infrastructure automatisée, sécurisée et transférable au client."
     ],
     "missions": [
-      "1. AMOA : Analyse approfondie de l’activité BTP, du positionnement commercial, des parcours de contact et contraintes opérationnelles.",
-      "2. Cadrage fonctionnel : Définition de l’architecture cible, des points de conversion, formulaires et modules d'urgence.",
-      "3. UX/UI : Conception d'interfaces ergonomiques optimisées pour la prise de contact rapide sur mobile, tablette et desktop.",
-      "4. Développement Flutter Web : Architecture logicielle modulaire (Clean Arch + Riverpod 3) avec composants réutilisables.",
+      "1. AMOA : Analyse de l’activité BTP, des parcours de contact et des contraintes opérationnelles.",
+      "2. Cadrage fonctionnel : Définition de l’architecture cible, des formulaires et des modules métier prioritaires.",
+      "3. UX/UI : Conception d'interfaces ergonomiques adaptées mobile, tablette et desktop.",
+      "4. Développement Flutter Web : Architecture logicielle modulaire (Riverpod 3) avec composants réutilisables.",
       "5. Backend & Cloud : Intégration de Supabase (authentification, formulaires, stockage) et services de messagerie sécurisés.",
-      "6. CI/CD & Déploiement : Pipeline d'intégration et déploiement continu automatisé via GitHub Actions et Netlify.",
-      "7. Gestion DNS & Domaine : Configuration de l'infrastructure web, routage DNS, redirections WWW et nom de domaine emap-82.fr.",
-      "8. Sécurité (Security by Design) : Protection Cloudflare Turnstile, sécurisation des routes, headers HTTP et variables d'environnement.",
-      "9. SEO Technique & Local : Balisage sémantique, sitemap.xml, robots.txt, Google Search Console et référencement Tarn-et-Garonne.",
-      "10. Acquisition & Conversion : Mise en place du tunnel de conversion (Visibilité → Confiance → Prise de contact → Devis).",
-      "11. Pilotage Data Driven : Intégration du suivi analytique des événements (clics, appels, formulaires) pour décisions par la donnée.",
-      "12. Trajectoire Écosystème : Préparation de l'interconnexion future (Site Web → Acquisition → CRM → Gestion → Automatisation).",
-      "13. Méthode Hybride : Coordination agile combinant AMOA, UX/UI, Flutter, DevOps, SEO et Growth."
+      "6. CI/CD & Déploiement : Pipeline d'intégration et déploiement continu automatisé via GitHub Actions.",
+      "7. Gestion DNS & Domaine : Configuration de l'infrastructure web, routage DNS et redirections HTTPS.",
+      "8. Sécurité (Security by Design) : Protection Cloudflare Turnstile, sécurisation des routes et variables d'environnement.",
+      "9. SEO Technique : Balisage sémantique, sitemap.xml, robots.txt et indexation.",
+      "10. Acquisition & Conversion : Mise en place d'un parcours de prise de contact structuré.",
+      "11. Pilotage Data Driven : Préparation du suivi technique des événements.",
+      "12. Trajectoire d'autonomie : Documentation des comptes cloud et de la procédure de transfert.",
+      "13. Méthode Hybride : Coordination combinant AMOA, UX/UI, Flutter, DevOps et SEO."
     ],
-    "code": "// Exemple Flutter – Ouverture d’un canal de communication direct (WhatsApp / Urgence)\nvoid _launchDirectChannel(String url) async {\n  final uri = Uri.parse(url);\n  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {\n    throw Exception('Impossible d’ouvrir le canal: $url');\n  }\n}",
-    "tags": ["AMOA", "Flutter", "Riverpod3", "Supabase", "CI/CD", "Netlify", "SEO Local", "Security", "Data Driven", "BTP"],
+    "code": "// Exemple Flutter – Ouverture d’un canal de communication direct\nvoid _launchDirectChannel(String url) async {\n  final uri = Uri.parse(url);\n  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {\n    throw Exception('Impossible d’ouvrir le canal: $url');\n  }\n}",
+    "tags": ["AMOA", "Flutter", "Riverpod3", "Supabase", "CI/CD", "SEO", "Security", "BTP", "Anonymisé"],
     "stack": {
       "AMOA & Cadrage": ["Analyse Métier", "Cadrage Fonctionnel", "Wireframing UX/UI", "User Journeys"],
-      "Frontend": ["Flutter Web", "Dart", "Clean Architecture", "Riverpod 3"],
-      "Backend & Cloud": ["Supabase DB & Auth", "Cloudflare Turnstile", "Tawk.to Chat", "Google Maps SDK"],
-      "DevOps & Infra": ["GitHub Actions (CI/CD)", "Netlify Hosting", "DNS Management", "Custom Domains"],
-      "SEO & Analytics": ["Google Search Console", "Local SEO (Tarn-et-Garonne)", "Custom Event Tracking"]
+      "Frontend": ["Flutter Web", "Dart", "Architecture modulaire", "Riverpod 3"],
+      "Backend & Cloud": ["Supabase DB & Auth", "Cloudflare Turnstile"],
+      "DevOps & Infra": ["GitHub Actions (CI/CD)", "DNS Management", "Custom Domains"],
+      "SEO & Analytics": ["Google Search Console", "SEO Technique"]
     },
-    "periode": "Janvier 2026 – Janvier 2027",
-    "lienProjet": "https://emap-82.fr",
+    "periode": "Étude de cas anonymisée",
+    "lienProjet": "",
     "resultats": [
-      "Mise en production réussie d'un socle digital complet et performant (emap-82.fr).",
-      "Tunnel d'acquisition fonctionnel réduisant la friction de prise de contact (appels, devis, chat).",
-      "Chaîne CI/CD automatisée supprimant tout processus manuel de déploiement.",
-      "Positionnement SEO local renforcé et architecture prête pour l'évolution CRM & IoT."
+      "Socle applicatif Flutter Web structuré et sécurisé (étude de cas anonymisée).",
+      "Parcours de prise de contact responsive et protégé anti-bot.",
+      "Chaîne CI/CD automatisée et documentation de reprise/transfert."
     ],
-    "poste": "Consultant AMOA & Développeur Flutter – Transformation digitale"
+    "poste": "Consultant AMOA & Développeur Flutter – Étude de cas anonymisée"
   },
   {
     "id": "exp_22",

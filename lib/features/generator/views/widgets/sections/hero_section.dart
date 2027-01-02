@@ -1,4 +1,5 @@
 import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:portefolio/core/affichage/screen_size_detector.dart';
@@ -14,7 +15,7 @@ import 'project_video_player.dart';
 ///
 /// Affiche:
 /// - Titre du projet avec badge WakaTime
-/// - Média principal (vidéo promotionnelle pour EMAP, carousel sinon)
+/// - Média principal (vidéo promotionnelle si configurée, carousel sinon)
 /// - Description avec bullet points
 ///
 /// Layout adaptatif:

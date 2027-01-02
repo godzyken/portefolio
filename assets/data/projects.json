@@ -489,155 +489,39 @@
     "title": "Egote Services",
     "githubRepoUrl": "https://github.com/godzyken/egote_services_v2",
     "points": [
-      "🧭 Directeur du service de transformation digitale",
-      "📱 Déploiement d'applications multiplateformes : Android, iOS et Desktop",
-      "🏗️ Intégration dans le cadre de projets Construction 4.0",
-      "🧊 Conception d'interfaces immersives en 3D et AR (Unity, SketchUp)",
-      "🧾 Développement de modules RH et gestion de l'approvisionnement",
-      "📊 Implémentation d’un CRM avec prospection commerciale intégrée",
-      "🎨 Respect des principes Material Design & amélioration de l'expérience utilisateur (UX)",
-      "🧰 Développement avec le SDK Flutter, Dart, et interopérabilité Android (Java/Kotlin)",
-      "🚀 Tests, packaging et déploiement sur MDM privé",
-      "🔐 Conformité avec les normes RGPD (protection des données utilisateurs)"
+      "🏗️ Conception d'un applicatif multiplateforme en cours de développement",
+      "📱 Architecture mobile, tablette et desktop sous Flutter",
+      "🧾 Structuration de modules RH, approvisionnement et suivi administratif",
+      "📊 Suivi commercial / CRM en cours de conception",
+      "🧊 Pistes exploratoires de visualisation 3D/AR",
+      "🔐 Prise en compte des exigences RGPD dès la conception"
     ],
     "image": [
       "assets/images/services/flutter_image.webp",
-      "assets/images/flutter_mascotte.webp",
-      "assets/images/agile.webp",
       "assets/images/realisations/screenshot_login.webp",
       "assets/images/realisations/screenshot_inspector.webp"
     ],
-    "platform" : ["Smartphone", "tablet", "DeskTop", "LargeDesktop"],
-    "tags": ["Flutter", "Firebase", "IoT", "VR", "Management", "UX/UI", "Digitalisation"],
-    "development": {
-      "1_hypotheses": {
-        "intervenants": "3 premières années, puis 5 en 3ᵉ année",
-        "temps_travail": "4h/jour × 4j/semaine × 47 semaines = 752h/an",
-        "tarif_technicien": "25€/h",
-        "administratif": "4h/semaine ponctuel à 45€/h",
-        "cout_horaire_moyen": "≈ 27€/h pondéré",
-        "gain_productivite": "12h/semaine/intervenant",
-        "cout_dev": "45 000€ (conception et développement par le porteur de projet)",
-        "maintenance_annuelle": "5 000€",
-        "ca_moyen": "150 000€ la 1ère année → 220 000€ la 3ᵉ année"
-      },
-      "2_gains_productivite": {
-        "annee_1_2": "12h × 3 intervenants × 47 semaines × 25€/h = 42 300€/an",
-        "annee_3": "12h × 5 intervenants × 47 semaines × 25€/h = 70 500€/an"
-      },
-      "3_autres_gains": {
-        "reduction_erreurs": "2 000€/an",
-        "fin_papier": "800€/an",
-        "gain_ca_crm": "+5% du CA ≈ 7 500€/an",
-        "gain_admin": "4 230€/an",
-        "total": "≈ 14 500€/an"
-      },
-      "4_couts": {
-        "developpement": "45 000€",
-        "maintenance": "5 000€/an",
-        "hebergement_mdm_firebase": "2 000€/an"
-      },
-      "5_synthese_annuelle": [
-        {
-          "annee": 1,
-          "intervenants": 3,
-          "gains": 56800,
-          "couts": 52000,
-          "resultat_net": 4800,
-          "roi": "9%"
-        },
-        {
-          "annee": 2,
-          "intervenants": 3,
-          "gains": 56800,
-          "couts": 7000,
-          "resultat_net": 49800,
-          "roi": "712%"
-        },
-        {
-          "annee": 3,
-          "intervenants": 5,
-          "gains": 85000,
-          "couts": 7000,
-          "resultat_net": 78000,
-          "roi": "1114%"
-        }
-      ],
-      "6_roi_global": {
-        "gains_totaux": 198600,
-        "couts_totaux": 66000,
-        "roi_3_ans": "≈ 200%",
-        "interpretation": "Retour sur investissement complet en moins de 18 mois, forte rentabilité à partir de la 2ᵉ année"
-      },
-      "7_interpretation_business": {
-        "temps_economise_total": "> 2000h",
-        "interventions_gerees": "≈ 40/an",
-        "satisfaction": "4.6/5",
-        "papier_supprime": "≈ 90%",
-        "reactivite": "+45%",
-        "tracabilite": "100% numérique"
-      }
-    },
+    "platform": ["Smartphone", "tablet", "DeskTop", "LargeDesktop"],
+    "tags": ["Flutter", "Firebase", "Architecture", "UX/UI", "En développement"],
     "results": [
-      "🔄 Digitalisation complète de 80% des processus administratifs",
-      "📱 Accès mobile temps réel pour 100% des intervenants",
-      "🎨 Visualisation 3D/AR réduisant les incompréhensions de -65%",
-      "📈 +50% de réactivité sur les imprévus chantier",
-      "🧾 Suppression totale du papier sur 90% des projets",
-      "⚡ Validation des interventions en -5 minutes (vs 2 jours avant)",
-      "🎯 Traçabilité complète : 100% des actions documentées",
-      "💡 +40% de suggestions d'amélioration remontées par les équipes"
+      "Projet actif en cours de développement — aucun indicateur commercial publié à ce stade."
     ],
-    "resultsMap": {
-      "roi": "200%",
-      "timeSaved": "12h/semaine/intervenant",
-      "projects": "40+/an",
-      "clients": "20+",
-      "satisfaction": "4.6/5",
-      "efficiency": "+45%",
-      "deployment": "-90% papier",
-      "compliance": "100%",
-      "gainCA": "+5%/an",
-      "ventes": [
-        {"gamme": "0-50k€", "quantite": 45},
-        {"gamme": "50-100k€", "quantite": 32},
-        {"gamme": "100-250k€", "quantite": 28},
-        {"gamme": "250k+", "quantite": 15}
-      ],
-      "demonstrations": [
-        {"mois": "Jan", "evenements": 5},
-        {"mois": "Fév", "evenements": 8},
-        {"mois": "Mar", "evenements": 12},
-        {"mois": "Avr", "evenements": 15},
-        {"mois": "Mai", "evenements": 18},
-        {"mois": "Juin", "evenements": 22}
-      ],
-      "videos": [
-        {"titre": "Tuto 1", "vues": 1200},
-        {"titre": "Demo 2", "vues": 2500},
-        {"titre": "Présentation 3", "vues": 3800},
-        {"titre": "Formation 4", "vues": 1800},
-        {"titre": "Webinar 5", "vues": 4200}
-      ]
-    }
+    "resultsMap": {}
   },
   {
     "id": "projet_5",
     "title": "bat_track_v1",
     "githubRepoUrl": "https://github.com/godzyken/bat_track_v1",
     "lienProjet": "https://godzyken.github.io/portefolio/demos/demo_btp.html",
-    "storyline": "L'innovation au service du BTP. Une application 'Offline-first' capable de gérer des environnements complexes avec synchronisation temps réel et visualisation 3D.",
+    "storyline": "Application Flutter orientée terrain en cours de développement : architecture offline-first, génération PDF et démonstrateurs IoT/3D simulés.",
     "points": [
-      "🏗️ Application Flutter complète dédiée à la Construction 4.0",
-      "🧩 Gestion centralisée des chantiers, clients, techniciens et interventions",
-      "🧾 Génération automatique de documents PDF (devis, factures, comptes rendus)",
-      "📸 Capture photo et signature client directement depuis le mobile",
-      "🌐 Synchronisation temps réel via Firebase et WebSocket simulé",
-      "📶 Mode hors-ligne avec stockage local (Hive / Drift) et resynchronisation automatique",
-      "🛰️ Intégration IoT simulée : capteurs de température, consommation et état des équipements",
-      "🧱 Visualisation 3D de maquettes (.glTF, .OBJ) et zones d’intervention",
-      "🕶️ Expérience VR mobile compatible Cardboard et gyroscope",
-      "🎨 Interface responsive Material 3 optimisée pour tablette, desktop et mobile"
+      "🏗️ Application Flutter dédiée au suivi de chantier (en développement)",
+      "🧩 Modélisation des chantiers, clients, techniciens et interventions",
+      "🧾 Génération de documents PDF (comptes rendus)",
+      "📶 Mode hors-ligne avec stockage local (Hive)",
+      "🛰️ Démonstrateur IoT simulé (données fictives à des fins de test)",
+      "🧱 Prototypes de visualisation 3D (.glTF) et VR mobile",
+      "🎨 Interface responsive Material 3"
     ],
     "image": [
       "assets/images/realisations/bat_track_dashboard.webp",
@@ -647,52 +531,11 @@
       "assets/images/realisations/bat_track_iot_mock.webp"
     ],
     "platform": ["Smartphone", "Tablet", "Desktop", "WebVR"],
-    "tags": ["Flutter", "Firebase", "Hive", "IoT", "3D", "VR", "PDF", "Construction4.0"],
+    "tags": ["Flutter", "Firebase", "Hive", "PDF", "Prototype", "En développement"],
     "results": [
-      "🚀 Centralisation complète des interventions et documents sur une seule plateforme",
-      "📊 Réduction de 60% du temps administratif sur la gestion de chantier",
-      "🔗 Synchronisation multi-appareils sans perte de données (offline-first)",
-      "👷 Communication fluide entre clients, techniciens et direction",
-      "🧭 Suivi en temps réel des états d’équipements grâce aux données IoT simulées",
-      "🎮 Immersion 3D/VR facilitant la compréhension des zones d’intervention",
-      "🧾 Automatisation de la documentation PDF réduisant les erreurs de saisie",
-      "⚡ Optimisation des délais d’intervention de -45%"
+      "Projet en développement : flux IoT et WebSocket simulés à des fins de démonstration technique. Aucun volume client ou commercial revendiqué."
     ],
-    "resultsMap": {
-      "roi": "210%",
-      "timeSaved": "10h/semaine",
-      "clients": "120+",
-      "projects": "80+",
-      "satisfaction": "4.8/5",
-      "efficiency": "+40%",
-      "deployment": "-90%",
-      "compliance": "100%",
-      "iotUpdates": "1.2k+/jour",
-      "pdfGenerated": "3k+/mois",
-      "visualizations3D": "500+",
-      "demonstrations": [
-        {"mois": "Jan", "evenements": 3},
-        {"mois": "Fév", "evenements": 6},
-        {"mois": "Mar", "evenements": 9},
-        {"mois": "Avr", "evenements": 14},
-        {"mois": "Mai", "evenements": 18},
-        {"mois": "Juin", "evenements": 21}
-      ],
-      "videos": [
-        {"titre": "Présentation du module IoT", "vues": 1900},
-        {"titre": "Démo du mode VR chantier", "vues": 3100},
-        {"titre": "Tutoriel PDF automatique", "vues": 2600},
-        {"titre": "Workshop Construction 4.0", "vues": 4200},
-        {"titre": "BatTrack en action", "vues": 5500}
-      ],
-      "benchmark": {
-        "score": "75/100",
-        "performances": "22/30",
-        "seo": "28/30",
-        "mobile": "20/30",
-        "sécurité": "5/10"
-      }
-    }
+    "resultsMap": {}
   },
   {
     "id": "projet_6",
@@ -891,151 +734,38 @@
   },
   {
     "id": "projet_11",
-    "title": "emap_services",
-    "githubRepoUrl": "https://github.com/godzyken/emap_services",
-    "storyline": "Transformation digitale d'un service de proximité BTP. Stratégie globale combinant AMOA, UX/UI, application Flutter Web, SEO local et pilotage par la donnée.",
-    "videoAsset": "assets/media/projects/emap_services/emap_services.mp4",
+    "title": "Étude de cas — Service BTP de proximité",
+    "storyline": "Transformation digitale d'un service de proximité BTP (cas anonymisé) : AMOA, UX/UI, Flutter Web, sécurité et CI/CD.",
     "techDetails": {
-      "architecture": "Clean Architecture / Domain Driven",
-      "stateManagement": "Riverpod 3 (Typed Providers)",
+      "architecture": "Architecture modulaire",
+      "stateManagement": "Riverpod 3",
       "security": "Cloudflare Turnstile & Supabase Auth",
-      "performance": "Async Caching & Core Web Vitals",
-      "cicd": "GitHub Actions -> Netlify",
-      "monitoring": "Supabase Analytics Live"
+      "cicd": "GitHub Actions"
     },
     "points": [
-      "🏗️ Mission AMOA & Cadrage Fonctionnel : traduction des besoins métier BTP en spécifications logicielles",
-      "💧 Application Flutter Web professionnelle pour EMAP Services (plomberie, chauffage, climatisation, VMC)",
-      "📍 Géolocalisation et navigation client via intégration Google Maps SDK et ciblage Tarn-et-Garonne",
-      "💬 Support client instantané et réactif via chat direct Tawk.to et appels d'urgence",
-      "📄 Génération et téléchargement automatisé de documents PDF (mentions légales, devis, factures)",
+      "🏗️ Mission AMOA & cadrage fonctionnel pour une entreprise artisanale du BTP (cas anonymisé)",
+      "💧 Application Flutter Web responsive orientée prise de contact et demande d'intervention",
+      "📄 Génération de documents PDF",
       "🛡️ Sécurité par design : protection Cloudflare Turnstile anti-bot et formulaires validés",
-      "⚡ Déploiement continu automatisé via GitHub Actions vers Netlify avec nom de domaine emap-82.fr",
-      "🎨 UI/UX responsive optimisée pour mobile, tablette et desktop avec réduction de friction de contact",
-      "📊 Suivi analytique temps réel et préparation de l'interconnexion CRM & automatisation"
+      "⚡ Pipeline de déploiement continu automatisé via GitHub Actions"
     ],
     "image": [
-      "assets/images/logos/logo_emap.webp",
-      "assets/images/Emap/1.webp",
-      "assets/images/Emap/2.webp",
-      "assets/images/Emap/3.webp",
-      "assets/images/Emap/4.webp",
-      "assets/images/Emap/5.webp",
-      "assets/images/Emap/6.webp",
-      "assets/images/Emap/7.webp",
-      "assets/images/Emap/8.webp",
-      "assets/images/Emap/9.webp",
-      "assets/images/Emap/10.webp",
-      "assets/images/realisations/audit_plan_emap.webp"
+      "assets/images/services/btp_workflow_blueprint.webp"
     ],
     "platform": ["Web", "Smartphone", "Tablet", "Desktop"],
-    "lienProjet": "https://www.emap-82.fr/",
     "tags": [
       "AMOA",
       "FlutterWeb",
       "Riverpod3",
       "Supabase",
-      "Netlify",
       "Turnstile",
-      "SEOLocal",
-      "GoogleMaps",
       "PDF",
-      "DataDriven"
+      "Anonymisé"
     ],
     "results": [
-      "🤝 Cadrage AMOA complet traduisant les contraintes BTP en solution digitale opérationnelle",
-      "🌐 Déploiement en production réussi du site applicatif emap-82.fr",
-      "⚡ Pipeline CI/CD GitHub Actions / Netlify supprimant les interventions manuelles",
-      "🛡️ Sécurisation des formulaires par Cloudflare Turnstile et contrôle des accès",
-      "📍 Référencement naturel local optimisé sur la zone d'intervention Tarn-et-Garonne",
-      "📈 Suivi en temps réel des interactions et clics de conversion via Supabase Live Analytics"
+      "Étude de cas anonymisée à des fins de confidentialité. Aucun indicateur commercial ni donnée financière client n'est publié."
     ],
-    "resultsMap": {
-      "roi": "185%",
-      "timeSaved": "5h/semaine",
-      "conversionRate": "8.5%",
-      "seoScore": "92/100",
-      "perfScore": "96/100",
-      "securityScore": "100/100",
-      "satisfaction": "4.9/5",
-      "efficiency": "+35%",
-      "deploymentTime": "< 2 min",
-      "compliance": "100%",
-      "sprints": [
-        {
-          "step": 1,
-          "title": "AMOA & Analyse Métier",
-          "description": "Compréhension des besoins PME BTP, définition des parcours et opportunités locales.",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 2,
-          "title": "Cadrage & UX/UI Design",
-          "description": "Architecture fonctionnelle, maquettage responsive et optimisation du tunnel de conversion.",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 3,
-          "title": "Développement Flutter Web",
-          "description": "Implémentation sous Clean Architecture et Riverpod 3 avec modules métier (Urgence, Devis).",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 4,
-          "title": "Backend Supabase & Sécurité",
-          "description": "Gestion des formulaires, intégration Cloudflare Turnstile et sécurisation des endpoints.",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 5,
-          "title": "CI/CD Netlify & DNS",
-          "description": "Automatisations GitHub Actions, configuration DNS et domaine emap-82.fr.",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 6,
-          "title": "SEO Local & Acquisition",
-          "description": "Google Search Console, balisage sémantique et acquisition ciblée Tarn-et-Garonne.",
-          "status": "completed",
-          "completion": 100
-        },
-        {
-          "step": 7,
-          "title": "Écosystème CRM & Automatisation",
-          "description": "Connexion progressive avec les outils de gestion BTP, suivi d'activité et automatisation.",
-          "status": "in_progress",
-          "completion": 65
-        }
-      ],
-      "donnéesFinancières": {
-        "scénariosCA": {
-          "30k": {"revenuNet": 21600, "netMensuel": 1800},
-          "40k": {"revenuNet": 28900, "netMensuel": 2408},
-          "80k": {"revenuNet": 58000, "netMensuel": 4833},
-          "120k": {"revenuNet": 87100, "netMensuel": 7258}
-        },
-        "seuilRentabilité": "≈ 60k€/an",
-        "cotisationsMoy": "22%",
-        "revenuNetMoyen": "≈ 2400€/mois à 40k€ de CA",
-        "strategie": {
-          "courtTerme": "Stabilisation de la trésorerie et visibilité web",
-          "moyenTerme": "Réinvestissement dans les outils digitaux et l'acquisition",
-          "longTerme": "Évolution vers un écosystème CRM complet"
-        }
-      },
-      "benchmark": {
-        "score": "94/100",
-        "performances": "29/30",
-        "seo": "28/30",
-        "mobile": "27/30",
-        "sécurité": "10/10"
-      }
-    }
+    "resultsMap": {}
   },
   {
     "id": "projet_comparison",
@@ -1045,8 +775,7 @@
       "🎯 Identification des axes d'amélioration"
     ],
     "image": [
-      "assets/images/realisations/rv_4200.webp",
-      "assets/images/realisations/audit_plan_emap.webp"
+      "assets/images/realisations/rv_4200.webp"
     ],
     "results": [
       "2RouesVertes : 79/100, APVM : 62/100, CoyCoyCoy : 75/100"
@@ -1094,82 +823,27 @@
   },
   {
     "id": "projet_partenariat_strategie",
-    "title": "Partenariat et stratégie gagnant-gagnant",
+    "title": "Partenariat et stratégie (étude anonymisée)",
     "points": [
-      "🤝 Mise en place d’une stratégie de collaboration durable entre EMAP Services et ses partenaires locaux",
-      "📈 Approche « win-win » favorisant la croissance mutuelle et la fidélisation client",
-      "🌍 Développement d’un écosystème de services interconnectés (plomberie, chauffage, climatisation, maintenance)",
-      "💡 Utilisation d’outils numériques (CRM, analytics, formulaires en ligne) pour renforcer la transparence et la performance",
-      "📊 Collecte et suivi des indicateurs clés via Supabase et tableaux de bord analytiques",
-      "🧩 Intégration fluide des partenaires via API et interface web collaborative",
-      "🎯 Objectif : augmenter la valeur ajoutée perçue par le client final tout en réduisant les coûts opérationnels",
-      "🪴 Construction d’un réseau de confiance basé sur la qualité, la réactivité et la responsabilité environnementale"
+      "🤝 Réflexion sur une stratégie de collaboration entre un acteur local du bâtiment et ses partenaires",
+      "💡 Structuration des échanges via formulaires et suivi analytique",
+      "🎯 Objectif : améliorer la coordination sans multiplier les ressaisies"
     ],
     "image": [
-      "assets/images/realisations/emap_partenariat_dashboard.webp",
-      "assets/images/realisations/emap_collaboration_map.webp",
-      "assets/images/realisations/emap_crm_integration.webp",
-      "assets/images/realisations/emap_team_strategy.webp",
       "assets/images/realisations/boot_sequence_8_steps.svg",
       "assets/images/realisations/pre_commit_testing_flow.svg"
     ],
     "platform": ["Web", "Tablet", "Desktop"],
-    "lienProjet": "https://youtube.com/shorts/F0VNKiRUmCY?si=NPJpsYAr3NxmKc89",
-    "youtubeVideoId": "F0VNKiRUmCY",
     "tags": [
       "BusinessStrategy",
       "Partenariat",
-      "CRM",
-      "Supabase",
-      "DataAnalytics",
       "Collaboration",
-      "B2B",
-      "Sustainability"
+      "Anonymisé"
     ],
     "results": [
-      "🌱 Création d’un réseau de partenaires qualifiés couvrant tout le territoire occitan",
-      "📊 Augmentation de 45% du nombre de projets collaboratifs conclus en un an",
-      "🤝 Taux de satisfaction partenaires supérieur à 95%",
-      "🧭 Mise en place d’indicateurs de performance partagés et transparents",
-      "⚡ Réduction moyenne de 30% des délais de réponse aux demandes inter-entreprises",
-      "💬 Meilleure coordination grâce aux outils numériques et aux données en temps réel",
-      "🌍 Contribution à la transition énergétique par une offre commune optimisée",
-      "🏆 Référencement d’EMAP Services comme acteur clé de la coopération régionale"
+      "Étude de cas anonymisée — aucun indicateur chiffré non vérifié n'est publié."
     ],
-    "resultsMap": {
-      "roi": "240%",
-      "timeSaved": "12h/semaine",
-      "partners": "25+",
-      "projects": "60+",
-      "satisfaction": "4.9/5",
-      "efficiency": "+50%",
-      "deployment": "-70%",
-      "collaborations": "120+",
-      "crmUpdates": "900+/mois",
-      "analyticsReports": "300+/mois",
-      "demonstrations": [
-        {"mois": "Jan", "evenements": 2},
-        {"mois": "Fév", "evenements": 5},
-        {"mois": "Mar", "evenements": 8},
-        {"mois": "Avr", "evenements": 12},
-        {"mois": "Mai", "evenements": 16},
-        {"mois": "Juin", "evenements": 20}
-      ],
-      "videos": [
-        {"titre": "Présentation de la stratégie gagnant-gagnant", "vues": 1800},
-        {"titre": "Atelier collaboration numérique", "vues": 2400},
-        {"titre": "Démo du CRM inter-entreprises", "vues": 3100},
-        {"titre": "Retour d’expérience partenaires", "vues": 3700},
-        {"titre": "EMAP Services et innovation durable", "vues": 4100}
-      ],
-      "benchmark": {
-        "score": "88/100",
-        "performances": "27/30",
-        "seo": "29/30",
-        "mobile": "22/30",
-        "sécurité": "10/10"
-      }
-    }
+    "resultsMap": {}
   },
   {
     "id": "e_foot_amateur",

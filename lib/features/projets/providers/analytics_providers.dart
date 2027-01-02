@@ -19,10 +19,5 @@ final projectAnalyticsProvider =
 /// Provider pour vérifier si un projet a des analytics activées
 final isAnalyticsEnabledProvider =
     Provider.family<bool, String>((ref, projectId) {
-  // Pour l'instant, on active pour emap_services et si on a des données live
-  // On pourrait étendre cela via une config dans ProjectInfo
-  if (projectId == 'emap_services') return true;
-
-  // On peut aussi vérifier si le projet a un analyticsId valide
-  return true;
+  return projectId.isNotEmpty;
 });

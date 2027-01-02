@@ -83,80 +83,106 @@ class _FeaturedProjectCard extends StatelessWidget {
     final theme = Theme.of(context);
     final badgeColor = _statusColor(theme);
 
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.88),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.22),
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () => context.go('/realisations/${project.id}'),
+      child: Container(
+        padding: const EdgeInsets.all(22),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface.withValues(alpha: 0.88),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: theme.colorScheme.outline.withValues(alpha: 0.22),
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Badge de statut honnête
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: badgeColor.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: badgeColor.withValues(alpha: 0.45)),
-            ),
-            child: Text(
-              project.statusLabel,
-              style: TextStyle(
-                color: badgeColor,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Badge de statut honnête
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: badgeColor.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: badgeColor.withValues(alpha: 0.45)),
+              ),
+              child: Text(
+                project.statusLabel,
+                style: TextStyle(
+                  color: badgeColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 14),
-          ResponsiveText.titleLarge(
-            project.title,
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 4),
-          ResponsiveText.bodySmall(
-            project.sector,
-            style: TextStyle(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
-              fontWeight: FontWeight.w600,
+            const SizedBox(height: 14),
+            ResponsiveText.titleLarge(
+              project.title,
+              style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-          ),
-          const SizedBox(height: 14),
-          _InfoBlock(label: 'Contexte', text: project.context),
-          _InfoBlock(label: 'Besoin métier', text: project.businessNeed),
-          _InfoBlock(label: 'Travail réalisé', text: project.workDone),
-          _InfoBlock(label: 'État réel', text: project.currentState),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final tech in project.techChoices)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
+            const SizedBox(height: 4),
+            ResponsiveText.bodySmall(
+              project.sector,
+              style: TextStyle(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 14),
+            _InfoBlock(label: 'Contexte', text: project.context),
+            _InfoBlock(label: 'Besoin métier', text: project.businessNeed),
+            _InfoBlock(label: 'Travail réalisé', text: project.workDone),
+            _InfoBlock(label: 'État réel', text: project.currentState),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final tech in project.techChoices)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      tech,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest
-                        .withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Flexible(
                   child: Text(
-                    tech,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                    'Lire la fiche complète',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
                     ),
                   ),
                 ),
-            ],
-          ),
-        ],
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.arrow_forward,
+                  size: 16,
+                  color: theme.colorScheme.primary,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

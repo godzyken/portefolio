@@ -1,0 +1,168 @@
+[
+  {
+    "id": "egote-services",
+    "title": "Egote Services",
+    "sector": "Services & gestion opérationnelle",
+    "statusType": "in_development",
+    "statusLabel": "En développement",
+    "context": "Conception d'un applicatif métier multiplateforme visant à regrouper le suivi administratif, les modules RH, l'approvisionnement et le suivi commercial dans un même environnement.",
+    "initialProblem": "Dispersion des informations entre plusieurs supports non connectés, compliquant la coordination entre les intervenants terrain et le suivi administratif.",
+    "objectives": [
+      "Centraliser les informations opérationnelles et commerciales dans une base unique.",
+      "Réduire les ressaisies entre les différents pôles d'activité.",
+      "Préparer une architecture évolutive capable d'accueillir mobile, tablette et desktop."
+    ],
+    "amoaAnalysis": "Découpage du besoin en modules indépendants (RH, approvisionnement, suivi commercial, interventions) afin de prioriser un socle fonctionnel avant les extensions avancées.",
+    "proposedArchitecture": "Architecture modulaire Flutter (Dart) connectée à des services cloud Firebase, pensée pour la réutilisation des composants et la séparation des responsabilités.",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Architecture modulaire",
+      "Prototypage 3D/AR"
+    ],
+    "features": [
+      "Structuration de modules RH et approvisionnement",
+      "Suivi commercial / CRM en cours de conception",
+      "Interfaces responsives mobile, tablette et desktop",
+      "Pistes de visualisation 3D/AR (prototype exploratoire)"
+    ],
+    "difficulties": "Arbitrer le périmètre réaliste d'une première version exploitable face à la richesse fonctionnelle envisagée (ERP, CRM, RH et 3D/AR).",
+    "progressStatus": "En développement — projet non encore déployé en production commerciale. Aucun indicateur de ROI, de clients ou de performance n'est publié à ce stade.",
+    "lessons": "Formaliser les règles métier et prioriser un noyau minimum évite la dispersion technique lors de la construction d'une suite multi-modules.",
+    "perspectives": "Finaliser la validation fonctionnelle du noyau prioritaire, structurer un plan de recette utilisateur et préparer une phase pilote documentée."
+  },
+  {
+    "id": "bat-track",
+    "title": "BatTrack",
+    "sector": "BTP & suivi de chantier",
+    "statusType": "in_development",
+    "statusLabel": "En développement",
+    "context": "Projet d'application Flutter orientée terrain pour centraliser la gestion des chantiers, des interventions techniques et des comptes rendus documentaires.",
+    "initialProblem": "En contexte de chantier, la connectivité est intermittente et les équipes perdent du temps entre saisie terrain, photos, signatures et mise en forme de documents.",
+    "objectives": [
+      "Permettre la consultation et la saisie en mode hors-ligne.",
+      "Centraliser les fiches d'intervention, pièces jointes et exports PDF.",
+      "Explorer des usages complémentaires (capteurs IoT et visualisation 3D/VR) sous forme de démonstrateurs."
+    ],
+    "amoaAnalysis": "Priorisation de la continuité d'usage terrain (offline-first) et de la fiabilité documentaire avant toute brique immersive ou connectée.",
+    "proposedArchitecture": "Application Flutter Material 3 avec persistance locale Hive pour le hors-ligne, synchronisation cloud Firebase et couche de génération documentaire PDF.",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Hive",
+      "Firebase",
+      "Génération PDF",
+      "3D / glTF"
+    ],
+    "features": [
+      "Modélisation des chantiers, clients et interventions",
+      "Stockage local hors-ligne (architecture offline-first)",
+      "Génération de comptes rendus et documents PDF",
+      "Démonstrateur de capteurs IoT et vues 3D/VR (données simulées)"
+    ],
+    "difficulties": "Concilier les contraintes du hors-ligne (synchronisation, gestion des conflits) avec l'intégration de prototypes immersifs 3D/VR sur mobile.",
+    "progressStatus": "En développement — les flux IoT et WebSocket intégrés sont simulés à des fins de démonstration technique. Aucun volume client ou commercial n'est revendiqué.",
+    "lessons": "L'architecture hors-ligne doit être pensée dès la modélisation des données plutôt qu'ajoutée après coup.",
+    "perspectives": "Valider un parcours terrain réduit sur terminal réel, remplacer progressivement les flux simulés si un cas client concret est confirmé et renforcer les tests automatisés."
+  },
+  {
+    "id": "workshop-ultron",
+    "title": "Réseau Éducatif Résilient — Workshop Ultron",
+    "sector": "Éducation & expérimentation technique",
+    "statusType": "prototype",
+    "statusLabel": "Prototype / démonstrateur",
+    "context": "Projet d'atelier explorant la continuité d'accès à des ressources éducatives dans des contextes réseau contraints.",
+    "initialProblem": "Comment distribuer et consulter des contenus pédagogiques lorsque la connectivité Internet est instable ou absente ?",
+    "objectives": [
+      "Tester une approche technique résiliente et locale.",
+      "Prototyper un parcours simple de partage et d'accès aux ressources.",
+      "Documenter les enseignements d'architecture."
+    ],
+    "amoaAnalysis": "Recentrage sur les scénarios essentiels de résilience et de simplicité d'usage plutôt que sur des fonctionnalités secondaires.",
+    "proposedArchitecture": "Prototype modulaire combinant composants logiciels locaux et réflexion sur les échanges en réseau contraint.",
+    "technologies": [
+      "Prototypage logiciel",
+      "Architecture distribuée",
+      "Documentation technique"
+    ],
+    "features": [
+      "Démonstrateur conceptuel de diffusion locale",
+      "Parcours pédagogique simplifié",
+      "Support de présentation et retours d'atelier"
+    ],
+    "difficulties": "Équilibrer robustesse technique, contraintes matérielles et rapidité de mise en œuvre dans un temps d'atelier court.",
+    "progressStatus": "Prototype et démonstrateur — réalisé dans un cadre d'expérimentation/atelier, non commercialisé.",
+    "lessons": "Les contraintes terrain (réseau absent, matériel limité) obligent à concevoir des architectures sobres et compréhensibles.",
+    "perspectives": "Conserver ce retour d'expérience comme référence de conception pour les applications métier en zones à connectivité dégradée."
+  },
+  {
+    "id": "portfolio-godzyken",
+    "title": "Portfolio Godzyken (cette plateforme)",
+    "sector": "Conseil numérique & ingénierie logicielle",
+    "statusType": "prototype",
+    "statusLabel": "Prototype / démonstrateur",
+    "context": "Refonte stratégique de la vitrine professionnelle Godzyken en plateforme de conseil AMOA, d'architecture et de présentation de services.",
+    "initialProblem": "Un portfolio centré uniquement sur le code et des effets visuels ne permet pas à un dirigeant de comprendre l'accompagnement de bout en bout.",
+    "objectives": [
+      "Présenter clairement les 6 expertises, les 7 offres « sur devis » et la méthodologie en 7 phases.",
+      "Offrir deux parcours de conversion clairs (/contact et /diagnostic).",
+      "Appliquer à soi-même les principes de probité, d'architecture modulaire et de maintenabilité."
+    ],
+    "amoaAnalysis": "Audit complet de l'existant, suppression des métriques non vérifiées, clarification de la navigation en 7 entrées et découpage en missions incrémentales validées.",
+    "proposedArchitecture": "Application Flutter Web multi-modules (Feature-First) avec Riverpod 3, GoRouter, données JSON typées, back-office Supabase /admin et pré-rendu SEO statique.",
+    "technologies": [
+      "Flutter Web",
+      "Dart",
+      "Riverpod 3",
+      "GoRouter",
+      "Supabase",
+      "Cloudflare Turnstile"
+    ],
+    "features": [
+      "Navigation responsive 7 pages (barre desktop / drawer mobile)",
+      "Chaîne de valeur interactive en 9 étapes",
+      "Catalogue des 7 offres « Sur devis » avec garde-fous AMOA/IA",
+      "Page Méthodologie en 7 phases & implication client",
+      "Back-office /admin protégé et tests unitaires automatisés"
+    ],
+    "difficulties": "Concilier l'héritage d'un dépôt riche existant avec une refonte éditoriale sobre et sans rupture brutale.",
+    "progressStatus": "Démonstrateur actif en cours de refonte incrémentale (branche feature/refonte-positionnement).",
+    "lessons": "Séparer strictement les données éditoriales publiques du code d'affichage accélère la gouvernance et limite les régressions.",
+    "perspectives": "Finaliser la page À propos, la refonte Contact/RGPD, le durcissement SEO/CSP et l'optimisation des assets images en AVIF."
+  },
+  {
+    "id": "etude-cas-btp-proximite",
+    "title": "Étude de cas — Service BTP de proximité",
+    "sector": "Artisanat & bâtiment (cas anonymisé)",
+    "statusType": "case_study_anonymized",
+    "statusLabel": "Étude de cas anonymisée",
+    "context": "Accompagnement de bout en bout d'une entreprise artisanale du bâtiment souhaitant structurer sa visibilité numérique et la qualification de ses demandes entrantes.",
+    "initialProblem": "Absence de socle numérique unifié, prise de contact manuelle peu structurée et besoin d'une solution administrable et sécurisée sans dépendance opaque.",
+    "objectives": [
+      "Traduire les besoins métier d'une activité artisanale en parcours web clairs.",
+      "Sécuriser les formulaires et automatiser les déploiements.",
+      "Documenter l'architecture et préparer l'autonomie d'exploitation du client."
+    ],
+    "amoaAnalysis": "Analyse de l'activité, des demandes clients prioritaires (urgence, devis, contact), des contraintes de propriété des comptes cloud et des coûts récurrents.",
+    "proposedArchitecture": "Application Flutter Web sous architecture modulaire avec Riverpod 3, backend Supabase (formulaires, suivi technique), protection anti-bot Cloudflare Turnstile et pipeline CI/CD GitHub Actions.",
+    "technologies": [
+      "Flutter Web",
+      "Dart",
+      "Riverpod 3",
+      "Supabase",
+      "Cloudflare Turnstile",
+      "GitHub Actions"
+    ],
+    "features": [
+      "Parcours de demande d'intervention responsive",
+      "Formulaires validés et protégés anti-bot",
+      "Génération de documents PDF",
+      "Pipeline de déploiement automatisé et documentation de transfert"
+    ],
+    "difficulties": "Anticiper dès l'origine la séparation entre comptes techniques du client, facturation des services cloud et continuité de maintenance.",
+    "progressStatus": "Étude de cas anonymisée à des fins de confidentialité. Aucun nom client, domaine, ni indicateur commercial ou financier n'est publié.",
+    "lessons": "Formaliser dès le lancement la propriété des comptes cloud, des noms de domaine et des responsabilités de validation sécurise durablement la relation client-prestataire.",
+    "perspectives": "Modèle d'accompagnement réutilisable pour toute PME artisanale souhaitant une base saine et transférable."
+  }
+]

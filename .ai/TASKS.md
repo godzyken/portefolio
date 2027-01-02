@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 5 (Réalisations & études de cas).
+- [ ] Refonte stratégique Godzyken — Mission 6 (Page À propos `/a-propos`).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Validation de la Mission 4 avant commit et démarrage de la Mission 5.
+- [ ] Validation du plan de la Mission 6 (Page À propos `/a-propos`).
 
 ## Terminées
+
+- [x] Mission 5 — Page `/realisations` (séparation par statut, fiches 13 rubriques, anonymisation EMAP-82, purge des KPI simulés dans `projects.json` et `experiences.json`).
 
 - [x] Mission 4 — Page `/methodologie` (7 phases, 8 responsabilités client, encadré AMOA).
 

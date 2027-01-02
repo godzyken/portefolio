@@ -2,7 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:portefolio/features/generator/data/extention_models.dart';
 
-/// Factory corrigé pour EMAP Services et tous les projets
+/// Factory de graphiques à partir des résultats projets
 class ChartDataFactory {
   /// Crée tous les charts à partir de resultsMap
   static List<ChartData> createChartsFromResults(
