@@ -13,8 +13,8 @@
 | **M3** | Expertises & 7 Offres (« Sur devis ») | ✅ Terminée | Validée & committée | Commit `d67b16c` — `/expertises` + `/offres` (7 offres Sur devis) |
 | **M4** | Méthodologie & collaboration client | ✅ Terminée | Validée & committée | Commit `0c3764a` — `/methodologie` (7 phases, implication client) |
 | **M5** | Réalisations & études de cas | ✅ Terminée | Validée & committée | Commit `74ade1f` — `/realisations` + fiches 13 rubriques, EMAP-82 anonymisé, KPI simulés purgés, `Egote Live` & `Compta4me` exclus |
-| **M6** | À propos (`/a-propos`) | ✅ Terminée | Validée & committée | `assets/data/about.json`, `/a-propos` (7 étapes + 7 compétences transversales), retrait `97%` et nettoyage `ContactScreen` |
-| **M7** | Contact, Diagnostic & RGPD | 🔄 Planification | En attente de validation | Formulaire B2B + Turnstile + `/legal` |
+| **M6** | À propos (`/a-propos`) | ✅ Terminée | Validée & committée | Commit `746c474` — `assets/data/about.json`, `/a-propos` (7 étapes + 7 compétences), retrait `97%` |
+| **M7** | Contact, Diagnostic & RGPD | ✅ Terminée | Validée & committée | Formulaire B2B + `?type=...` + Turnstile + RGPD + retrait `33600000000` + `/legal` sans double AppBar |
 | **M8** | QA, SEO, Performance & Déploiement | ⬜ À faire | Oui | Build Web + tests + SEO |
 
 ## Points de vigilance / Actions hors périmètre automatique

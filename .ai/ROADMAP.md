@@ -11,7 +11,7 @@ Voir le détail complet dans `docs/refonte/ROADMAP_REFONTE.md`.
 - [x] Mission 4 : Page Méthodologie & collaboration client.
 - [x] Mission 5 : Page Réalisations (anonymisation EMAP-82, retrait KPI simulés, exclusion Egote Live & Compta4me).
 - [x] Mission 6 : Page À propos (`/a-propos`).
-- [ ] Mission 7 : Contact B2B, Diagnostic & RGPD (simplification des tunnels).
+- [x] Mission 7 : Contact B2B, Diagnostic & RGPD (simplification des tunnels).
 - [ ] Mission 8 : Tests, SEO, optimisation AVIF et déploiement.
 
 ## 🟠 Important

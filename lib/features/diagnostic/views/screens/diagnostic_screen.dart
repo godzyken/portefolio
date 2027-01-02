@@ -381,9 +381,10 @@ class _ThankYouCard extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: () => context.go('/start-project'),
-              icon: const Icon(Icons.rocket_launch, color: Colors.amberAccent),
-              label: const Text('Cadrer mon projet dès maintenant',
+              onPressed: () => context.go('/offres'),
+              icon:
+                  const Icon(Icons.layers_outlined, color: Colors.amberAccent),
+              label: const Text('Explorer les 7 offres « Sur devis »',
                   style: TextStyle(color: Colors.white)),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),

@@ -12,7 +12,9 @@ import '../../providers/contact_form_provider.dart';
 import '../widgets/contact_extention_widgets.dart';
 
 class ContactScreen extends ConsumerStatefulWidget {
-  const ContactScreen({super.key});
+  const ContactScreen({super.key, this.initialProjectType});
+
+  final String? initialProjectType;
 
   @override
   ConsumerState<ContactScreen> createState() => _ContactScreenState();
@@ -136,13 +138,9 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
           ),
         );
 
-        // ⚡ Reset formulaire après succès
-        ref.read(contactFormProvider.notifier).reset();
-        _formKey.currentState?.reset();
-
         _scrollCtrl.animateTo(
           0,
-          duration: const Duration(milliseconds: 800),
+          duration: const Duration(milliseconds: 600),
           curve: Curves.easeOutCubic,
         );
       } else if (next.status == SubmitStatus.error) {
@@ -176,9 +174,9 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
     final isWide = info.size.width > 1024;
 
     return SeoWrapper(
-      title: 'Contact | Emryck Doré',
+      title: 'Contact B2B | Godzyken — Parlons de votre projet numérique',
       description:
-          'Vous avez un projet Flutter, IoT ou digital ? Contactez-moi pour en discuter.',
+          'Présentez votre besoin métier, application à concevoir, modernisation ou projet IA pour obtenir un échange structuré.',
       url: 'https://godzyken.github.io/portefolio/contact',
       child: FadeTransition(
         opacity: _fadeAnimation,
@@ -200,7 +198,6 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
               physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
-                  // 🚀 FORMULAIRE & CALENDRIER EN PRIORITÉ (aux côtés de l'avatar sur grand écran)
                   Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: info.isMobile ? 16 : 32,
@@ -219,28 +216,32 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
                                 size: 32,
                               ),
                             ),
-                            const SizedBox(width: 16),
-                            ResponsiveText.bodyMedium(
-                              'Parlons de votre projet',
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 1,
+                            const SizedBox(width: 14),
+                            Flexible(
+                              child: ResponsiveText.headlineMedium(
+                                'Parlons de votre projet numérique.',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                                textAlign: TextAlign.center,
                               ),
-                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        ResponsiveText.bodyMedium(
-                          'Formulaire et prise de rendez-vous en ligne — Réponse sous 24h',
-                          style: TextStyle(
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.7),
-                            fontSize: 14,
+                        const SizedBox(height: 10),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 780),
+                          child: ResponsiveText.bodyMedium(
+                            'Vous avez une problématique métier, une application à concevoir, un système à moderniser ou un projet intégrant l’intelligence artificielle ? Présentez votre besoin. Nous identifierons ensemble la meilleure approche.',
+                            style: TextStyle(
+                              height: 1.55,
+                              color: theme.colorScheme.onSurface
+                                  .withValues(alpha: 0.78),
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 28),
                         if (isWide)
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,6 +269,8 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
                                         formState: formState,
                                         info: info,
                                         formKey: _formKey,
+                                        initialProjectType:
+                                            widget.initialProjectType,
                                       ),
                                       const SizedBox(height: 24),
                                       ContactConversionOption(
@@ -310,6 +313,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen>
                                 formState: formState,
                                 info: info,
                                 formKey: _formKey,
+                                initialProjectType: widget.initialProjectType,
                               ),
                               const SizedBox(height: 24),
                               ContactConversionOption(info: info, theme: theme),

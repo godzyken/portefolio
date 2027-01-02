@@ -12,7 +12,6 @@ import '../../features/admin/views/screens/admin_login_screen.dart';
 import '../../features/admin/views/screens/admin_reset_password_screen.dart';
 import '../../features/avatar/views/screens/avatar_screen.dart';
 import '../../features/contact/views/screens/contact_screen.dart';
-import '../../features/conversion/views/screens/qualification_wizard_screen.dart';
 import '../../features/diagnostic/views/screens/diagnostic_screen.dart';
 import '../../features/experience/views/screens/experiences_screen.dart';
 import '../../features/expertises/views/screens/expertises_screen.dart';
@@ -23,7 +22,6 @@ import '../../features/methodology/views/screens/methodology_screen.dart';
 import '../../features/offers/views/screens/offer_detail_screen.dart';
 import '../../features/offers/views/screens/offers_catalog_screen.dart';
 import '../../features/parametres/themes/views/screens/theme_settings_page.dart';
-import '../../features/project_wizard/views/screens/project_wizard_screen.dart';
 import '../../features/realisations/views/screens/case_study_detail_screen.dart';
 import '../../features/realisations/views/screens/realisations_screen.dart';
 import '../notifier/notifiers.dart';
@@ -96,12 +94,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         GoRoute(
           path: '/project-wizard',
           name: 'project_wizard',
-          builder: (_, __) => const ProjectWizardScreen(),
+          redirect: (_, __) => '/contact',
         ),
         GoRoute(
           path: '/start-project',
           name: 'start_project',
-          builder: (_, __) => const QualificationWizardScreen(),
+          redirect: (_, __) => '/diagnostic',
         ),
         GoRoute(
           path: '/landing/flutter',
@@ -201,7 +199,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/contact',
               name: 'contact',
-              builder: (_, __) => const ContactScreen(),
+              builder: (_, state) => ContactScreen(
+                initialProjectType: state.uri.queryParameters['type'],
+              ),
             ),
             GoRoute(
               path: '/diagnostic',

@@ -1,402 +1,538 @@
+import 'package:cloudflare_turnstile/cloudflare_turnstile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:portefolio/core/ui/widgets/responsive_text.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/affichage/screen_size_detector.dart';
 import '../../../../core/provider/tracking_provider.dart';
 import '../../../../core/service/tracking_service.dart';
+import '../../../../core/service/turnstile_service.dart';
+import '../../../../core/ui/widgets/responsive_text.dart';
 import '../../model/state/contact_form_state.dart';
 import '../../providers/contact_form_provider.dart';
+import '../../services/contact_form_service.dart';
 
-class ContactForm extends ConsumerWidget {
+class ContactForm extends ConsumerStatefulWidget {
   final GlobalKey<FormState> formKey;
   final ContactFormState formState;
   final ResponsiveInfo info;
+  final String? initialProjectType;
 
   const ContactForm({
     super.key,
     required this.formKey,
     required this.formState,
     required this.info,
+    this.initialProjectType,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+  ConsumerState<ContactForm> createState() => _ContactFormState();
+}
 
-    return _buildContactForm(formState, info, theme, ref);
+class _ContactFormState extends ConsumerState<ContactForm> {
+  TurnstileController? _turnstileController;
+  String? _captchaToken;
+  String? _validationError;
+
+  @override
+  void initState() {
+    super.initState();
+    if (TurnstileService.isConfigured) {
+      _turnstileController = TurnstileController();
+    }
+    if (widget.initialProjectType != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref
+            .read(contactFormProvider.notifier)
+            .applyInitialProjectType(widget.initialProjectType);
+      });
+    }
   }
 
-  /// 📝 Formulaire de contact ultra-moderne
-  Widget _buildContactForm(
-    ContactFormState formState,
-    ResponsiveInfo info,
-    ThemeData theme,
-    WidgetRef ref,
-  ) {
-    final horizontalPadding = info.isDesktop
-        ? info.size.width * 0.25
-        : info.isMobile
-            ? 24.0
-            : 64.0;
-
-    final notifier = ref.read(contactFormProvider.notifier);
-
-    return ResponsiveBox(
-      padding: EdgeInsets.symmetric(
-        horizontal: horizontalPadding,
-        vertical: 32,
-      ),
-      child: ResponsiveBox(
-        paddingSize: ResponsiveSpacing.m,
-        padding: EdgeInsets.all(info.isMobile ? 24 : 40),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(32),
-          border: Border.all(
-            color: theme.colorScheme.primary.withValues(alpha: 0.1),
-            width: 2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: theme.colorScheme.primary.withValues(alpha: 0.1),
-              blurRadius: 30,
-              spreadRadius: 10,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        child: Form(
-          key: formKey,
-          child: AutofillGroup(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildFieldWithAnimation(
-                  delay: 100,
-                  child: _NameField(
-                      initial: formState.name, onChanged: notifier.updateName),
-                ),
-                const ResponsiveBox(
-                    paddingSize: ResponsiveSpacing.m, height: 20),
-                _buildFieldWithAnimation(
-                  delay: 200,
-                  child: _EmailField(
-                      initial: formState.email,
-                      onChanged: notifier.updateEmail),
-                ),
-                const ResponsiveBox(
-                    paddingSize: ResponsiveSpacing.l, height: 20),
-                _buildFieldWithAnimation(
-                  delay: 300,
-                  child: _MessageField(
-                      initial: formState.message,
-                      onChanged: notifier.updateMessage),
-                ),
-                const ResponsiveBox(
-                    paddingSize: ResponsiveSpacing.xl, height: 32),
-                _buildFieldWithAnimation(
-                  delay: 400,
-                  child: _SubmitRow(
-                    isSubmitting: formState.status == SubmitStatus.loading,
-                    onEmail: () async {
-                      if (formKey.currentState!.validate()) {
-                        ref.read(trackingServiceProvider).trackInteraction(
-                              projectId: 'portfolio',
-                              projectName: 'Portfolio',
-                              action: TrackingAction.email,
-                            );
-                        await notifier.submit(Channel.email);
-                      }
-                    },
-                    onWhatsApp: () async {
-                      if (formKey.currentState!.validate()) {
-                        ref.read(trackingServiceProvider).trackInteraction(
-                              projectId: 'portfolio',
-                              projectName: 'Portfolio',
-                              action: TrackingAction.whatsapp,
-                            );
-                        await notifier.submit(Channel.whatsapp);
-                      }
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+  @override
+  void didUpdateWidget(covariant ContactForm oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialProjectType != oldWidget.initialProjectType &&
+        widget.initialProjectType != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref
+            .read(contactFormProvider.notifier)
+            .applyInitialProjectType(widget.initialProjectType);
+      });
+    }
   }
 
-  /// Helper pour animer les champs
-  Widget _buildFieldWithAnimation({
-    required int delay,
-    required Widget child,
+  @override
+  void dispose() {
+    _turnstileController?.dispose();
+    super.dispose();
+  }
+
+  InputDecoration _fieldDecoration(
+    ThemeData theme, {
+    required String label,
+    String? hint,
+    required IconData icon,
+    bool alignLabelWithHint = false,
   }) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 600 + delay),
-      curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Transform.translate(
-          offset: Offset(0, 30 * (1 - value)),
-          child: Opacity(
-            opacity: value,
-            child: child,
-          ),
-        );
-      },
-      child: child,
-    );
-  }
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// CHAMPS DU FORMULAIRE (styles premium)
-// ══════════════════════════════════════════════════════════════════════════════
-
-class _NameField extends ConsumerWidget {
-  final String initial;
-  final ValueChanged<String> onChanged;
-
-  const _NameField({required this.initial, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return TextFormField(
-      initialValue: initial,
-      decoration: InputDecoration(
-        labelText: 'Nom complet',
-        hintText: 'Jean Dupont',
-        prefixIcon:
-            Icon(Icons.person_outline, color: theme.colorScheme.primary),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      alignLabelWithHint: alignLabelWithHint,
+      prefixIcon: Icon(icon, color: theme.colorScheme.primary),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(
+          color: theme.colorScheme.primary.withValues(alpha: 0.25),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
-        ),
-        filled: true,
-        fillColor: theme.colorScheme.surface,
       ),
-      textInputAction: TextInputAction.next,
-      autofillHints: const [AutofillHints.name],
-      onChanged: onChanged,
-      validator: (val) => val == null || val.isEmpty ? 'Requis' : null,
-    );
-  }
-}
-
-class _EmailField extends ConsumerWidget {
-  final String initial;
-  final ValueChanged<String> onChanged;
-  const _EmailField({required this.initial, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return TextFormField(
-      initialValue: initial,
-      decoration: InputDecoration(
-        labelText: 'Email professionnel',
-        hintText: 'contact@entreprise.com',
-        prefixIcon:
-            Icon(Icons.alternate_email, color: theme.colorScheme.primary),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(
+          color: theme.colorScheme.primary.withValues(alpha: 0.25),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
-        ),
-        filled: true,
-        fillColor: theme.colorScheme.surface,
       ),
-      keyboardType: TextInputType.emailAddress,
-      textInputAction: TextInputAction.next,
-      autofillHints: const [AutofillHints.email],
-      onChanged: onChanged,
-      validator: (val) {
-        if (val == null || val.isEmpty) return 'Requis';
-        if (!RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$').hasMatch(val)) {
-          return 'Email invalide';
-        }
-        return null;
-      },
-    );
-  }
-}
-
-class _MessageField extends ConsumerWidget {
-  final String initial;
-  final ValueChanged<String> onChanged;
-  const _MessageField({required this.initial, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return TextFormField(
-      initialValue: initial,
-      decoration: InputDecoration(
-        labelText: 'Votre message',
-        hintText: 'Décrivez votre projet en quelques lignes...',
-        prefixIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 120),
-          child:
-              Icon(Icons.chat_bubble_outline, color: theme.colorScheme.primary),
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-              color: theme.colorScheme.primary.withValues(alpha: 0.2)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
-        ),
-        filled: true,
-        fillColor: theme.colorScheme.surface,
-        alignLabelWithHint: true,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
       ),
-      maxLines: 6,
-      textInputAction: TextInputAction.newline,
-      onChanged: onChanged,
-      validator: (val) => val == null || val.isEmpty ? 'Requis' : null,
+      filled: true,
+      fillColor: theme.colorScheme.surface,
     );
   }
-}
 
-class _SubmitRow extends StatelessWidget {
-  final bool isSubmitting;
-  final VoidCallback onEmail;
-  final VoidCallback onWhatsApp;
-
-  const _SubmitRow({
-    required this.isSubmitting,
-    required this.onEmail,
-    required this.onWhatsApp,
-  });
+  bool _validateBeforeSubmit() {
+    if (!widget.formKey.currentState!.validate()) {
+      return false;
+    }
+    if (!widget.formState.rgpdAccepted) {
+      setState(() {
+        _validationError =
+            'Veuillez accepter le traitement de vos données (RGPD) avant l’envoi.';
+      });
+      return false;
+    }
+    if (TurnstileService.isConfigured &&
+        (_captchaToken == null || _captchaToken!.isEmpty)) {
+      setState(() {
+        _validationError =
+            'Veuillez valider la vérification anti-spam avant d’envoyer.';
+      });
+      return false;
+    }
+    setState(() => _validationError = null);
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final notifier = ref.read(contactFormProvider.notifier);
+    final formState = widget.formState;
+    final whatsappService = ref.watch(whatsappServiceProvider);
+    final captchaRequired = TurnstileService.isConfigured;
 
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 400),
-      child: isSubmitting
-          ? ResponsiveBox(
-              key: const ValueKey('loading'),
-              padding: const EdgeInsets.all(32),
-              child: Column(
-                children: [
-                  CircularProgressIndicator(color: theme.colorScheme.primary),
-                  const ResponsiveBox(paddingSize: ResponsiveSpacing.m),
-                  ResponsiveText.bodySmall(
-                    'Envoi en cours...',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : Column(
-              key: const ValueKey('actions'),
+    if (formState.status == SubmitStatus.success) {
+      return Container(
+        padding: EdgeInsets.all(widget.info.isMobile ? 20 : 28),
+        decoration: BoxDecoration(
+          color: Colors.green.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.green.withValues(alpha: 0.45)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
               children: [
-                // Bouton Email (principal)
-                ResponsiveBox(
-                  width: double.infinity,
-                  height: 60,
-                  child: ResponsiveButton.icon(
-                    onPressed: onEmail,
-                    icon: const Icon(Icons.send_rounded, size: 24),
-                    label: 'Envoyer par Email',
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: theme.colorScheme.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 8,
-                      shadowColor:
-                          theme.colorScheme.primary.withValues(alpha: 0.5),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                  ),
-                ),
-
-                const ResponsiveBox(paddingSize: ResponsiveSpacing.m),
-
-                // Séparateur
-                Row(
-                  children: [
-                    Expanded(
-                        child: Divider(
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.2))),
-                    ResponsiveBox(
-                      paddingSize: ResponsiveSpacing.m,
-                      child: ResponsiveText.bodyMedium(
-                        'ou contactez-moi via',
-                        style: TextStyle(
-                          color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.5),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                        child: Divider(
-                            color: theme.colorScheme.onSurface
-                                .withValues(alpha: 0.2))),
-                  ],
-                ),
-
-                const ResponsiveBox(paddingSize: ResponsiveSpacing.m),
-
-                // Bouton WhatsApp
-                ResponsiveBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: OutlinedButton.icon(
-                    onPressed: onWhatsApp,
-                    icon: const Icon(Icons.phone, size: 22),
-                    label: const ResponsiveText.bodyMedium(
-                      'WhatsApp',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                    ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.green,
-                      side: const BorderSide(color: Colors.green, width: 2),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
+                Icon(Icons.check_circle, color: Colors.green, size: 28),
+                SizedBox(width: 12),
+                Expanded(
+                  child: ResponsiveText.titleLarge(
+                    'Votre demande a bien été transmise',
+                    style: TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ),
               ],
             ),
+            const SizedBox(height: 10),
+            ResponsiveText.bodyMedium(
+              'Merci pour ces précisions. J’analyse votre besoin et vous recontacte rapidement pour convenir d’un premier échange.',
+              style: TextStyle(
+                height: 1.5,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
+              ),
+            ),
+            const SizedBox(height: 18),
+            OutlinedButton.icon(
+              onPressed: () {
+                notifier.reset();
+                _turnstileController?.refreshToken();
+                setState(() {
+                  _captchaToken = null;
+                  _validationError = null;
+                });
+              },
+              icon: const Icon(Icons.refresh),
+              label: const Text('Envoyer une autre demande'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      padding: EdgeInsets.all(widget.info.isMobile ? 16 : 24),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: theme.colorScheme.primary.withValues(alpha: 0.15),
+        ),
+      ),
+      child: Form(
+        key: widget.formKey,
+        child: AutofillGroup(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Nom (requis)
+              TextFormField(
+                initialValue: formState.name,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Nom *',
+                  hint: 'Ex. Camille Martin',
+                  icon: Icons.person_outline,
+                ),
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.name],
+                onChanged: notifier.updateName,
+                validator: (val) =>
+                    val == null || val.trim().isEmpty ? 'Nom requis' : null,
+              ),
+              const SizedBox(height: 16),
+
+              // Entreprise (facultatif)
+              TextFormField(
+                initialValue: formState.company,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Entreprise / organisation (facultatif)',
+                  hint: 'Ex. PME, artisan, association, startup',
+                  icon: Icons.business_outlined,
+                ),
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.organizationName],
+                onChanged: notifier.updateCompany,
+              ),
+              const SizedBox(height: 16),
+
+              // Email (requis)
+              TextFormField(
+                initialValue: formState.email,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Adresse e-mail *',
+                  hint: 'nom@entreprise.fr',
+                  icon: Icons.alternate_email,
+                ),
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.email],
+                onChanged: notifier.updateEmail,
+                validator: (val) {
+                  final trimmed = val?.trim() ?? '';
+                  if (trimmed.isEmpty) return 'Adresse e-mail requise';
+                  if (!RegExp(r'^[\w.-]+@[\w.-]+\.\w{2,}$').hasMatch(trimmed)) {
+                    return 'Format d’e-mail invalide';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+
+              // Type de projet
+              DropdownButtonFormField<String>(
+                initialValue: formState.projectType,
+                isExpanded: true,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Type de projet',
+                  icon: Icons.category_outlined,
+                ),
+                items: [
+                  for (final item in ContactFormOptions.projectTypes)
+                    DropdownMenuItem(value: item, child: Text(item)),
+                ],
+                onChanged: (val) {
+                  if (val != null) notifier.updateProjectType(val);
+                },
+              ),
+              const SizedBox(height: 16),
+
+              // Description du besoin (requis)
+              TextFormField(
+                initialValue: formState.message,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Description du besoin *',
+                  hint:
+                      'Contexte métier, problème à résoudre, utilisateurs concernés ou outils existants...',
+                  icon: Icons.chat_bubble_outline,
+                  alignLabelWithHint: true,
+                ),
+                maxLines: 5,
+                textInputAction: TextInputAction.newline,
+                onChanged: notifier.updateMessage,
+                validator: (val) => val == null || val.trim().isEmpty
+                    ? 'Description du besoin requise'
+                    : null,
+              ),
+              const SizedBox(height: 16),
+
+              // Niveau d'avancement
+              DropdownButtonFormField<String>(
+                initialValue: formState.progressLevel,
+                isExpanded: true,
+                decoration: _fieldDecoration(
+                  theme,
+                  label: 'Niveau d’avancement',
+                  icon: Icons.flag_outlined,
+                ),
+                items: [
+                  for (final item in ContactFormOptions.progressLevels)
+                    DropdownMenuItem(value: item, child: Text(item)),
+                ],
+                onChanged: (val) {
+                  if (val != null) notifier.updateProgressLevel(val);
+                },
+              ),
+              const SizedBox(height: 16),
+
+              // Budget indicatif & Délai envisagé (facultatifs)
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final stack = constraints.maxWidth < 520;
+                  final budgetField = DropdownButtonFormField<String>(
+                    initialValue: formState.budget,
+                    isExpanded: true,
+                    decoration: _fieldDecoration(
+                      theme,
+                      label: 'Budget indicatif (facultatif)',
+                      icon: Icons.tune_outlined,
+                    ),
+                    items: [
+                      for (final item in ContactFormOptions.budgetRanges)
+                        DropdownMenuItem(value: item, child: Text(item)),
+                    ],
+                    onChanged: (val) {
+                      if (val != null) notifier.updateBudget(val);
+                    },
+                  );
+                  final timelineField = DropdownButtonFormField<String>(
+                    initialValue: formState.timeline,
+                    isExpanded: true,
+                    decoration: _fieldDecoration(
+                      theme,
+                      label: 'Délai envisagé (facultatif)',
+                      icon: Icons.schedule_outlined,
+                    ),
+                    items: [
+                      for (final item in ContactFormOptions.timelines)
+                        DropdownMenuItem(value: item, child: Text(item)),
+                    ],
+                    onChanged: (val) {
+                      if (val != null) notifier.updateTimeline(val);
+                    },
+                  );
+
+                  if (stack) {
+                    return Column(
+                      children: [
+                        budgetField,
+                        const SizedBox(height: 16),
+                        timelineField,
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: budgetField),
+                      const SizedBox(width: 14),
+                      Expanded(child: timelineField),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+
+              // Consentement RGPD obligatoire
+              Material(
+                color: theme.colorScheme.surfaceContainerHighest
+                    .withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: formState.rgpdAccepted
+                          ? theme.colorScheme.primary.withValues(alpha: 0.45)
+                          : theme.colorScheme.outline.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CheckboxListTile(
+                        value: formState.rgpdAccepted,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        onChanged: (val) {
+                          notifier.updateRgpdAccepted(val ?? false);
+                          if (val == true && _validationError != null) {
+                            setState(() => _validationError = null);
+                          }
+                        },
+                        title: Text(
+                          'J’accepte que mes informations soient utilisées uniquement pour traiter ma demande de contact (RGPD). *',
+                          style:
+                              theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () => context.go('/legal'),
+                          icon:
+                              const Icon(Icons.privacy_tip_outlined, size: 16),
+                          label: const Text('Consulter la politique RGPD'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              if (captchaRequired) ...[
+                const SizedBox(height: 16),
+                Center(
+                  child: CloudflareTurnstile(
+                    siteKey: TurnstileService.siteKey!,
+                    baseUrl: Uri.base.origin,
+                    controller: _turnstileController,
+                    options: TurnstileOptions(
+                      theme: TurnstileTheme.auto,
+                      size: TurnstileSize.normal,
+                      retryAutomatically: true,
+                    ),
+                    onTokenReceived: (token) {
+                      setState(() {
+                        _captchaToken = token;
+                        _validationError = null;
+                      });
+                    },
+                    onTokenExpired: () {
+                      setState(() => _captchaToken = null);
+                    },
+                    onError: (err) {
+                      setState(() {
+                        _captchaToken = null;
+                        _validationError =
+                            'Vérification anti-spam indisponible : $err';
+                      });
+                    },
+                  ),
+                ),
+              ],
+
+              if (_validationError != null) ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                    border:
+                        Border.all(color: Colors.red.withValues(alpha: 0.4)),
+                  ),
+                  child: Text(
+                    _validationError!,
+                    style: const TextStyle(
+                      color: Colors.red,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 22),
+
+              if (formState.status == SubmitStatus.loading)
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        CircularProgressIndicator(
+                          color: theme.colorScheme.primary,
+                        ),
+                        const SizedBox(height: 10),
+                        const Text('Envoi de votre demande en cours...'),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      height: 52,
+                      child: FilledButton.icon(
+                        onPressed: () async {
+                          if (!_validateBeforeSubmit()) return;
+                          ref.read(trackingServiceProvider).trackInteraction(
+                                projectId: 'portfolio',
+                                projectName: 'Portfolio',
+                                action: TrackingAction.email,
+                              );
+                          await notifier.submit(Channel.email);
+                        },
+                        icon: const Icon(Icons.send_rounded),
+                        label: const Text('Envoyer ma demande'),
+                      ),
+                    ),
+                    if (whatsappService != null) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 48,
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            if (!_validateBeforeSubmit()) return;
+                            ref.read(trackingServiceProvider).trackInteraction(
+                                  projectId: 'portfolio',
+                                  projectName: 'Portfolio',
+                                  action: TrackingAction.whatsapp,
+                                );
+                            await notifier.submit(Channel.whatsapp);
+                          },
+                          icon: const Icon(Icons.phone_outlined),
+                          label: const Text('Échanger via WhatsApp'),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -2,14 +2,16 @@
 
 ## En cours
 
-- [ ] Refonte stratégique Godzyken — Mission 7 (Contact B2B, Diagnostic & RGPD).
+- [ ] Refonte stratégique Godzyken — Mission 8 (QA, SEO, AVIF & déploiement).
 - [ ] Intégration des graphiques d'activité et d'apprentissage dans la section Experience.
 
 ## En attente de validation
 
-- [ ] Validation du plan de la Mission 7 (Contact B2B, Diagnostic & RGPD).
+- [x] Validation de la Mission 7 avant commit et démarrage de la Mission 8.
 
 ## Terminées
+
+- [x] Mission 7 — Contact B2B (`/contact?type=...`), Turnstile, RGPD, suppression du faux WhatsApp `33600000000`, redirection `/start-project` et `/project-wizard`, mise à jour `/legal` sans double `AppBar`.
 
 - [x] Mission 6 — Page `/a-propos` (cohérence du parcours en 7 étapes, 7 compétences transversales, retrait `97%` et nettoyage duplication `ContactScreen`).
 

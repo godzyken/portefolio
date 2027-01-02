@@ -1,112 +1,177 @@
 import 'package:flutter/material.dart';
-import '../../../../core/ui/widgets/seo_wrapper.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-class LegalMentionsScreen extends StatelessWidget {
+import '../../../../core/affichage/screen_size_detector.dart';
+import '../../../../core/ui/widgets/responsive_text.dart';
+import '../../../../core/ui/widgets/seo_wrapper.dart';
+import '../../../parametres/themes/views/widgets/space_background.dart';
+
+/// Page Mentions légales & Confidentialité (`/legal`) intégrée dans `MainScaffold`
+/// sans double `AppBar` et alignée sur la stack technique réelle.
+class LegalMentionsScreen extends ConsumerWidget {
   const LegalMentionsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final info = ref.watch(responsiveInfoProvider);
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
 
     return SeoWrapper(
-      title: 'Mentions Légales | Emryck Doré',
+      title: 'Mentions légales & Confidentialité | Godzyken',
       description:
-          'Consultez les mentions légales et la politique de confidentialité du portfolio de Emryck Doré.',
+          'Mentions légales, politique RGPD et traitements techniques du site professionnel Godzyken.',
       url: 'https://godzyken.github.io/portefolio/legal',
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Mentions légales & Confidentialité'),
-          centerTitle: true,
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: DefaultTextStyle(
-            style: textTheme.bodyMedium!.copyWith(height: 1.6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _sectionTitle('Qui sommes-nous ?'),
-                const SelectableText(
-                  "Ce portfolio est le site personnel de Godzyken, présentant mes projets, expériences et réalisations dans le domaine du développement Flutter et de la transformation digitale.\n"
-                  "Adresse du site : https://godzyken.github.io/portefolio\n\n"
-                  "Vous pouvez me contacter directement via le formulaire de contact disponible sur le site ou par e-mail à l’adresse indiquée dans la section “Contact”.",
+      child: SpaceBackground(
+        primaryColor: primary,
+        secondaryColor: theme.colorScheme.secondary,
+        starCount: 35,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(
+              horizontal: info.isMobile ? 16 : 36,
+              vertical: info.isMobile ? 20 : 36,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 900),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: primary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: primary.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: Text(
+                        'MENTIONS LÉGALES & RGPD',
+                        style: TextStyle(
+                          color: primary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    ResponsiveText.headlineMedium(
+                      'Mentions légales & politique de confidentialité',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 24),
+                    const _LegalCard(
+                      title: '1. Éditeur et hébergement',
+                      body:
+                          'Ce site professionnel est édité par Emryck Doré (Godzyken) — Consultant AMOA & Architecte de solutions numériques et IA.\n'
+                          'URL publique : https://godzyken.github.io/portefolio\n'
+                          'Hébergement statique : GitHub Pages (GitHub, Inc.).\n'
+                          'Contact : exclusivement via le formulaire dédié sur /contact.',
+                    ),
+                    const _LegalCard(
+                      title: '2. Données collectées via les formulaires',
+                      body:
+                          'Les informations saisies sur le formulaire /contact (nom, entreprise facultative, adresse e-mail, type de projet, description du besoin, niveau d’avancement, budget et délai indicatifs) ou sur /diagnostic sont collectées uniquement avec votre consentement explicite afin d’étudier votre demande et de vous répondre.\n'
+                          'Aucune donnée personnelle n’est vendue, cédée ou exploitée à des fins publicitaires.',
+                    ),
+                    const _LegalCard(
+                      title: '3. Sous-traitants techniques utilisés',
+                      body:
+                          '• EmailJS : acheminement sécurisé des demandes envoyées depuis les formulaires.\n'
+                          '• Supabase : persistance technique et authentification de l’espace d’administration privé.\n'
+                          '• Cloudflare Turnstile : vérification anti-bot sur les formulaires publics et l’authentification administrateur lorsque la clé est activée.\n'
+                          '• GitHub Pages : diffusion des fichiers web statiques.',
+                    ),
+                    const _LegalCard(
+                      title: '4. Cookies et traceurs locaux',
+                      body:
+                          'Le site n’utilise pas de régie publicitaire. Des préférences locales (ex. thème visuel) peuvent être mémorisées dans le stockage du navigateur. Lorsqu’il est activé, Cloudflare Turnstile applique ses propres contrôles techniques de sécurité anti-spam.',
+                    ),
+                    const _LegalCard(
+                      title: '5. Durée de conservation & droits RGPD',
+                      body:
+                          'Les messages issus des formulaires sont conservés au maximum 12 mois dans le cadre du suivi de votre prise de contact.\n'
+                          'Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données en formulant une demande via la page /contact.',
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 10,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () => context.go('/contact'),
+                          icon: const Icon(Icons.mail_outline),
+                          label: const Text('Aller au formulaire de contact'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => context.go('/'),
+                          icon: const Icon(Icons.home_outlined),
+                          label: const Text('Retour à l’accueil'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'Dernière mise à jour : Janvier 2027',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 24),
-                _sectionTitle('Commentaires / Messages'),
-                const SelectableText(
-                  "Lorsque vous me contactez via le formulaire, les informations que vous saisissez (nom, adresse e-mail, message) sont enregistrées uniquement pour me permettre de répondre à votre demande.\n"
-                  "Ces données ne sont ni revendues, ni utilisées à des fins commerciales.\n\n"
-                  "Aucune fonctionnalité de commentaire public n’est disponible sur ce site.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Médias'),
-                const SelectableText(
-                  "Aucun envoi d’images ou de fichiers n’est public sur le site.\n"
-                  "Si vous m’envoyez des fichiers via un formulaire, ils sont conservés uniquement le temps nécessaire pour traiter votre demande, puis supprimés.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Cookies'),
-                const SelectableText(
-                  "Ce site peut utiliser des cookies techniques pour améliorer l’expérience de navigation (par exemple, retenir vos préférences de thème sombre/clair).\n"
-                  "Ces cookies ne collectent aucune donnée personnelle.\n\n"
-                  "Si vous utilisez une section de contact protégée par reCAPTCHA ou un outil d’analyse d’audience, ces services peuvent déposer leurs propres cookies selon leurs politiques de confidentialité.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Contenu embarqué depuis d’autres sites'),
-                const SelectableText(
-                  "Les pages peuvent inclure des contenus intégrés (ex. vidéos YouTube, publications GitHub, etc.).\n"
-                  "Ces sites externes peuvent collecter des données vous concernant, utiliser des cookies, ou suivre vos interactions avec leur contenu intégré.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle(
-                    'Utilisation et transmission de vos données personnelles'),
-                const SelectableText(
-                  "Les informations transmises via le formulaire de contact sont utilisées exclusivement pour vous répondre.\n"
-                  "Aucune donnée n’est transmise à des tiers, sauf exigence légale (ex. réquisition judiciaire).",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Durée de conservation des données'),
-                const SelectableText(
-                  "Les messages envoyés via le formulaire de contact sont conservés au maximum 12 mois, le temps nécessaire pour répondre et assurer un suivi professionnel.\n"
-                  "Aucune autre donnée personnelle n’est conservée sur le site.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Vos droits sur vos données'),
-                const SelectableText(
-                  "Conformément au RGPD, vous pouvez demander à accéder, corriger ou supprimer les données personnelles que vous m’avez communiquées.\n"
-                  "Pour exercer ce droit, contactez-moi directement via le formulaire de contact ou par e-mail.",
-                ),
-                const SizedBox(height: 24),
-                _sectionTitle('Où vos données sont envoyées'),
-                const SelectableText(
-                  "Les messages envoyés depuis le formulaire de contact peuvent être traités via un service sécurisé d’envoi de mails (ex. Firebase, Formspree, ou un serveur mail professionnel).\n"
-                  "Aucune donnée n’est transmise à des fins publicitaires.",
-                ),
-                const SizedBox(height: 24),
-                Divider(height: 32, thickness: 1, color: Colors.grey.shade400),
-                Center(
-                  child: Text(
-                    "Dernière mise à jour : Octobre 2025",
-                    style: textTheme.bodySmall!.copyWith(color: Colors.grey),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _sectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
+class _LegalCard extends StatelessWidget {
+  const _LegalCard({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface.withValues(alpha: 0.88),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: theme.colorScheme.outline.withValues(alpha: 0.22),
         ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ResponsiveText.titleMedium(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          SelectableText(
+            body,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.55,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.86),
+            ),
+          ),
+        ],
       ),
     );
   }

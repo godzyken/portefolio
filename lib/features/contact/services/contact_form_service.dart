@@ -31,13 +31,13 @@ class WhatsAppService {
   }
 }
 
-final whatsappServiceProvider = Provider<WhatsAppService>((ref) {
-  try {
-    final phone = ref.watch(whatsappPhoneProvider);
-    return WhatsAppService(phone);
-  } catch (e) {
-    developer.log('⚠️ WhatsApp non configuré: $e');
-    // Fallback neutre pour éviter les crashes
-    return WhatsAppService('33600000000');
+/// Retourne `null` lorsque `WHATSAPP_PHONE` n'est pas configuré ou invalide
+/// (aucun faux numéro de secours n'est exposé).
+final whatsappServiceProvider = Provider<WhatsAppService?>((ref) {
+  final phone = ref.watch(envConfigProvider).whatsappPhone.trim();
+  if (phone.isEmpty || !RegExp(r'^[1-9]\d{6,14}$').hasMatch(phone)) {
+    developer.log('ℹ️ WhatsApp désactivé : WHATSAPP_PHONE non configuré.');
+    return null;
   }
+  return WhatsAppService(phone);
 });

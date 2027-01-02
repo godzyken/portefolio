@@ -10,7 +10,19 @@ import 'config_env.dart';
 class TurnstileService {
   TurnstileService._();
 
-  static bool get isConfigured => Env.turnstileSiteKey.isNotEmpty;
+  static bool get isConfigured {
+    try {
+      return Env.turnstileSiteKey.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
 
-  static String? get siteKey => Env.turnstileSiteKey;
+  static String? get siteKey {
+    try {
+      return Env.turnstileSiteKey.isEmpty ? null : Env.turnstileSiteKey;
+    } catch (_) {
+      return null;
+    }
+  }
 }
